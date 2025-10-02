@@ -11,7 +11,7 @@ trigger:
     include:
       - main
 pool:
-  name: 'ARBSDEVOPSBUILD01_Shared'
+  vmImage: 'ubuntu-latest'
 
 variables:
 
@@ -20,9 +20,9 @@ variables:
   - name: artifactDir
     value: '$(Build.ArtifactStagingDirectory)'
   - name: sqlServer
-    value: sqlserverpractica2025.database.windows.net
+    value: ***REMOVED***
   - name: sqlConnection
-    value: 'Server=tcp:sqlserverpractica2025.database.windows.net,1433;Database=dbpractica2025;Persist Security Info=False;User Id=sql2025cloud;Password="2=7r^6!)PZT*H9C";MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;'
+    value: 'Server=tcp:***REMOVED***,1433;Initial Catalog=Musify;Persist Security Info=False;User ID=***REMOVED***;Password=***REMOVED***;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=100;'
 
 steps:
 
