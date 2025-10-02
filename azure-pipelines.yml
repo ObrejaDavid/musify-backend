@@ -10,11 +10,14 @@ trigger:
   branches:
     include:
       - main
+
+# Changed to use self-hosted agent pool
 pool:
-  vmImage: 'ubuntu-latest'
+  name: 'Default'  # Use the pool name where you registered your agent
+  demands:
+    - agent.os -equals Windows_NT  # Optional: specify Windows agents only
 
 variables:
-
   - name: buildConfiguration
     value: 'Release'
   - name: artifactDir
@@ -23,6 +26,9 @@ variables:
     value: ***REMOVED***
   - name: sqlConnection
     value: 'Server=tcp:***REMOVED***,1433;Initial Catalog=Musify;Persist Security Info=False;User ID=***REMOVED***;Password=***REMOVED***;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=100;'
+  # Add PowerShell cleanup variable if needed
+  - name: AZP_AGENT_CLEANUP_PSMODULES_IN_POWERSHELL
+    value: 'true'
 
 steps:
 
@@ -67,15 +73,19 @@ steps:
     publishLocation: Container
 
 # ───────────────────────────────────────────────────────────────
-# Run tests
+# Run tests - Use PowerShell syntax for Windows
 # ───────────────────────────────────────────────────────────────
 
-- script: |
-    dotnet test \
-      --configuration Release \
-      --no-build \
-      --logger "trx;LogFileName=$(Build.ArtifactStagingDirectory)/test_results.trx" --results-directory $(Build.ArtifactStagingDirectory)
+- task: PowerShell@2
   displayName: 'Run xUnit tests'
+  inputs:
+    targetType: 'inline'
+    script: |
+      dotnet test `
+        --configuration Release `
+        --no-build `
+        --logger "trx;LogFileName=$(Build.ArtifactStagingDirectory)/test_results.trx" `
+        --results-directory $(Build.ArtifactStagingDirectory)
  
 - task: PublishTestResults@2
   inputs:
