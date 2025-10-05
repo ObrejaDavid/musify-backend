@@ -1,12 +1,15 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using Google.Apis.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.Extensions.Options;
 using Musify.DTOs.Security;
 using Musify.DTOs.UserDTOs;
 using Musify.Helpers;
 using Musify.Mapping;
+using Musify.Options;
 using System.ComponentModel.DataAnnotations;
 
 namespace Musify.Controllers
@@ -19,11 +22,13 @@ namespace Musify.Controllers
     {
         private readonly IUserService _userService;
         private readonly JwtTokenGenerator _jwtTokenGenerator;
+        private readonly GoogleAuthOptions _googleAuthOptions;
 
-        public AuthController(IUserService userService, JwtTokenGenerator jwtTokenGenerator)
+        public AuthController(IUserService userService, JwtTokenGenerator jwtTokenGenerator, IOptions<GoogleAuthOptions> googleAuthOptions)
         {
             _userService = userService;
             _jwtTokenGenerator = jwtTokenGenerator;
+            _googleAuthOptions = googleAuthOptions.Value;
         }
 
         private IActionResult? ValidateUserForLogin(Users? user, string password)
@@ -119,6 +124,90 @@ namespace Musify.Controllers
                 }
             });
         }
+
+        [AllowAnonymous]
+        [HttpPost("google-login")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+        public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginRequest request)
+        {
+            // Validate input
+            if (string.IsNullOrEmpty(request?.Token))
+            {
+                return BadRequest(new { message = "Google token is required" });
+            }
+
+            // Verify the Google ID token
+            var payload = await GoogleJsonWebSignature.ValidateAsync(request.Token, new GoogleJsonWebSignature.ValidationSettings()
+            {
+                Audience = new[] { _googleAuthOptions.ClientId }
+            });
+
+            // Normalize email
+            var normalizedEmail = payload.Email?.Trim().ToLowerInvariant();
+            if (string.IsNullOrEmpty(normalizedEmail))
+            {
+                return BadRequest(new { message = "Email not provided by Google" });
+            }
+
+            // Check if user exists
+            var user = await _userService.GetUserByEmailIncludeDeleted(normalizedEmail);
+
+            if (user == null)
+            {
+                // Create new user from Google info
+                user = new Users
+                {
+                    Email = normalizedEmail,
+                    FirstName = payload.GivenName ?? "",
+                    LastName = payload.FamilyName ?? "",
+                    Country = "Unknown",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString()),
+                    Role = "user",
+                    IsActive = true,
+                    IsDeleted = false,
+                    Token = ""
+                };
+
+                await _userService.CreateUser(user);
+            }
+            else
+            {
+                // Validate existing user (same as regular login)
+                if (user.IsDeleted)
+                {
+                    return Unauthorized(new { message = "This account has been deleted. Please contact support." });
+                }
+
+                if (!user.IsActive)
+                {
+                    return Unauthorized(new { message = "Your account is currently inactive. Please contact support." });
+                }
+            }
+
+            // Generate JWT token
+            var token = _jwtTokenGenerator.GenerateToken(user);
+            user.Token = token;
+            await _userService.UpdateUser(user);
+
+            return Ok(new
+            {
+                message = "Google login successful",
+                token,
+                user = new
+                {
+                    id = user.Id,
+                    email = user.Email,
+                    firstName = user.FirstName,
+                    lastName = user.LastName,
+                    isActive = user.IsActive
+                }
+            });
+        }
+
 
         [AllowAnonymous]
         [HttpPost("forgot-password")]

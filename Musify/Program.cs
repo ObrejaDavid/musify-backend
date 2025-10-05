@@ -16,9 +16,8 @@ using Microsoft.AspNetCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.Configure<DbSettings>(builder.Configuration.GetSection(ConfigurationKeys.ConnectionString));
+builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection("GoogleAuth"));
 
 
 builder.Services.AddDbContext<MusifyDbContext>((serviceProvider, options) =>
