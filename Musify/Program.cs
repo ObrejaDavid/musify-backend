@@ -20,12 +20,19 @@ builder.Services.Configure<DbSettings>(builder.Configuration.GetSection(Configur
 builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection("GoogleAuth"));
 
 
-builder.Services.AddDbContext<MusifyDbContext>((serviceProvider, options) =>
-{
-    var dbSettings = serviceProvider.GetRequiredService<IOptions<DbSettings>>().Value;
-
-    options.UseSqlServer(dbSettings.DefaultConnection);
-});
+builder.Services.AddDbContext<MusifyDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => {
+            sqlOptions.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(30),
+                errorNumbersToAdd: new int[] { 2, 20, 64, 233, 10053, 10054, 10060, 40197, 40501, 40613 }
+            );
+            sqlOptions.CommandTimeout(60);
+        }
+    )
+);
 
 builder.Services.Configure<CorsSettings>(
     builder.Configuration.GetSection(ConfigurationKeys.Cors)
@@ -50,11 +57,9 @@ builder.Services.AddCors(options =>
                 if (origin.StartsWith("http://localhost"))
                     return true;
 
-                //Wildcard pattern like *.azurewebsites.net
                 if (origin.EndsWith(".azurewebsites.net"))
                     return true;
 
-                //For specific urls from appsettings.
                 return corsSettings.AllowedOrigins.Contains(origin);
             })
             .AllowAnyHeader()
