@@ -4,6 +4,7 @@ using Google.Apis.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
 using Musify.DTOs.Security;
 using Musify.DTOs.UserDTOs;
@@ -134,78 +135,132 @@ namespace Musify.Controllers
         [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
         public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginRequest request)
         {
-            // Validate input
-            if (string.IsNullOrEmpty(request?.Token))
+            try
             {
-                return BadRequest(new { message = "Google token is required" });
-            }
-
-            // Verify the Google ID token
-            var payload = await GoogleJsonWebSignature.ValidateAsync(request.Token, new GoogleJsonWebSignature.ValidationSettings()
-            {
-                Audience = new[] { _googleAuthOptions.ClientId }
-            });
-
-            // Normalize email
-            var normalizedEmail = payload.Email?.Trim().ToLowerInvariant();
-            if (string.IsNullOrEmpty(normalizedEmail))
-            {
-                return BadRequest(new { message = "Email not provided by Google" });
-            }
-
-            // Check if user exists
-            var user = await _userService.GetUserByEmailIncludeDeleted(normalizedEmail);
-
-            if (user == null)
-            {
-                // Create new user from Google info
-                user = new Users
+                if (string.IsNullOrEmpty(request?.Token))
                 {
-                    Email = normalizedEmail,
-                    FirstName = payload.GivenName ?? "",
-                    LastName = payload.FamilyName ?? "",
-                    Country = "Unknown",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString()),
-                    Role = "user",
-                    IsActive = true,
-                    IsDeleted = false,
-                    Token = ""
-                };
-
-                await _userService.CreateUser(user);
-            }
-            else
-            {
-                // Validate existing user (same as regular login)
-                if (user.IsDeleted)
-                {
-                    return Unauthorized(new { message = "This account has been deleted. Please contact support." });
+                    return BadRequest(new { message = "Google token is required" });
                 }
 
-                if (!user.IsActive)
+                var payload = await GoogleJsonWebSignature.ValidateAsync(request.Token, new GoogleJsonWebSignature.ValidationSettings()
                 {
-                    return Unauthorized(new { message = "Your account is currently inactive. Please contact support." });
+                    Audience = new[] { _googleAuthOptions.ClientId }
+                });
+
+                var normalizedEmail = payload.Email?.Trim().ToLowerInvariant();
+                if (string.IsNullOrEmpty(normalizedEmail))
+                {
+                    return BadRequest(new { message = "Email not provided by Google" });
+                }
+                var user = await ExecuteWithRetry(async () =>
+                    await _userService.GetUserByEmailIncludeDeleted(normalizedEmail));
+
+                if (user == null)
+                {
+                    user = new Users
+                    {
+                        Email = normalizedEmail,
+                        FirstName = payload.GivenName ?? "",
+                        LastName = payload.FamilyName ?? "",
+                        Country = "Unknown",
+                        PasswordHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString()),
+                        Role = "user",
+                        IsActive = true,
+                        IsDeleted = false,
+                        Token = ""
+                    };
+
+                    await ExecuteWithRetry(async () => await _userService.CreateUser(user));
+                }
+                else
+                {
+                    if (user.IsDeleted)
+                    {
+                        return Unauthorized(new { message = "This account has been deleted. Please contact support." });
+                    }
+
+                    if (!user.IsActive)
+                    {
+                        return Unauthorized(new { message = "Your account is currently inactive. Please contact support." });
+                    }
+                }
+
+                var token = _jwtTokenGenerator.GenerateToken(user);
+                user.Token = token;
+                await ExecuteWithRetry(async () => await _userService.UpdateUser(user));
+
+                return Ok(new
+                {
+                    message = "Google login successful",
+                    token,
+                    user = new
+                    {
+                        id = user.Id,
+                        email = user.Email,
+                        firstName = user.FirstName,
+                        lastName = user.LastName,
+                        isActive = user.IsActive
+                    }
+                });
+            }
+            catch (InvalidJwtException ex)
+            {
+                return BadRequest(new { message = "Invalid Google token", error = ex.Message });
+            }
+            catch (SqlException ex) when (IsTransientError(ex))
+            {
+                return StatusCode(503, new { message = "Database temporarily unavailable. Please try again.", error = "transient failure" });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Google login error: {ex.Message}");
+                return StatusCode(500, new { message = "An error occurred during Google authentication", error = ex.Message });
+            }
+        }
+
+        private async Task<T> ExecuteWithRetry<T>(Func<Task<T>> operation, int maxRetries = 3)
+        {
+            var delay = TimeSpan.FromMilliseconds(500);
+
+            for (int i = 0; i < maxRetries; i++)
+            {
+                try
+                {
+                    return await operation();
+                }
+                catch (SqlException ex) when (IsTransientError(ex) && i < maxRetries - 1)
+                {
+                    await Task.Delay(delay);
+                    delay = TimeSpan.FromMilliseconds(delay.TotalMilliseconds * 2); // Exponential backoff
                 }
             }
+            return await operation();
+        }
 
-            // Generate JWT token
-            var token = _jwtTokenGenerator.GenerateToken(user);
-            user.Token = token;
-            await _userService.UpdateUser(user);
+        private async Task ExecuteWithRetry(Func<Task> operation, int maxRetries = 3)
+        {
+            var delay = TimeSpan.FromMilliseconds(500);
 
-            return Ok(new
+            for (int i = 0; i < maxRetries; i++)
             {
-                message = "Google login successful",
-                token,
-                user = new
+                try
                 {
-                    id = user.Id,
-                    email = user.Email,
-                    firstName = user.FirstName,
-                    lastName = user.LastName,
-                    isActive = user.IsActive
+                    await operation();
+                    return;
                 }
-            });
+                catch (SqlException ex) when (IsTransientError(ex) && i < maxRetries - 1)
+                {
+                    await Task.Delay(delay);
+                    delay = TimeSpan.FromMilliseconds(delay.TotalMilliseconds * 2);
+                }
+            }
+            await operation();
+        }
+
+        private static bool IsTransientError(SqlException ex)
+        {
+            var transientErrors = new[] { 2, 20, 64, 233, 10053, 10054, 10060, 40197, 40501, 40613, 49918, 49919, 49920 };
+            return transientErrors.Contains(ex.Number);
         }
 
 
