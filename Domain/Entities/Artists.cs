@@ -18,6 +18,8 @@ public class Artists
     public string? FirstName { get; set; } // for "person"
     public string? LastName { get; set; }  // for "person"
 
+    public string? ImageUrl { get; set; }
+
     public ICollection<SongArtists> SongArtists { get; set; } = new List<SongArtists>();
     public ICollection<Albums> Albums { get; set; } = new List<Albums>();
 
