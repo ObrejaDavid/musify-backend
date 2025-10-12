@@ -1,5 +1,6 @@
 ﻿using Application.Exceptions;
 using Application.Interfaces;
+using Castle.Core.Configuration;
 using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -7,17 +8,20 @@ using Musify.Controllers;
 using Musify.DTOs.SongDTOs;
 using Xunit;
 
+
 namespace Musify.Tests.Controllers
 {
     public class SongControllerTests
     {
         private readonly Mock<ISongService> _mockService;
+        private readonly Mock<Microsoft.Extensions.Configuration.IConfiguration> _mockConfiguration;
         private readonly SongController _controller;
 
         public SongControllerTests()
         {
             _mockService = ServiceMock.GetSongServiceMock();
-            _controller = new SongController(_mockService.Object);
+            _mockConfiguration = new Mock<Microsoft.Extensions.Configuration.IConfiguration>();
+            _controller = new SongController(_mockService.Object, _mockConfiguration.Object);
         }
 
         [Fact]
