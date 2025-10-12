@@ -11,6 +11,9 @@
         public List<int>? SongsId { get; set; }
 
         public List<AlternativeTitleDTO>? AlternativeTitles { get; set; }
+
+        public string? Mp3Url { get; set; }
+        public string? ImageUrl { get; set; }
     }
 
     public class AlternativeTitleDTO
