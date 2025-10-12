@@ -210,30 +210,54 @@ namespace Musify.Controllers
         }
 
         [HttpGet("streaming/{id}")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status206PartialContent)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> StreamSong(int id)
         {
             var song = await _songService.GetSongById(id);
             if (song == null || string.IsNullOrEmpty(song.Mp3Url))
                 return NotFound();
 
-            var blobName = song.Mp3Url.Replace(_configuration["BASE_Blob_SAS_URL"], "");
+            // Mp3Url already contains just the blob path: "music/SUGAR.mp3"
             var containerSasUrl = _configuration["Blob_SAS_token"];
             var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
-            var blobClient = containerClient.GetBlobClient(blobName);
+            var blobClient = containerClient.GetBlobClient(song.Mp3Url);
 
             if (!await blobClient.ExistsAsync())
                 return NotFound();
 
             var stream = await blobClient.OpenReadAsync();
-
             Response.Headers.Add("Accept-Ranges", "bytes");
             Response.Headers.Add("Cache-Control", "public, max-age=31536000");
 
             return File(stream, "audio/mpeg", enableRangeProcessing: true);
+        }
+
+        [HttpGet("photo/{id}")]
+        public async Task<IActionResult> GetPhoto(int id)
+        {
+            var song = await _songService.GetSongById(id);
+            if (song == null || string.IsNullOrEmpty(song.ImageUrl))
+                return NotFound();
+
+            // ImageUrl already contains just the blob path: "songs_photo/SUGAR.jpg"
+            var containerSasUrl = _configuration["Blob_SAS_token"];
+            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var blobClient = containerClient.GetBlobClient(song.ImageUrl);
+
+            if (!await blobClient.ExistsAsync())
+                return NotFound();
+
+            var stream = await blobClient.OpenReadAsync();
+            Response.Headers.Add("Cache-Control", "public, max-age=86400");
+
+            var contentType = song.ImageUrl.ToLower() switch
+            {
+                var name when name.EndsWith(".jpg") || name.EndsWith(".jpeg") => "image/jpeg",
+                var name when name.EndsWith(".png") => "image/png",
+                var name when name.EndsWith(".webp") => "image/webp",
+                _ => "image/jpeg"
+            };
+
+            return File(stream, contentType);
         }
     }
 }

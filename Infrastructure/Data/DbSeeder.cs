@@ -25,7 +25,7 @@ namespace Infrastructure.Data
                     Birthday = new DateTime(1992, 12, 17),
                     FirstName = "Quantavious",
                     LastName = "Thomas",
-                    ImageUrl = "https://musify.blob.core.windows.net/data/artists_photo/Young Nudy.jpg"
+                    ImageUrl = "artists_photo/Young Nudy.jpg"
                 }
             );
 
@@ -37,8 +37,8 @@ namespace Infrastructure.Data
                     Title = "SUGAR",
                     Duration = new TimeSpan(0, 2, 28),
                     CreationDate = new DateTime(2025, 8, 8),
-                    Mp3Url = "https://musify.blob.core.windows.net/data/music/SUGAR.mp3",
-                    ImageUrl = "https://musify.blob.core.windows.net/data/songs_photo/SUGAR.jpg"
+                    Mp3Url = "music/SUGAR.mp3",
+                    ImageUrl = "music_photo/SUGAR.jpg"
                 }
 
             );
@@ -63,7 +63,7 @@ namespace Infrastructure.Data
                     Title = "PARADISE",
                     Description = "Young Nudy's third studio album, released on August 8, 2025, featuring a blend of trap and hip-hop sounds with introspective lyrics and collaborations with top artists.",
                     ReleaseDate = new DateTime(2025, 8, 8),
-                    ImageUrl = "https://musify.blob.core.windows.net/data/albums_photo/PARADISE.jpg",
+                    ImageUrl = "albums_photo/PARADISE.jpg",
                     ArtistId = 1,
                     Genre = "Hip-Hop",
                     Label = "RCA Records"
