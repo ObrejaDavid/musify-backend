@@ -209,7 +209,7 @@ namespace Musify.Controllers
             return Ok(result);
         }
 
-        [HttpGet("stream/{id}")]
+        [HttpGet("streaming/{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status206PartialContent)]
