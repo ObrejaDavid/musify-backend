@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(MusifyDbContext))]
-    [Migration("20251012122212_UpdateAlbumsImageUrlSongImageUrlMP3UrlArtistIUmageUrl")]
-    partial class UpdateAlbumsImageUrlSongImageUrlMP3UrlArtistIUmageUrl
+    [Migration("20251012181654_UpdateURLtoBlop")]
+    partial class UpdateURLtoBlop
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -122,7 +122,7 @@ namespace Infrastructure.Migrations
                             ArtistId = 1,
                             Description = "Young Nudy's third studio album, released on August 8, 2025, featuring a blend of trap and hip-hop sounds with introspective lyrics and collaborations with top artists.",
                             Genre = "Hip-Hop",
-                            ImageUrl = "https://musify.blob.core.windows.net/data/albums_photo/PARADISE.jpg",
+                            ImageUrl = "albums_photo/PARADISE.jpg",
                             Label = "RCA Records",
                             ReleaseDate = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "PARADISE"
@@ -186,7 +186,7 @@ namespace Infrastructure.Migrations
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2014),
                             Birthday = new DateTime(1992, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FirstName = "Quantavious",
-                            ImageUrl = "https://musify.blob.core.windows.net/data/artists_photo/Young Nudy.jpg",
+                            ImageUrl = "artists_photo/Young Nudy.jpg",
                             LastName = "Thomas",
                             Location = "Atlanta , Georgia",
                             StageName = "Young Nudy",
@@ -403,8 +403,8 @@ namespace Infrastructure.Migrations
                             Id = 1,
                             CreationDate = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Duration = new TimeSpan(0, 0, 2, 28, 0),
-                            ImageUrl = "https://musify.blob.core.windows.net/data/songs_photo/SUGAR.jpg",
-                            Mp3Url = "https://musify.blob.core.windows.net/data/music/SUGAR.mp3",
+                            ImageUrl = "music_photo/SUGAR.jpg",
+                            Mp3Url = "music/SUGAR.mp3",
                             Title = "SUGAR"
                         });
                 });
