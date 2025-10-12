@@ -276,7 +276,7 @@ namespace Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Songs",
                 columns: new[] { "Id", "CreationDate", "Duration", "ImageUrl", "Mp3Url", "Title" },
-                values: new object[] { 1, new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 2, 28, 0), "music_photo/SUGAR.jpg", "music/SUGAR.mp3", "SUGAR" });
+                values: new object[] { 1, new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 2, 27, 0), "music_photo/SUGAR.jpg", "music/SUGAR.mp3", "SUGAR" });
 
             migrationBuilder.InsertData(
                 table: "Users",

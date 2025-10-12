@@ -399,7 +399,7 @@ namespace Infrastructure.Migrations
                         {
                             Id = 1,
                             CreationDate = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Duration = new TimeSpan(0, 0, 2, 28, 0),
+                            Duration = new TimeSpan(0, 0, 2, 27, 0),
                             ImageUrl = "music_photo/SUGAR.jpg",
                             Mp3Url = "music/SUGAR.mp3",
                             Title = "SUGAR"
