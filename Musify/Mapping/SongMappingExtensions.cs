@@ -11,8 +11,12 @@ namespace Musify.Mapping
             dto.Title = src.Title;
             dto.Duration = src.Duration;
             dto.CreationDate = src.CreationDate;
-            dto.ImageUrl = src.ImageUrl;
-            dto.Mp3Url = src.Mp3Url;
+            dto.ImageUrl = $"/api/Song/photo/{src.Id}";
+            dto.Mp3Url = $"/api/Song/streaming/{src.Id}";
+
+            
+            dto.AlbumId = src.AlbumSongs?
+                .FirstOrDefault()?.AlbumId ?? 0;
 
             dto.ArtistIds = src.SongArtists
                 .Select(sa => sa.Artist?.Id ?? 0)
@@ -28,8 +32,8 @@ namespace Musify.Mapping
             dto.Title = src.Title;
             dto.Duration = src.Duration;
             dto.CreationDate = src.CreationDate;
-            dto.ImageUrl = src.ImageUrl;
-            dto.Mp3Url = src.Mp3Url;
+            dto.ImageUrl = $"/api/Songs/photo/{src.Id}";
+            dto.Mp3Url = $"/api/Songs/streaming/{src.Id}";
 
             dto.AlternativeTitles = src.AlternativeTitles?
                            .Select(at => at.ToDto())
