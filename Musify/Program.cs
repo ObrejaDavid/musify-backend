@@ -13,6 +13,7 @@ using Musify.Options;
 using Musify.Validations;
 using System.Text;
 using Microsoft.AspNetCore.Diagnostics;
+using Azure.Storage.Blobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -123,7 +124,11 @@ builder.Services.AddScoped<ISongService, SongService>();
 
 builder.Services.AddScoped<AlbumControllerValidator>();
 
-
+builder.Services.AddSingleton(x =>
+{
+    var blobSasUrl = builder.Configuration["Blob_SAS_token"];
+    return new BlobServiceClient(new Uri(blobSasUrl));
+});
 
 
 //helpers
