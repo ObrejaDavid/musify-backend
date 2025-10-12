@@ -7,6 +7,9 @@
         public TimeSpan? Duration { get; set; }
         public DateTime? CreationDate { get; set; }
 
+        public string? Mp3Url { get; set; }
+        public string? ImageUrl { get; set; }
+
         // Relationships
         public ICollection<SongArtists> SongArtists { get; set; } = new List<SongArtists>();
         public ICollection<SongAlternativeTitles> AlternativeTitles { get; set; } = new List<SongAlternativeTitles>();
