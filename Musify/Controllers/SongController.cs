@@ -212,6 +212,7 @@ namespace Musify.Controllers
         [HttpGet("stream/{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status206PartialContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> StreamSong(int id)
         {
@@ -220,10 +221,8 @@ namespace Musify.Controllers
                 return NotFound();
 
             var blobName = song.Mp3Url.Replace(_configuration["BASE_Blob_SAS_URL"], "");
-
             var containerSasUrl = _configuration["Blob_SAS_token"];
             var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
-
             var blobClient = containerClient.GetBlobClient(blobName);
 
             if (!await blobClient.ExistsAsync())
@@ -232,6 +231,8 @@ namespace Musify.Controllers
             var stream = await blobClient.OpenReadAsync();
 
             Response.Headers.Add("Accept-Ranges", "bytes");
+            Response.Headers.Add("Cache-Control", "public, max-age=31536000");
+
             return File(stream, "audio/mpeg", enableRangeProcessing: true);
         }
     }
