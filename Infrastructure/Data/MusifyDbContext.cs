@@ -80,6 +80,12 @@ namespace Infrastructure.Data
 
                 entity.Property(s => s.CreationDate)
                       .HasColumnType("date");
+
+                entity.Property(s => s.Mp3Url)
+                      .HasMaxLength(1000);
+
+                entity.Property(s => s.ImageUrl)
+                      .HasMaxLength(1000);
             });
 
             modelBuilder.Entity<Albums>(entity =>
@@ -107,6 +113,10 @@ namespace Infrastructure.Data
                 entity.HasOne(a => a.Artist)
                       .WithMany(ar => ar.Albums)
                       .HasForeignKey(a => a.ArtistId);
+
+                entity.Property(a => a.ImageUrl)
+                      .HasMaxLength(1000);
+
             });
 
             modelBuilder.Entity<Playlists>(entity =>
@@ -167,6 +177,9 @@ namespace Infrastructure.Data
 
                 entity.Property(a => a.ActiveEnd)
                       .HasColumnType("date");
+
+                entity.Property(a => a.ImageUrl)
+                      .HasMaxLength(1000);
             });
 
             modelBuilder.Entity<Artists>()
