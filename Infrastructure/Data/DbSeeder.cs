@@ -35,7 +35,7 @@ namespace Infrastructure.Data
                 {
                     Id = 1,
                     Title = "SUGAR",
-                    Duration = new TimeSpan(0, 2, 28),
+                    Duration = new TimeSpan(0, 2, 27),
                     CreationDate = new DateTime(2025, 8, 8),
                     Mp3Url = "music/SUGAR.mp3",
                     ImageUrl = "music_photo/SUGAR.jpg"
