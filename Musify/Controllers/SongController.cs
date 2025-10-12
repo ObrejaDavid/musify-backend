@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Musify.DTOs.SongDTOs;
 using Musify.Mapping;
 using Musify.Validations;
+using Azure.Storage.Blobs;
+using Azure.Storage.Blobs.Models;
 
 namespace Musify.Controllers
 {
@@ -13,11 +15,13 @@ namespace Musify.Controllers
     public class SongController : ControllerBase
     {
         private readonly ISongService _songService;
+        private readonly IConfiguration _configuration;
 
-        public SongController(ISongService songService)
+        public SongController(ISongService songService, IConfiguration configuration)
         {
             _songService = songService
                 ?? throw new ArgumentNullException(nameof(songService));
+            _configuration = configuration;
         }
 
         [HttpGet]
@@ -166,7 +170,7 @@ namespace Musify.Controllers
                 s.ToDto(dto);
                 return dto;
             });
-            return Ok(result);  
+            return Ok(result);
         }
 
         [HttpGet("trending")]
@@ -205,5 +209,30 @@ namespace Musify.Controllers
             return Ok(result);
         }
 
+        [HttpGet("stream/{id}")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> StreamSong(int id)
+        {
+            var song = await _songService.GetSongById(id);
+            if (song == null || string.IsNullOrEmpty(song.Mp3Url))
+                return NotFound();
+
+            var blobName = song.Mp3Url.Replace(_configuration["BASE_Blob_SAS_URL"], "");
+
+            var containerSasUrl = _configuration["Blob_SAS_token"];
+            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+
+            var blobClient = containerClient.GetBlobClient(blobName);
+
+            if (!await blobClient.ExistsAsync())
+                return NotFound();
+
+            var stream = await blobClient.OpenReadAsync();
+
+            Response.Headers.Add("Accept-Ranges", "bytes");
+            return File(stream, "audio/mpeg", enableRangeProcessing: true);
+        }
     }
 }
