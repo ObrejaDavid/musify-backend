@@ -6,7 +6,6 @@ namespace Musify.Mapping
 {
     public static class AlbumMappingExtensions
     {
-        // Albums mapping
         public static AlbumResponseDTO ToDTO(this Albums album) => new()
         {
             Id = album.Id,
@@ -39,12 +38,5 @@ namespace Musify.Mapping
             Label = albumDTO.Label,
         };
 
-        // AlbumSongs mapping
-        public static AlbumSongs ToEntity(this AlbumSongsDTO albumSongsDTO) => new()
-        {
-            AlbumId = albumSongsDTO.AlbumId,
-            SongId = albumSongsDTO.SongId,
-            Position = albumSongsDTO.Position,
-        };
     }
 }

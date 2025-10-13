@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
         public string Title { get; set; } = null!;
-        public TimeSpan? Duration { get; set; }
+        public int? Duration { get; set; }
         public DateTime? CreationDate { get; set; }
 
         public List<String>? ArtistsStageName { get; set; }

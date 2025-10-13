@@ -1,5 +1,4 @@
 ﻿using Musify.DTOs.AlbumDTOs;
-using Musify.DTOs.AlbumSongsDTOs;
 
 namespace Musify.Validations
 {
@@ -8,6 +7,7 @@ namespace Musify.Validations
         public AlbumControllerValidator()
         {
         }
+
         public async Task<Dictionary<string, string>> ValidateCreateAlbum(AlbumRequestDTO albumRequestDTO)
         {
             var errors = new Dictionary<string, string>();
@@ -34,7 +34,7 @@ namespace Musify.Validations
             }
             if (!albumRequestDTO.ArtistId.HasValue || albumRequestDTO.ArtistId <= 0)
             {
-                errors.Add("Artist ID", "Artist ID should not be less than 1  and should not be null!");
+                errors.Add("Artist ID", "Artist ID should not be less than 1 and should not be null!");
             }
             return errors;
         }
@@ -43,7 +43,7 @@ namespace Musify.Validations
         {
             var errors = new Dictionary<string, string>();
 
-            if(albumDTO.Id <= 0)
+            if (albumDTO.Id <= 0)
             {
                 errors.Add("Album ID", "Album ID should not be less than 1!");
             }
@@ -74,23 +74,19 @@ namespace Musify.Validations
             return errors;
         }
 
-        public async Task< Dictionary<string, string>> ValidateAddAlbumSongs(AlbumSongsDTO albumSongsDTO)
+        public async Task<Dictionary<string, string>> ValidateAddSongToAlbum(AddSongToAlbumDTO request)
         {
             var errors = new Dictionary<string, string>();
-            if (albumSongsDTO.Position < 1)
-            {
-                errors.Add("Position", "Position should not be less than 1!");
-            }
-            return errors;
-        }
 
-        public async Task<Dictionary<string, string>> ValidateUpdateAlbumSongs(AlbumSongsDTO albumSongsDTO)
-        {
-            var errors = new Dictionary<string, string>();
-            if (albumSongsDTO.Position < 1)
+            if (request.AlbumId <= 0)
             {
-                errors.Add("Position", "Position should not be less than 1!");
+                errors.Add("Album ID", "Album ID should be greater than 0!");
             }
+            if (request.SongId <= 0)
+            {
+                errors.Add("Song ID", "Song ID should be greater than 0!");
+            }
+
             return errors;
         }
     }

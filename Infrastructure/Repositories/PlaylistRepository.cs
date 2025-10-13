@@ -104,11 +104,13 @@ namespace Infrastructure.Repositories
 
             await _context.SaveChangesAsync();
         }
+
         public async Task<bool> IsUserFollowingPlaylist(int playlistId, int userId)
         {
             return await _context.PlaylistFollowers
                 .AnyAsync(f => f.PlaylistId == playlistId && f.UserId == userId);
         }
+
         public async Task<bool> AlbumExists(int albumId)
         {
             return await _context.Albums.AnyAsync(a => a.Id == albumId);
@@ -117,8 +119,7 @@ namespace Infrastructure.Repositories
         public async Task<Albums?> GetAlbumWithSongs(int albumId)
         {
             return await _context.Albums
-                .Include(a => a.AlbumSongs)
-                .ThenInclude(asg => asg.Song)
+                .Include(a => a.Songs)
                 .FirstOrDefaultAsync(a => a.Id == albumId);
         }
 
@@ -139,15 +140,15 @@ namespace Infrastructure.Repositories
 
             var newPlaylistSongs = new List<PlaylistSongs>();
 
-            foreach (var albumSong in album.AlbumSongs)
+            foreach (var song in album.Songs)
             {
-                if (!existingSongIds.Contains(albumSong.SongId))
+                if (!existingSongIds.Contains(song.Id))
                 {
                     maxPosition++;
                     newPlaylistSongs.Add(new PlaylistSongs
                     {
                         PlaylistId = playlistId,
-                        SongId = albumSong.SongId,
+                        SongId = song.Id,
                         Position = maxPosition
                     });
                 }
@@ -247,6 +248,7 @@ namespace Infrastructure.Repositories
                 .Where(p => p.Name.Contains(name))
                 .ToListAsync();
         }
+
         public async Task SaveChanges()
         {
             await _context.SaveChangesAsync();
@@ -254,13 +256,13 @@ namespace Infrastructure.Repositories
 
         public async Task RemoveAlbumFromPlaylist(int playlistId, int albumId)
         {
-            var albumSongs = await _context.AlbumSongs
-                .Where(asg => asg.AlbumId == albumId)
-                .Select(asg => asg.SongId)
+            var albumSongIds = await _context.Songs
+                .Where(s => s.AlbumId == albumId)
+                .Select(s => s.Id)
                 .ToListAsync();
 
             var playlistSongs = await _context.PlaylistSongs
-                .Where(ps => ps.PlaylistId == playlistId && albumSongs.Contains(ps.SongId))
+                .Where(ps => ps.PlaylistId == playlistId && albumSongIds.Contains(ps.SongId))
                 .ToListAsync();
 
             if (playlistSongs.Any())
@@ -277,9 +279,9 @@ namespace Infrastructure.Repositories
                 .Select(ps => ps.SongId)
                 .ToListAsync();
 
-            var albumIds = await _context.AlbumSongs
-                .Where(asg => songIds.Contains(asg.SongId))
-                .Select(asg => asg.AlbumId)
+            var albumIds = await _context.Songs
+                .Where(s => songIds.Contains(s.Id) && s.AlbumId.HasValue)
+                .Select(s => s.AlbumId!.Value)
                 .Distinct()
                 .ToListAsync();
 
@@ -289,3 +291,4 @@ namespace Infrastructure.Repositories
         }
     }
 }
+

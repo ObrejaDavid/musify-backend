@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(MusifyDbContext))]
-    [Migration("20251012200817_UpdateURLtoBlop")]
-    partial class UpdateURLtoBlop
+    [Migration("20251013174509_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -37,41 +37,13 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("MembersId");
 
-                    b.ToTable("ArtistsArtists", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.AlbumSongs", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AlbumId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Position")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SongId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AlbumId");
-
-                    b.HasIndex("SongId");
-
-                    b.ToTable("AlbumSongs", (string)null);
+                    b.ToTable("ArtistsArtists");
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            AlbumId = 1,
-                            Position = 1,
-                            SongId = 1
+                            BandsId = 1,
+                            MembersId = 1
                         });
                 });
 
@@ -122,7 +94,7 @@ namespace Infrastructure.Migrations
                             ArtistId = 1,
                             Description = "Young Nudy's third studio album, released on August 8, 2025, featuring a blend of trap and hip-hop sounds with introspective lyrics and collaborations with top artists.",
                             Genre = "Hip-Hop",
-                            ImageUrl = "albums_photo/PARADISE.jpg",
+                            ImageUrl = "albums_photo/paradise.jpg",
                             Label = "RCA Records",
                             ReleaseDate = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "PARADISE"
@@ -186,7 +158,7 @@ namespace Infrastructure.Migrations
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2014),
                             Birthday = new DateTime(1992, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FirstName = "Quantavious",
-                            ImageUrl = "artists_photo/Young Nudy.jpg",
+                            ImageUrl = "artists_photo/young-nudy.jpg",
                             LastName = "Thomas",
                             Location = "Atlanta , Georgia",
                             StageName = "Young Nudy",
@@ -329,7 +301,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            AlternativeTitle = "Zahar",
+                            AlternativeTitle = "zahar",
                             Language = "Romanian",
                             SongId = 1
                         });
@@ -374,11 +346,14 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AlbumId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("CreationDate")
                         .HasColumnType("date");
 
-                    b.Property<TimeSpan?>("Duration")
-                        .HasColumnType("time");
+                    b.Property<int>("Duration")
+                        .HasColumnType("int");
 
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(1000)
@@ -388,12 +363,20 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<int>("PlayCount")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<int?>("TrackNumber")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AlbumId");
 
                     b.ToTable("Songs", (string)null);
 
@@ -401,11 +384,14 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            AlbumId = 1,
                             CreationDate = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Duration = new TimeSpan(0, 0, 2, 27, 0),
-                            ImageUrl = "music_photo/SUGAR.jpg",
-                            Mp3Url = "music/SUGAR.mp3",
-                            Title = "SUGAR"
+                            Duration = 207,
+                            ImageUrl = "music_photo/sugar.jpg",
+                            Mp3Url = "music/sugar.mp3",
+                            PlayCount = 0,
+                            Title = "SUGAR",
+                            TrackNumber = 1
                         });
                 });
 
@@ -500,25 +486,6 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Domain.Entities.AlbumSongs", b =>
-                {
-                    b.HasOne("Domain.Entities.Albums", "Album")
-                        .WithMany("AlbumSongs")
-                        .HasForeignKey("AlbumId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.Entities.Songs", "Song")
-                        .WithMany("AlbumSongs")
-                        .HasForeignKey("SongId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Album");
-
-                    b.Navigation("Song");
-                });
-
             modelBuilder.Entity("Domain.Entities.Albums", b =>
                 {
                     b.HasOne("Domain.Entities.Artists", "Artist")
@@ -539,8 +506,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Domain.Entities.Users", "User")
                         .WithMany("PlaylistFollowers")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Playlist");
 
@@ -571,8 +537,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Domain.Entities.Users", "User")
                         .WithMany("Playlists")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("User");
                 });
@@ -607,9 +572,19 @@ namespace Infrastructure.Migrations
                     b.Navigation("Song");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Songs", b =>
+                {
+                    b.HasOne("Domain.Entities.Albums", "Album")
+                        .WithMany("Songs")
+                        .HasForeignKey("AlbumId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Album");
+                });
+
             modelBuilder.Entity("Domain.Entities.Albums", b =>
                 {
-                    b.Navigation("AlbumSongs");
+                    b.Navigation("Songs");
                 });
 
             modelBuilder.Entity("Domain.Entities.Artists", b =>
@@ -628,8 +603,6 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Songs", b =>
                 {
-                    b.Navigation("AlbumSongs");
-
                     b.Navigation("AlternativeTitles");
 
                     b.Navigation("PlaylistSongs");

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class UpdateURLtoBlop : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -31,23 +31,6 @@ namespace Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Artists", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Songs",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    Duration = table.Column<TimeSpan>(type: "time", nullable: true),
-                    CreationDate = table.Column<DateTime>(type: "date", nullable: true),
-                    Mp3Url = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
-                    ImageUrl = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Songs", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -119,53 +102,6 @@ namespace Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "SongAlternativeTitles",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    SongId = table.Column<int>(type: "int", nullable: false),
-                    AlternativeTitle = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    Language = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_SongAlternativeTitles", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_SongAlternativeTitles_Songs_SongId",
-                        column: x => x.SongId,
-                        principalTable: "Songs",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "SongArtists",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    SongId = table.Column<int>(type: "int", nullable: false),
-                    ArtistId = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_SongArtists", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_SongArtists_Artists_ArtistId",
-                        column: x => x.ArtistId,
-                        principalTable: "Artists",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_SongArtists_Songs_SongId",
-                        column: x => x.SongId,
-                        principalTable: "Songs",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Playlists",
                 columns: table => new
                 {
@@ -189,30 +125,29 @@ namespace Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AlbumSongs",
+                name: "Songs",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AlbumId = table.Column<int>(type: "int", nullable: false),
-                    SongId = table.Column<int>(type: "int", nullable: false),
-                    Position = table.Column<int>(type: "int", nullable: true)
+                    Title = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    Duration = table.Column<int>(type: "int", nullable: false),
+                    CreationDate = table.Column<DateTime>(type: "date", nullable: true),
+                    PlayCount = table.Column<int>(type: "int", nullable: false),
+                    Mp3Url = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    ImageUrl = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    AlbumId = table.Column<int>(type: "int", nullable: true),
+                    TrackNumber = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AlbumSongs", x => x.Id);
+                    table.PrimaryKey("PK_Songs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AlbumSongs_Albums_AlbumId",
+                        name: "FK_Songs_Albums_AlbumId",
                         column: x => x.AlbumId,
                         principalTable: "Albums",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_AlbumSongs_Songs_SongId",
-                        column: x => x.SongId,
-                        principalTable: "Songs",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.CreateTable(
@@ -268,15 +203,57 @@ namespace Infrastructure.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "SongAlternativeTitles",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    SongId = table.Column<int>(type: "int", nullable: false),
+                    AlternativeTitle = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
+                    Language = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SongAlternativeTitles", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_SongAlternativeTitles_Songs_SongId",
+                        column: x => x.SongId,
+                        principalTable: "Songs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "SongArtists",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    SongId = table.Column<int>(type: "int", nullable: false),
+                    ArtistId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SongArtists", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_SongArtists_Artists_ArtistId",
+                        column: x => x.ArtistId,
+                        principalTable: "Artists",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_SongArtists_Songs_SongId",
+                        column: x => x.SongId,
+                        principalTable: "Songs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.InsertData(
                 table: "Artists",
                 columns: new[] { "Id", "ActiveEnd", "ActiveStart", "BandName", "Birthday", "FirstName", "ImageUrl", "LastName", "Location", "StageName", "Type" },
-                values: new object[] { 1, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2014), null, new DateTime(1992, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified), "Quantavious", "artists_photo/Young Nudy.jpg", "Thomas", "Atlanta , Georgia", "Young Nudy", "person" });
-
-            migrationBuilder.InsertData(
-                table: "Songs",
-                columns: new[] { "Id", "CreationDate", "Duration", "ImageUrl", "Mp3Url", "Title" },
-                values: new object[] { 1, new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 2, 27, 0), "music_photo/SUGAR.jpg", "music/SUGAR.mp3", "SUGAR" });
+                values: new object[] { 1, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2014), null, new DateTime(1992, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified), "Quantavious", "artists_photo/young-nudy.jpg", "Thomas", "Atlanta , Georgia", "Young Nudy", "person" });
 
             migrationBuilder.InsertData(
                 table: "Users",
@@ -286,7 +263,12 @@ namespace Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Albums",
                 columns: new[] { "Id", "ArtistId", "Description", "Genre", "ImageUrl", "Label", "ReleaseDate", "Title" },
-                values: new object[] { 1, 1, "Young Nudy's third studio album, released on August 8, 2025, featuring a blend of trap and hip-hop sounds with introspective lyrics and collaborations with top artists.", "Hip-Hop", "albums_photo/PARADISE.jpg", "RCA Records", new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), "PARADISE" });
+                values: new object[] { 1, 1, "Young Nudy's third studio album, released on August 8, 2025, featuring a blend of trap and hip-hop sounds with introspective lyrics and collaborations with top artists.", "Hip-Hop", "albums_photo/paradise.jpg", "RCA Records", new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), "PARADISE" });
+
+            migrationBuilder.InsertData(
+                table: "ArtistsArtists",
+                columns: new[] { "BandsId", "MembersId" },
+                values: new object[] { 1, 1 });
 
             migrationBuilder.InsertData(
                 table: "Playlists",
@@ -294,39 +276,29 @@ namespace Infrastructure.Migrations
                 values: new object[] { 1, new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Morning Motivation", "public", new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1 });
 
             migrationBuilder.InsertData(
-                table: "SongAlternativeTitles",
-                columns: new[] { "Id", "AlternativeTitle", "Language", "SongId" },
-                values: new object[] { 1, "Zahar", "Romanian", 1 });
-
-            migrationBuilder.InsertData(
-                table: "SongArtists",
-                columns: new[] { "Id", "ArtistId", "SongId" },
-                values: new object[] { 1, 1, 1 });
-
-            migrationBuilder.InsertData(
-                table: "AlbumSongs",
-                columns: new[] { "Id", "AlbumId", "Position", "SongId" },
-                values: new object[] { 1, 1, 1, 1 });
+                table: "Songs",
+                columns: new[] { "Id", "AlbumId", "CreationDate", "Duration", "ImageUrl", "Mp3Url", "PlayCount", "Title", "TrackNumber" },
+                values: new object[] { 1, 1, new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), 207, "music_photo/sugar.jpg", "music/sugar.mp3", 0, "SUGAR", 1 });
 
             migrationBuilder.InsertData(
                 table: "PlaylistSongs",
                 columns: new[] { "Id", "PlaylistId", "Position", "SongId" },
                 values: new object[] { 1, 1, 1, 1 });
 
+            migrationBuilder.InsertData(
+                table: "SongAlternativeTitles",
+                columns: new[] { "Id", "AlternativeTitle", "Language", "SongId" },
+                values: new object[] { 1, "zahar", "Romanian", 1 });
+
+            migrationBuilder.InsertData(
+                table: "SongArtists",
+                columns: new[] { "Id", "ArtistId", "SongId" },
+                values: new object[] { 1, 1, 1 });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Albums_ArtistId",
                 table: "Albums",
                 column: "ArtistId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_AlbumSongs_AlbumId",
-                table: "AlbumSongs",
-                column: "AlbumId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_AlbumSongs_SongId",
-                table: "AlbumSongs",
-                column: "SongId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ArtistsArtists_MembersId",
@@ -374,6 +346,11 @@ namespace Infrastructure.Migrations
                 column: "SongId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Songs_AlbumId",
+                table: "Songs",
+                column: "AlbumId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Users_Email",
                 table: "Users",
                 column: "Email",
@@ -383,9 +360,6 @@ namespace Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "AlbumSongs");
-
             migrationBuilder.DropTable(
                 name: "ArtistsArtists");
 
@@ -402,19 +376,19 @@ namespace Infrastructure.Migrations
                 name: "SongArtists");
 
             migrationBuilder.DropTable(
-                name: "Albums");
-
-            migrationBuilder.DropTable(
                 name: "Playlists");
 
             migrationBuilder.DropTable(
                 name: "Songs");
 
             migrationBuilder.DropTable(
-                name: "Artists");
+                name: "Users");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "Albums");
+
+            migrationBuilder.DropTable(
+                name: "Artists");
         }
     }
 }

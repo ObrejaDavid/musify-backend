@@ -34,7 +34,7 @@ namespace Musify.Tests.Services
                 {
                     Id           = 1,
                     Title        = "Sunrise Serenade",
-                    Duration     = TimeSpan.Parse("00:04:12"),
+                    Duration     = 252,
                     CreationDate = new DateTime(2020, 6, 15),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -69,7 +69,7 @@ namespace Musify.Tests.Services
                 {
                     Id           = 2,
                     Title        = "Midnight Echoes",
-                    Duration     = TimeSpan.Parse("00:05:03"),
+                    Duration     = 303,
                     CreationDate = new DateTime(2021, 1, 23),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -104,7 +104,7 @@ namespace Musify.Tests.Services
                 {
                     Id           = 3,
                     Title        = "Ocean Whispers",
-                    Duration     = TimeSpan.Parse("00:03:45"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2019, 9, 5),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -139,7 +139,7 @@ namespace Musify.Tests.Services
                 {
                     Id           = 4,
                     Title        = "City Lights",
-                    Duration     = TimeSpan.Parse("00:04:55"),
+                    Duration     = 295,
                     CreationDate = new DateTime(2022, 3, 12),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -174,7 +174,7 @@ namespace Musify.Tests.Services
                 {
                     Id           = 5,
                     Title        = "Desert Sunrise",
-                    Duration     = TimeSpan.Parse("00:06:20"),
+                    Duration     = 380,
                     CreationDate = new DateTime(2020, 11, 30),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -275,36 +275,43 @@ namespace Musify.Tests.Services
             var mock = new Mock<IPlaylistRepository>();
 
             var seededPlaylists = new List<Playlists>
+            {
+                new Playlists
                 {
-                    new Playlists
+                    Id = 1,
+                    Name = "My Favourites",
+                    Type = "public",
+                    UserId = 1,
+                    PlaylistSongs = new List<PlaylistSongs>
                     {
-                        Id = 1,
-                        Name = "My Favourites",
-                        Type = "public",
-                        UserId = 1,
-                        PlaylistSongs = new List<PlaylistSongs>
-                        {
-                            new PlaylistSongs { Id = 1, PlaylistId = 1, SongId = 101, Position = 1 },
-                            new PlaylistSongs { Id = 2, PlaylistId = 1, SongId = 102, Position = 2 }
-                        },
-                        PlaylistFollowers = new List<PlaylistFollowers>()
+                        new PlaylistSongs { Id = 1, PlaylistId = 1, SongId = 101, Position = 1 },
+                        new PlaylistSongs { Id = 2, PlaylistId = 1, SongId = 102, Position = 2 }
                     },
-                    new Playlists
-                    {
-                        Id = 2,
-                        Name = "Chill Vibes",
-                        Type = "private",
-                        UserId = 2,
-                        PlaylistSongs = new List<PlaylistSongs>(),
-                        PlaylistFollowers = new List<PlaylistFollowers>()
-                    }
-                };
+                    PlaylistFollowers = new List<PlaylistFollowers>()
+                },
+                new Playlists
+                {
+                    Id = 2,
+                    Name = "Chill Vibes",
+                    Type = "private",
+                    UserId = 2,
+                    PlaylistSongs = new List<PlaylistSongs>(),
+                    PlaylistFollowers = new List<PlaylistFollowers>()
+                }
+            };
 
             var seededAlbums = new List<Albums>
+            {
+                new Albums
                 {
-                    new Albums { Id = 1, Title = "Test Album" }
-                };
-
+                    Id = 1,
+                    Title = "Test Album",
+                    Songs = new List<Songs>
+                    {
+                        new Songs { Id = 999, Title = "Test Song", AlbumId = 1 }
+                    }
+                }
+            };
 
             mock.Setup(r => r.GetAllPlaylists()).ReturnsAsync(seededPlaylists);
 
@@ -323,16 +330,17 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.GetSongsInPlaylist(It.Is<int>(id => id == 1))).ReturnsAsync((int playlistId) =>
             {
                 var baseSongs = seededPlaylists.FirstOrDefault(p => p.Id == playlistId)?.PlaylistSongs ?? new List<PlaylistSongs>();
-              
+
                 if (baseSongs.All(ps => ps.SongId != 999))
                     return baseSongs;
                 return new List<PlaylistSongs>();
             });
 
+            // Updated to use direct Songs relationship instead of AlbumSongs
             mock.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Albums
             {
                 Id = 2,
-                AlbumSongs = new List<AlbumSongs> { new AlbumSongs { SongId = 999 } }
+                Songs = new List<Songs> { new Songs { Id = 999, AlbumId = 2 } }
             });
 
             mock.Setup(r => r.AddSongToPlaylist(It.IsAny<int>(), It.IsAny<int>()))
@@ -386,6 +394,8 @@ namespace Musify.Tests.Services
 
             return mock;
         }
+
+
 
         public static Mock<IArtistRepository> GetArtistMock()
         {
@@ -458,55 +468,93 @@ namespace Musify.Tests.Services
             var mock = new Mock<IAlbumRepository>();
 
             var seededAlbums = new List<Albums>
-            {
-                new Albums
-                {
-                    Id = 1,
-                    Title = "Debut Album",
-                    Description = "First release",
-                    Genre = "Pop",
-                    ArtistId = 1,
-                    ReleaseDate = new DateTime(2021, 3, 1),
-                    Label = "Universal"
-                },
-                new Albums
-                {
-                    Id = 2,
-                    Title = "Night Sparks",
-                    Description = "Second release",
-                    Genre = "Electronic",
-                    ArtistId = 4,
-                    ReleaseDate = new DateTime(2023, 10, 15),
-                    Label = "ElectroBeat"
-                }
-            };
+    {
+        new Albums
+        {
+            Id = 1,
+            Title = "Debut Album",
+            Description = "First release",
+            Genre = "Pop",
+            ArtistId = 1,
+            ReleaseDate = new DateTime(2021, 3, 1),
+            Label = "Universal",
+            Songs = new List<Songs>()
+        },
+        new Albums
+        {
+            Id = 2,
+            Title = "Night Sparks",
+            Description = "Second release",
+            Genre = "Electronic",
+            ArtistId = 4,
+            ReleaseDate = new DateTime(2023, 10, 15),
+            Label = "ElectroBeat",
+            Songs = new List<Songs>()
+        }
+    };
 
             var seededSongs = new List<Songs>
-            {
-                new Songs { Id = 1, Title = "Song A", Duration = new TimeSpan(0, 3, 30), CreationDate = new DateTime(2021, 1, 1) },
-                new Songs { Id = 2, Title = "Midnight Fire", Duration = new TimeSpan(0, 4, 15), CreationDate = new DateTime(2023, 6, 12) },
-                new Songs { Id = 3, Title = "Rise Again", Duration = new TimeSpan(0, 2, 58), CreationDate = new DateTime(2022, 11, 20) }
-            };
+    {
+        new Songs { Id = 1, Title = "Song A", Duration = 210, CreationDate = new DateTime(2021, 1, 1), AlbumId = 1 }, // 3:30 in seconds
+        new Songs { Id = 2, Title = "Midnight Fire", Duration = 255, CreationDate = new DateTime(2023, 6, 12), AlbumId = 2 }, // 4:15 in seconds
+        new Songs { Id = 3, Title = "Rise Again", Duration = 178, CreationDate = new DateTime(2022, 11, 20), AlbumId = 2 } // 2:58 in seconds
+    };
 
-            var albumSongs = new List<AlbumSongs>
-            {
-                new AlbumSongs { Id = 1, AlbumId = 1, SongId = 1, Position = 1 },
-                new AlbumSongs { Id = 2, AlbumId = 2, SongId = 2, Position = 1 },
-                new AlbumSongs { Id = 3, AlbumId = 2, SongId = 3, Position = 2 }
-            };
+            // Set up album-song relationships
+            seededAlbums[0].Songs.Add(seededSongs[0]); // Album 1 has Song A
+            seededAlbums[1].Songs.Add(seededSongs[1]); // Album 2 has Midnight Fire
+            seededAlbums[1].Songs.Add(seededSongs[2]); // Album 2 has Rise Again
 
             mock.Setup(r => r.GetAllAlbums()).ReturnsAsync(seededAlbums);
+
             mock.Setup(r => r.GetAllArtistAlbums(4)).ReturnsAsync(seededAlbums.Where(a => a.ArtistId == 4));
-            mock.Setup(r => r.GetAllAlbumSongs(2))
-                .ReturnsAsync(albumSongs.Where(asg => asg.AlbumId == 2)
-                    .Select(asg => seededSongs.First(s => s.Id == asg.SongId)));
-            mock.Setup(r => r.GetAlbumsById(1)).ReturnsAsync(seededAlbums.First(a => a.Id == 1));
-            mock.Setup(r => r.SearchAlbums("Debut")).ReturnsAsync(seededAlbums.Where(a => a.Title.Contains("Debut")));
-            mock.Setup(r => r.SearchAlbumsByGenre("Pop")).ReturnsAsync(seededAlbums.Where(a => a.Genre == "Pop"));
-            mock.Setup(r => r.GetAlbumSongPosition(2, 3)).ReturnsAsync(albumSongs.First(asg => asg.AlbumId == 2 && asg.SongId == 3).Position);
-            mock.Setup(r => r.CheckAlbumPosition(2, 2)).ReturnsAsync(albumSongs.Any(asg => asg.AlbumId == 2 && asg.Position == 2));
+
+            mock.Setup(r => r.GetAllAlbumSongs(It.IsAny<int>()))
+                .ReturnsAsync((int albumId) => seededSongs.Where(s => s.AlbumId == albumId));
+
+            mock.Setup(r => r.GetAlbumsById(It.IsAny<int>()))
+                .ReturnsAsync((int id) => seededAlbums.FirstOrDefault(a => a.Id == id));
+
+            mock.Setup(r => r.SearchAlbums(It.IsAny<string>()))
+                .ReturnsAsync((string query) => seededAlbums.Where(a => a.Title.Contains(query)));
+
+            mock.Setup(r => r.SearchAlbumsByGenre(It.IsAny<string>()))
+                .ReturnsAsync((string genre) => seededAlbums.Where(a => a.Genre.Contains(genre)));
+
+            mock.Setup(r => r.CreateAlbums(It.IsAny<Albums>()))
+                .Returns(Task.CompletedTask);
+
+            mock.Setup(r => r.UpdateAlbums(It.IsAny<Albums>()))
+                .Returns(Task.CompletedTask);
+
+            mock.Setup(r => r.DeleteAlbums(It.IsAny<int>()))
+                .Returns(Task.CompletedTask);
+
+            mock.Setup(r => r.AddSongToAlbum(It.IsAny<int>(), It.IsAny<int>()))
+                .Returns(Task.CompletedTask);
+
+            mock.Setup(r => r.RemoveSongFromAlbum(It.IsAny<int>()))
+                .Returns(Task.CompletedTask);
+
+            mock.Setup(r => r.SongExistsInAlbum(It.IsAny<int>(), It.IsAny<int>()))
+                .ReturnsAsync((int albumId, int songId) =>
+                    seededSongs.Any(s => s.Id == songId && s.AlbumId == albumId));
+
+            mock.Setup(r => r.GetSongAlbum(It.IsAny<int>()))
+                .ReturnsAsync((int songId) =>
+                {
+                    var song = seededSongs.FirstOrDefault(s => s.Id == songId);
+                    if (song?.AlbumId != null)
+                        return seededAlbums.FirstOrDefault(a => a.Id == song.AlbumId);
+                    return null;
+                });
+
+            mock.Setup(r => r.GetAlbumWithSongs(It.IsAny<int>()))
+                .ReturnsAsync((int albumId) => seededAlbums.FirstOrDefault(a => a.Id == albumId));
 
             return mock;
         }
+
+
     }
 }
