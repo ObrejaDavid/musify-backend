@@ -20,9 +20,9 @@ namespace Musify.Mapping
                 .Select(sa => sa.Artist?.Id ?? 0)
                 .ToList();
             dto.ArtistsStageName = src.SongArtists?
-                .Select(sa => sa.Artist?.StageName ?? "Unknown Artist")
-                .ToList()
-                ?? new List<string>();
+               .Select(sa => sa.Artist?.StageName ?? sa.Artist?.BandName ?? "Unknown Artist")
+               .ToList()
+               ?? new List<string>();
         }
 
         public static void ToDto(this Songs src, SongWithAlternativeTitlesDTO dto)
@@ -38,9 +38,9 @@ namespace Musify.Mapping
                            .ToList();
 
             dto.ArtistsStageName = src.SongArtists?
-                .Select(sa => sa.Artist?.StageName ?? "Unknown Artist")
-                .ToList()
-                ?? new List<string>();
+               .Select(sa => sa.Artist?.StageName ?? sa.Artist?.BandName ?? "Unknown Artist")
+               .ToList()
+               ?? new List<string>();
         }
 
         public static AlternativeTitleDTO ToDto(this SongAlternativeTitles src) => new()
