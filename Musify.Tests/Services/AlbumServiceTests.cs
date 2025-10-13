@@ -90,91 +90,128 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task AddSongToAlbum_ValidInputs_AddsSuccessfully()
         {
-            var newAlbumSong = new AlbumSongs { AlbumId = 1, SongId = 3, Position = 3 };
+            // Arrange
+            int albumId = 1;
+            int songId = 3;
 
-            _albumRepoMock.Setup(r => r.GetAlbumsById(1)).ReturnsAsync(new Albums { Id = 1 });
-            _songRepoMock.Setup(r => r.GetSongById(3)).ReturnsAsync(new Songs { Id = 3 });
-            _albumRepoMock.Setup(r => r.GetAlbumSongPosition(1, 3)).ReturnsAsync((int?)null);
-            _albumRepoMock.Setup(r => r.CheckAlbumPosition(1, 3)).ReturnsAsync(false);
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync(new Albums { Id = albumId });
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.SongExistsInAlbum(albumId, songId)).ReturnsAsync(false);
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync((Albums?)null); // Song not in any album
 
-            await _service.AddSongToAlbum(newAlbumSong);
+            // Act
+            await _service.AddSongToAlbum(albumId, songId);
 
-            _albumRepoMock.Verify(r => r.AddSongToAlbum(It.Is<AlbumSongs>(x => x.SongId == 3 && x.AlbumId == 1)), Times.Once);
+            // Assert
+            _albumRepoMock.Verify(r => r.AddSongToAlbum(albumId, songId), Times.Once);
         }
 
         [Fact]
-        public async Task AddSongToAlbum_AlreadyInAlbum_ThrowsException()
+        public async Task AddSongToAlbum_SongAlreadyInSameAlbum_ThrowsException()
         {
-            var albumSong = new AlbumSongs { AlbumId = 2, SongId = 3, Position = 2 };
+            int albumId = 2;
+            int songId = 3;
 
-            await Assert.ThrowsAsync<BusinessException>(() => _service.AddSongToAlbum(albumSong));
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync(new Albums { Id = albumId });
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.SongExistsInAlbum(albumId, songId)).ReturnsAsync(true);
+
+            await Assert.ThrowsAsync<BusinessException>(() => _service.AddSongToAlbum(albumId, songId));
         }
 
         [Fact]
-        public async Task DeleteAlbumSong_SongExistsInAlbum_DeletesSuccessfully()
+        public async Task AddSongToAlbum_SongAlreadyInDifferentAlbum_ThrowsException()
         {
-            _albumRepoMock.Setup(r => r.GetAlbumSongPosition(1, 2)).ReturnsAsync(3);
-            _albumRepoMock.Setup(r => r.DeleteAlbumSong(1, 2)).Returns(Task.CompletedTask);
+            int albumId = 1;
+            int songId = 3;
+            var existingAlbum = new Albums { Id = 2, Title = "Different Album" };
 
-            await _service.DeleteAlbumSong(1, 2);
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync(new Albums { Id = albumId });
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.SongExistsInAlbum(albumId, songId)).ReturnsAsync(false);
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync(existingAlbum);
 
-            _albumRepoMock.Verify(r => r.DeleteAlbumSong(1, 2), Times.Once);
+            var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.AddSongToAlbum(albumId, songId));
+            Assert.Contains("already in album", ex.Message);
         }
 
         [Fact]
-        public async Task DeleteAlbumSong_SongNotInAlbum_ThrowsBusinessException()
+        public async Task RemoveSongFromAlbum_SongExistsInAlbum_RemovesSuccessfully()
         {
-            _albumRepoMock.Setup(r => r.GetAlbumSongPosition(1, 2)).ReturnsAsync((int?)null);
+            int songId = 2;
+            var album = new Albums { Id = 1, Title = "Test Album" };
 
-            var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.DeleteAlbumSong(1, 2));
-            Assert.Equal("Song 2 is not in album!", ex.Message);
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync(album);
+
+            await _service.RemoveSongFromAlbum(songId);
+
+            _albumRepoMock.Verify(r => r.RemoveSongFromAlbum(songId), Times.Once);
         }
 
         [Fact]
-        public async Task GetAlbumSongPosition_ReturnsPosition()
+        public async Task RemoveSongFromAlbum_SongNotInAnyAlbum_ThrowsBusinessException()
         {
-            _albumRepoMock.Setup(r => r.GetAlbumSongPosition(1, 2)).ReturnsAsync(5);
+            int songId = 2;
 
-            var result = await _service.GetAlbumSongPosition(1, 2);
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync((Albums?)null);
 
-            Assert.Equal(5, result);
+            var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.RemoveSongFromAlbum(songId));
+            Assert.Equal("Song 2 is not in any album!", ex.Message);
         }
 
         [Fact]
-        public async Task CheckAlbumPosition_ReturnsTrueIfTaken()
+        public async Task GetAlbumWithSongs_ValidAlbumId_ReturnsAlbumWithSongs()
         {
-            _albumRepoMock.Setup(r => r.CheckAlbumPosition(1, 3)).ReturnsAsync(true);
+            int albumId = 1;
+            var albumWithSongs = new Albums
+            {
+                Id = albumId,
+                Title = "Test Album",
+                Songs = new List<Songs>
+                {
+                    new Songs { Id = 1, Title = "Song 1", AlbumId = albumId },
+                    new Songs { Id = 2, Title = "Song 2", AlbumId = albumId }
+                }
+            };
 
-            var result = await _service.CheckAlbumPosition(1, 3);
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync(new Albums { Id = albumId });
+            _albumRepoMock.Setup(r => r.GetAlbumWithSongs(albumId)).ReturnsAsync(albumWithSongs);
 
-            Assert.True(result);
+            var result = await _service.GetAlbumWithSongs(albumId);
+
+            Assert.NotNull(result);
+            Assert.Equal("Test Album", result.Title);
+            Assert.Equal(2, result.Songs.Count);
         }
 
         [Fact]
-        public async Task UpdateAlbumSong_ValidSongAndAlbum_UpdatesSuccessfully()
+        public async Task GetSongAlbum_SongInAlbum_ReturnsAlbum()
         {
-            var song = new AlbumSongs { AlbumId = 1, SongId = 2, Position = 1 };
+            int songId = 2;
+            var album = new Albums { Id = 1, Title = "Test Album" };
 
-            _albumRepoMock.Setup(r => r.GetAlbumsById(1)).ReturnsAsync(new Albums());
-            _songRepoMock.Setup(r => r.GetSongById(2)).ReturnsAsync(new Songs());
-            _albumRepoMock.Setup(r => r.CheckAlbumPosition(1, 1)).ReturnsAsync(false);
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync(album);
 
-            await _service.UpdateAlbumSong(song);
+            var result = await _service.GetSongAlbum(songId);
 
-            _albumRepoMock.Verify(r => r.UpdateAlbumSong(song), Times.Once);
+            Assert.NotNull(result);
+            Assert.Equal("Test Album", result.Title);
         }
 
         [Fact]
-        public async Task UpdateAlbumSong_PositionTaken_ThrowsBusinessException()
+        public async Task GetSongAlbum_SongNotInAlbum_ReturnsNull()
         {
-            var song = new AlbumSongs { AlbumId = 1, SongId = 2, Position = 1 };
+            int songId = 2;
 
-            _albumRepoMock.Setup(r => r.GetAlbumsById(1)).ReturnsAsync(new Albums());
-            _songRepoMock.Setup(r => r.GetSongById(2)).ReturnsAsync(new Songs());
-            _albumRepoMock.Setup(r => r.CheckAlbumPosition(1, 1)).ReturnsAsync(true);
+            _songRepoMock.Setup(r => r.GetSongById(songId)).ReturnsAsync(new Songs { Id = songId });
+            _albumRepoMock.Setup(r => r.GetSongAlbum(songId)).ReturnsAsync((Albums?)null);
 
-            var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.UpdateAlbumSong(song));
-            Assert.Equal("Position already taken!", ex.Message);
+            var result = await _service.GetSongAlbum(songId);
+
+            Assert.Null(result);
         }
 
         [Fact]
@@ -244,16 +281,29 @@ namespace Musify.Tests.Services
         }
 
         [Fact]
-        public async Task GetAllAlbumSongs_ReturnsList()
+        public async Task GetAllAlbumSongs_AlbumExists_ReturnsList()
         {
-            var songs = new List<Songs> { new Songs { Id = 1 } };
-            _albumRepoMock.Setup(r => r.GetAllAlbumSongs(5)).ReturnsAsync(songs);
+            int albumId = 5;
+            var songs = new List<Songs> { new Songs { Id = 1, AlbumId = albumId } };
 
-            var result = await _service.GetAllAlbumSongs(5);
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync(new Albums { Id = albumId });
+            _albumRepoMock.Setup(r => r.GetAllAlbumSongs(albumId)).ReturnsAsync(songs);
+
+            var result = await _service.GetAllAlbumSongs(albumId);
 
             Assert.Single(result);
             Assert.Equal(1, result.First().Id);
         }
 
+        [Fact]
+        public async Task GetAllAlbumSongs_AlbumNotExists_ThrowsBusinessException()
+        {
+            int albumId = 999;
+
+            _albumRepoMock.Setup(r => r.GetAlbumsById(albumId)).ReturnsAsync((Albums?)null);
+
+            var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.GetAllAlbumSongs(albumId));
+            Assert.Equal("Album 999 doesn't exist!", ex.Message);
+        }
     }
 }

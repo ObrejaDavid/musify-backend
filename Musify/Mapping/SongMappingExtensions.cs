@@ -9,14 +9,12 @@ namespace Musify.Mapping
         {
             dto.Id = src.Id;
             dto.Title = src.Title;
-            dto.Duration = src.Duration;
+            dto.Duration = src.Duration > 0 ? src.Duration : 0;
             dto.CreationDate = src.CreationDate;
             dto.ImageUrl = $"/api/Song/photo/{src.Id}";
             dto.Mp3Url = $"/api/Song/streaming/{src.Id}";
 
-            
-            dto.AlbumId = src.AlbumSongs?
-                .FirstOrDefault()?.AlbumId ?? 0;
+            dto.AlbumId = src.AlbumId ?? 0;
 
             dto.ArtistIds = src.SongArtists
                 .Select(sa => sa.Artist?.Id ?? 0)
@@ -26,12 +24,12 @@ namespace Musify.Mapping
                 .ToList()
                 ?? new List<string>();
         }
+
         public static void ToDto(this Songs src, SongWithAlternativeTitlesDTO dto)
         {
             dto.Id = src.Id;
             dto.Title = src.Title;
-            dto.Duration = src.Duration;
-            dto.CreationDate = src.CreationDate;
+            dto.Duration = src.Duration > 0 ? src.Duration : 0;
             dto.ImageUrl = $"/api/Songs/photo/{src.Id}";
             dto.Mp3Url = $"/api/Songs/streaming/{src.Id}";
 
@@ -45,9 +43,8 @@ namespace Musify.Mapping
                 ?? new List<string>();
         }
 
-
         public static AlternativeTitleDTO ToDto(this SongAlternativeTitles src) => new()
-        { 
+        {
             Title = src.AlternativeTitle!,
             Language = src.Language
         };
@@ -57,6 +54,7 @@ namespace Musify.Mapping
             var song = new Songs
             {
                 Title = dto.Title,
+                Duration = dto.Duration?.TotalSeconds > 0 ? (int)dto.Duration.Value.TotalSeconds : 0,
                 CreationDate = dto.CreationDate ?? DateTime.UtcNow
             };
 
@@ -73,7 +71,7 @@ namespace Musify.Mapping
         public static void ToEntity(this BriefSongUpdateDTO dto, Songs existing)
         {
             existing.Title = dto.Title;
-
+           
             existing.SongArtists = dto.ArtistIds?
                 .Select(artistId => new SongArtists
                 {
@@ -82,7 +80,6 @@ namespace Musify.Mapping
                 })
                 .ToList() ?? new List<SongArtists>();
         }
-
 
         public static List<SongAlternativeTitles> ToAlternativeEntities(this AlternativeTitlesSongDTO dto, int songId)
         {
@@ -101,3 +98,4 @@ namespace Musify.Mapping
         }
     }
 }
+

@@ -19,7 +19,7 @@ namespace Application.UseCases
 
         public async Task CreateAlbum(Albums album)
         {
-            if (await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
+            if (album.ArtistId.HasValue && await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
             {
                 throw new BusinessException($"Artist {album.ArtistId.Value} doesn't exist!");
             }
@@ -27,13 +27,13 @@ namespace Application.UseCases
         }
 
         public async Task<Albums?> GetAlbumsById(int id)
-        { 
+        {
             var album = await _repository.GetAlbumsById(id);
 
             if (album == null)
                 throw new BusinessException($"Album {id} doesn't exist!");
 
-            return album == null ? null : album;
+            return album;
         }
 
         public async Task<IEnumerable<Albums>> GetAllAlbums()
@@ -59,15 +59,15 @@ namespace Application.UseCases
 
         public async Task UpdateAlbums(Albums album)
         {
-            if (await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
+            if (album.ArtistId.HasValue && await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
                 throw new BusinessException($"Artist {album.ArtistId.Value} doesn't exist!");
-            
+
             await _repository.UpdateAlbums(album);
         }
 
         public async Task DeleteAlbums(int id)
         {
-            if(await _repository.GetAlbumsById(id) == null)
+            if (await _repository.GetAlbumsById(id) == null)
                 throw new BusinessException($"Album {id} doesn't exist!");
 
             await _repository.DeleteAlbums(id);
@@ -75,61 +75,72 @@ namespace Application.UseCases
 
         public async Task<IEnumerable<Songs>> GetAllAlbumSongs(int id)
         {
+            if (await _repository.GetAlbumsById(id) == null)
+                throw new BusinessException($"Album {id} doesn't exist!");
+
             return await _repository.GetAllAlbumSongs(id);
         }
 
-        public async Task AddSongToAlbum(AlbumSongs albumSong)
+        public async Task AddSongToAlbum(int albumId, int songId)
         {
-            if (await _repository.GetAlbumsById(albumSong.AlbumId) == null)
-                throw new BusinessException($"Album {albumSong.AlbumId} doesn't exist!");
+            if (await _repository.GetAlbumsById(albumId) == null)
+                throw new BusinessException($"Album {albumId} doesn't exist!");
 
-            if (await _songRepository.GetSongById(albumSong.SongId) == null)
-                throw new BusinessException($"Song {albumSong.SongId} doesn't exist!");
-           
-            if (await _repository.GetAlbumSongPosition(albumSong.AlbumId, albumSong.SongId) != null)
-                throw new BusinessException($"Song already exists in the album!");
+            if (await _songRepository.GetSongById(songId) == null)
+                throw new BusinessException($"Song {songId} doesn't exist!");
 
-            if (await _repository.CheckAlbumPosition(albumSong.AlbumId, albumSong.Position.Value))
-                throw new BusinessException($"Position {albumSong.Position.Value} already taken!");
-            
-            await _repository.AddSongToAlbum(albumSong);
+            if (await _repository.SongExistsInAlbum(albumId, songId))
+                throw new BusinessException($"Song {songId} already exists in album {albumId}!");
+
+            // Check if song is already in another album
+            var currentAlbum = await _repository.GetSongAlbum(songId);
+            if (currentAlbum != null)
+                throw new BusinessException($"Song {songId} is already in album {currentAlbum.Id}. A song can only belong to one album.");
+
+            await _repository.AddSongToAlbum(albumId, songId);
         }
 
-        public async Task DeleteAlbumSong(int albumId, int songId)
+        public async Task RemoveSongFromAlbum(int songId)
         {
-            if (await _repository.GetAlbumSongPosition(albumId, songId) == null)
-                throw new BusinessException($"Song {songId} is not in album!");
+            if (await _songRepository.GetSongById(songId) == null)
+                throw new BusinessException($"Song {songId} doesn't exist!");
 
-            await _repository.DeleteAlbumSong(albumId, songId);
+            var currentAlbum = await _repository.GetSongAlbum(songId);
+            if (currentAlbum == null)
+                throw new BusinessException($"Song {songId} is not in any album!");
+
+            await _repository.RemoveSongFromAlbum(songId);
         }
 
-        public async Task<int?> GetAlbumSongPosition(int albumId, int songId)
+        public async Task<Albums?> GetAlbumWithSongs(int albumId)
         {
-            return await  _repository.GetAlbumSongPosition(albumId, songId);
-        }
+            if (await _repository.GetAlbumsById(albumId) == null)
+                throw new BusinessException($"Album {albumId} doesn't exist!");
 
-        public async Task<bool> CheckAlbumPosition(int albumId, int position)
-        {
-            return await _repository.CheckAlbumPosition(albumId, position);
-        }
-
-        public async Task UpdateAlbumSong(AlbumSongs albumSongs)
-        {
-            if (await _repository.GetAlbumsById(albumSongs.AlbumId) == null)
-                throw new BusinessException($"Album {albumSongs.AlbumId} doesn't exist!");
-
-            if (await _songRepository.GetSongById(albumSongs.SongId) == null)
-                throw new BusinessException($"Song {albumSongs.SongId} doesn't exist!");
-
-            if (await _repository.CheckAlbumPosition(albumSongs.AlbumId, albumSongs.Position.Value))
-                throw new BusinessException($"Position already taken!");
-
-            await _repository.UpdateAlbumSong(albumSongs);
+            return await _repository.GetAlbumWithSongs(albumId);
         }
 
         public async Task<IEnumerable<Albums>> SearchAlbumsByGenre(string searchQuery)
         {
             return await _repository.SearchAlbumsByGenre(searchQuery);
+        }
+
+        public async Task<Albums?> GetSongAlbum(int songId)
+        {
+            if (await _songRepository.GetSongById(songId) == null)
+                throw new BusinessException($"Song {songId} doesn't exist!");
+
+            return await _repository.GetSongAlbum(songId);
+        }
+
+        public async Task<int> GetAlbumSongPosition(int albumId, int songId)
+        {
+            return await _repository.GetAlbumSongPosition(albumId, songId);
+        }
+
+        public async Task<bool> CheckAlbumPosition(int albumId, int position)
+        {
+            return await _repository.CheckAlbumPosition(albumId, position);
         }
     }
 }

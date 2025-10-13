@@ -178,7 +178,7 @@ namespace Musify.Tests.Services
             _mockRepo.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Albums
             {
                 Id = 2,
-                AlbumSongs = new List<AlbumSongs> { new AlbumSongs { SongId = 999 } }
+                Songs = new List<Songs> { new Songs { Id = 999 } }
             });
             _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSongs>());
             await _service.AddAlbumToPlaylist(1, 2);
@@ -220,9 +220,9 @@ namespace Musify.Tests.Services
             _mockRepo.Setup(r => r.GetAlbumWithSongs(1)).ReturnsAsync(new Albums
             {
                 Id = 1,
-                AlbumSongs = new List<AlbumSongs> {
-                    new AlbumSongs { SongId = 101 }, // already in playlist
-                    new AlbumSongs { SongId = 999 }  // not in playlist
+                Songs = new List<Songs> {
+                    new Songs { Id = 101 },
+                    new Songs { Id = 999 }
                 }
             });
             _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSongs> {

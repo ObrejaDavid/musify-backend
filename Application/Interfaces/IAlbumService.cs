@@ -10,10 +10,13 @@ public interface IAlbumService
     Task UpdateAlbums(Albums album);
     Task DeleteAlbums(int id);
     Task<IEnumerable<Songs>> GetAllAlbumSongs(int id);
-    Task AddSongToAlbum(AlbumSongs albumSongs);
-    Task DeleteAlbumSong(int albumId, int songId);
-    Task<int?> GetAlbumSongPosition(int albumId, int songId);
-    Task<bool> CheckAlbumPosition(int albumId, int position);
-    Task UpdateAlbumSong(AlbumSongs albumSongs);
+    Task AddSongToAlbum(int albumId, int songId);
+    Task RemoveSongFromAlbum(int songId);
+    Task<Albums?> GetAlbumWithSongs(int albumId);
     Task<IEnumerable<Albums>> SearchAlbumsByGenre(string searchQuery);
+    Task<Albums?> GetSongAlbum(int songId);
+
+    Task<int> GetAlbumSongPosition(int albumId, int songId);
+
+
 }
