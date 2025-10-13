@@ -12,5 +12,5 @@ public class Albums
     public DateTime? ReleaseDate { get; set; }
     public string? Label { get; set; }
     public string? ImageUrl { get; set; }
-    public ICollection<AlbumSongs> AlbumSongs { get; set; } = new List<AlbumSongs>();
+    public ICollection<Songs> Songs { get; set; } = new List<Songs>();
 }

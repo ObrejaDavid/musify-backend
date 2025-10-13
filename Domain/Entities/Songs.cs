@@ -4,17 +4,18 @@
     {
         public int Id { get; set; }
         public string Title { get; set; } = null!;
-        public TimeSpan? Duration { get; set; }
+        public int Duration { get; set; }
         public DateTime? CreationDate { get; set; }
-
+        public int PlayCount { get; set; } = 0;
         public string? Mp3Url { get; set; }
         public string? ImageUrl { get; set; }
 
-        // Relationships
+        public int? AlbumId { get; set; }
+        public Albums? Album { get; set; }
+        public int? TrackNumber { get; set; } = null;
+
         public ICollection<SongArtists> SongArtists { get; set; } = new List<SongArtists>();
         public ICollection<SongAlternativeTitles> AlternativeTitles { get; set; } = new List<SongAlternativeTitles>();
-        public ICollection<AlbumSongs> AlbumSongs { get; set; } = new List<AlbumSongs>();
         public ICollection<PlaylistSongs> PlaylistSongs { get; set; } = new List<PlaylistSongs>();
     }
-
 }

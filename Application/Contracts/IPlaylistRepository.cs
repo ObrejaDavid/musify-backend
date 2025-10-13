@@ -31,3 +31,4 @@ namespace Application.Contracts
         Task<bool> IsUserFollowingPlaylist(int playlistId, int userId);
     }
 }
+

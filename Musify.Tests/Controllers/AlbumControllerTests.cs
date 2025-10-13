@@ -110,7 +110,7 @@ namespace Musify.Tests.Controllers
             var albumId = 3;
             _albumServiceMock.Setup(s => s.GetAllAlbumSongs(albumId)).ReturnsAsync(new List<Songs>
             {
-               new() { Id = 1, Title = "Song A", Duration = new TimeSpan(0, 3, 30), CreationDate = new DateTime(2021, 1, 1) },
+               new() { Id = 1, Title = "Song A", Duration = 225, CreationDate = new DateTime(2021, 1, 1) },
             });
 
             var result = await _controller.GetAlbumSongs(albumId);

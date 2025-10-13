@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Musify.DTOs.AlbumDTOs;
-using Musify.DTOs.AlbumSongsDTOs;
 using Musify.DTOs.SongDTOs;
 using Musify.Mapping;
 using Musify.Validations;
@@ -21,7 +20,6 @@ namespace Musify.Controllers
         {
             _albumService = albumService;
             _validator = validator;
-
         }
 
         // GET /api/album
@@ -65,7 +63,6 @@ namespace Musify.Controllers
             if (errors.IsNullOrEmpty())
             {
                 var albumEntity = album.ToEntity();
-
                 await _albumService.UpdateAlbums(albumEntity);
                 return Ok();
             }
@@ -75,17 +72,15 @@ namespace Musify.Controllers
             }
         }
 
-        // POST /api/album/albumSong
         [Authorize(Roles = "admin")]
         [HttpPost("addSong")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
-        public async Task<IActionResult> AddAlbumSong([FromBody] AlbumSongsDTO albumSongsDTO)
+        public async Task<IActionResult> AddSongToAlbum([FromBody] AddSongToAlbumDTO request)
         {
-            var errors = await _validator.ValidateAddAlbumSongs(albumSongsDTO);
+            var errors = await _validator.ValidateAddSongToAlbum(request);
             if (errors.IsNullOrEmpty())
             {
-                var albumSong = albumSongsDTO.ToEntity();
-                await _albumService.AddSongToAlbum(albumSong);
+                await _albumService.AddSongToAlbum(request.AlbumId, request.SongId);
                 return Ok();
             }
             else
@@ -94,18 +89,15 @@ namespace Musify.Controllers
             }
         }
 
-
-        // GET /api/album/artist/{artistId}
         [HttpGet("artist/{artistId}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<IActionResult> GetArtistAlbums(int artistId)
         {
             var albums = await _albumService.GetAllArtistAlbums(artistId);
             var albumDTOs = albums.Select(album => album.ToDTO());
-            return albums.Any() ? Ok(albumDTOs) : NotFound();   
+            return albums.Any() ? Ok(albumDTOs) : NotFound();
         }
 
-        // GET /api/album/{albumId}/songs
         [HttpGet("{albumId}/songs")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<IActionResult> GetAlbumSongs(int albumId)
@@ -116,12 +108,10 @@ namespace Musify.Controllers
                 var dto = new BriefSongDTO();
                 song.ToDto(dto);
                 return dto;
-            }
-            );
+            });
             return songs.Any() ? Ok(songDTOs) : NotFound();
         }
 
-        // GET /api/album/search?query=...
         [HttpGet("search")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<IActionResult> Search([FromQuery] string query)
@@ -131,7 +121,6 @@ namespace Musify.Controllers
             return albums.Any() ? Ok(albumDTOs) : NotFound();
         }
 
-        // GET /api/album/search?query=...
         [HttpGet("searchGenre")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<IActionResult> SearchGenre([FromQuery] string query)
@@ -151,7 +140,14 @@ namespace Musify.Controllers
             return album == null ? NotFound() : Ok(albumDTO);
         }
 
-        // DELETE /api/album/{id}
+        [HttpGet("{id}/withSongs")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
+        public async Task<IActionResult> GetAlbumWithSongs(int id)
+        {
+            var album = await _albumService.GetAlbumWithSongs(id);
+            return album == null ? NotFound() : Ok(album);
+        }
+
         [Authorize(Roles = "admin")]
         [HttpDelete("{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Delete))]
@@ -161,41 +157,21 @@ namespace Musify.Controllers
             return Ok();
         }
 
-        // DELETE /api/album/
         [Authorize(Roles = "admin")]
-        [HttpDelete("deleteSong")]
+        [HttpDelete("removeSong/{songId}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Delete))]
-        public async Task<IActionResult> DeleteAlbumSong([FromBody] AlbumSongsDeleteDTO albumSongsDeleteDTO)
+        public async Task<IActionResult> RemoveSongFromAlbum(int songId)
         {
-            await _albumService.DeleteAlbumSong(albumSongsDeleteDTO.AlbumId, albumSongsDeleteDTO.SongId);
+            await _albumService.RemoveSongFromAlbum(songId);
             return Ok();
         }
 
-        // PUT /api/album/{albumId}/song
-        [Authorize(Roles = "admin")]
-        [HttpPut("updateSong")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Put))]
-        public async Task<IActionResult> UpdateAlbumSong([FromBody] AlbumSongsDTO albumSongsDTO)
-        {
-            var errors = await _validator.ValidateUpdateAlbumSongs(albumSongsDTO);
-            if (errors.IsNullOrEmpty())
-            {
-                var albumSong = albumSongsDTO.ToEntity();
-                await _albumService.UpdateAlbumSong(albumSong);
-                return Ok();
-            }
-            else
-            {
-                return BadRequest(errors);
-            }
-        }
-
-        [HttpGet("{albumId}/{songId}")]
+        [HttpGet("song/{songId}/album")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
-        public async Task<IActionResult> GetSongPosition(int albumId, int songId)
+        public async Task<IActionResult> GetSongAlbum(int songId)
         {
-            var position = await _albumService.GetAlbumSongPosition(albumId, songId);
-            return position == null ? NotFound() : Ok(position);
+            var album = await _albumService.GetSongAlbum(songId);
+            return album == null ? NotFound() : Ok(album.ToDTO());
         }
     }
 }
