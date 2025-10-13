@@ -14,20 +14,15 @@ public class AlbumRepository : IAlbumRepository
         _context = context;
     }
 
-    public async Task AddSongToAlbum(AlbumSongs albumSong)
+    public async Task AddSongToAlbum(int albumId, int songId)
     {
-        _context.Set<AlbumSongs>().Add(albumSong);
-        await _context.SaveChangesAsync();
+        var song = await _context.Songs.FindAsync(songId);
+        if (song != null)
+        {
+            song.AlbumId = albumId;
+            await _context.SaveChangesAsync();
+        }
     }
-
-    public async Task<bool> CheckAlbumPosition(int albumId, int position)
-    {
-        var song = _context.AlbumSongs.Where(s => s.AlbumId == albumId).Select(s => s.Position);
-        if (song.Contains(position))
-            return true;
-        return false;
-            
-     }
 
     public async Task CreateAlbums(Albums album)
     {
@@ -38,16 +33,28 @@ public class AlbumRepository : IAlbumRepository
     public async Task DeleteAlbums(int id)
     {
         var album = await _context.Albums.FindAsync(id);
-        _context.Albums.Remove(album);
-        await _context.SaveChangesAsync();
+        if (album != null)
+        {
+            // Remove album reference from all songs in this album
+            var songs = await _context.Songs.Where(s => s.AlbumId == id).ToListAsync();
+            foreach (var song in songs)
+            {
+                song.AlbumId = null;
+            }
+
+            _context.Albums.Remove(album);
+            await _context.SaveChangesAsync();
+        }
     }
 
-    public async Task DeleteAlbumSong(int albumId, int songId)
+    public async Task RemoveSongFromAlbum(int songId)
     {
-        var albumSong = await _context.AlbumSongs
-        .FirstOrDefaultAsync(asg => asg.AlbumId == albumId && asg.SongId == songId);
-        _context.AlbumSongs.Remove(albumSong);
-        await _context.SaveChangesAsync();
+        var song = await _context.Songs.FindAsync(songId);
+        if (song != null)
+        {
+            song.AlbumId = null;
+            await _context.SaveChangesAsync();
+        }
     }
 
     public async Task<Albums?> GetAlbumsById(int id)
@@ -55,11 +62,13 @@ public class AlbumRepository : IAlbumRepository
         return await _context.Albums.FindAsync(id);
     }
 
-    public async Task<int?> GetAlbumSongPosition(int albumId, int songId)
+    public async Task<Albums?> GetAlbumWithSongs(int albumId)
     {
-        var albumSong = await _context.AlbumSongs
-        .FirstOrDefaultAsync(asg => asg.AlbumId == albumId && asg.SongId == songId);
-        return albumSong == null ? null : albumSong.Position;
+        return await _context.Albums
+            .Include(a => a.Songs)
+                .ThenInclude(s => s.SongArtists)
+                .ThenInclude(sa => sa.Artist)
+            .FirstOrDefaultAsync(a => a.Id == albumId);
     }
 
     public async Task<IEnumerable<Albums>> GetAllAlbums()
@@ -67,14 +76,11 @@ public class AlbumRepository : IAlbumRepository
 
     public async Task<IEnumerable<Songs>> GetAllAlbumSongs(int albumId)
     {
-        return await _context.AlbumSongs
-        .Where(asg => asg.AlbumId == albumId)
-        .OrderBy(asg => asg.Position)
-        .Include(asg => asg.Song)                
-        .ThenInclude(s => s.SongArtists)      
-        .ThenInclude(sa => sa.Artist)          
-        .Select(asg => asg.Song)                   
-        .ToListAsync();
+        return await _context.Songs
+            .Where(s => s.AlbumId == albumId)
+            .Include(s => s.SongArtists)
+            .ThenInclude(sa => sa.Artist)
+            .ToListAsync();
     }
 
     public async Task<IEnumerable<Albums>> GetAllArtistAlbums(int artistId)
@@ -84,7 +90,7 @@ public class AlbumRepository : IAlbumRepository
     {
         return await _context.Albums
                       .Where(a => a.Title.Contains(searchQuery))
-                      .ToListAsync(); 
+                      .ToListAsync();
     }
 
     public async Task<IEnumerable<Albums>> SearchAlbumsByGenre(string searchQuery)
@@ -97,25 +103,56 @@ public class AlbumRepository : IAlbumRepository
     public async Task UpdateAlbums(Albums updatedAlbum)
     {
         var existing = await _context.Albums.FindAsync(updatedAlbum.Id);
+        if (existing != null)
+        {
+            existing.Title = updatedAlbum.Title;
+            existing.Description = updatedAlbum.Description;
+            existing.Genre = updatedAlbum.Genre;
+            existing.ReleaseDate = updatedAlbum.ReleaseDate;
+            existing.Label = updatedAlbum.Label;
+            existing.ArtistId = updatedAlbum.ArtistId;
+            existing.ImageUrl = updatedAlbum.ImageUrl;
 
-        existing.Title = updatedAlbum.Title;
-        existing.Description = updatedAlbum.Description;
-        existing.Genre = updatedAlbum.Genre;
-        existing.ReleaseDate = updatedAlbum.ReleaseDate;
-        existing.Label = updatedAlbum.Label;
-        existing.ArtistId = updatedAlbum.ArtistId;
-
-        await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
+        }
     }
 
-    public async Task UpdateAlbumSong(AlbumSongs albumSong)
+    public async Task<bool> SongExistsInAlbum(int albumId, int songId)
     {
-        var song = await _context.AlbumSongs
-       .FirstOrDefaultAsync(asg => asg.AlbumId == albumSong.AlbumId && asg.SongId == albumSong.SongId);
+        return await _context.Songs
+            .AnyAsync(s => s.Id == songId && s.AlbumId == albumId);
+    }
 
-        song.SongId = albumSong.SongId;
-        song.AlbumId = albumSong.AlbumId;
-        song.Position = albumSong.Position;
-        await _context.SaveChangesAsync();
+    public async Task<Albums?> GetSongAlbum(int songId)
+    {
+        var song = await _context.Songs
+            .Include(s => s.Album)
+            .FirstOrDefaultAsync(s => s.Id == songId);
+
+        return song?.Album;
+    }
+
+    public async Task<int> GetAlbumSongPosition(int albumId, int songId)
+    {
+        var song = await _context.Songs
+            .Where(s => s.AlbumId == albumId && s.Id == songId)
+            .FirstOrDefaultAsync();
+
+        if (song == null )
+        {
+            throw new InvalidOperationException("Song not found in the specified album.");
+        }
+        if (!song.TrackNumber.HasValue)
+        {
+            throw new InvalidOperationException("Song position is not set.");
+        }
+
+        return song.TrackNumber.Value;
+    }
+
+    public async Task<bool> CheckAlbumPosition(int albumId, int position)
+    {
+        return await _context.Songs
+            .AnyAsync(s => s.AlbumId == albumId && s.TrackNumber == position);
     }
 }

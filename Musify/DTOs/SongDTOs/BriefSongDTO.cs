@@ -7,7 +7,7 @@
 
         public List<String>? ArtistsStageName { get; set; }
 
-        public TimeSpan? Duration { get; set; }
+        public int? Duration { get; set; }
         public DateTime? CreationDate { get; set; }
 
         public List<int>? ArtistIds { get; set; }

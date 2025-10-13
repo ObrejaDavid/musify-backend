@@ -137,10 +137,12 @@ namespace Application.UseCases
 
             await _repo.UpdatePlaylistSongsOrder(songs);
         }
+
         public async Task<bool> IsUserFollowingPlaylist(int playlistId, int userId)
         {
             return await _repo.IsUserFollowingPlaylist(playlistId, userId);
         }
+
         public async Task FollowPublicPlaylist(int playlistId, int userId)
         {
             var playlist = await _repo.GetPlaylistById(playlistId);
@@ -163,7 +165,6 @@ namespace Application.UseCases
 
             await _repo.FollowPublicPlaylist(playlistId, userId);
         }
-
 
         public async Task UnfollowPublicPlaylist(int playlistId, int userId)
         {
@@ -191,7 +192,7 @@ namespace Application.UseCases
                 throw new BusinessException("Album does not exist.");
 
             var album = await _repo.GetAlbumWithSongs(albumId);
-            if (album == null || album.AlbumSongs == null || !album.AlbumSongs.Any())
+            if (album == null || album.Songs == null || !album.Songs.Any()) 
                 throw new BusinessException("Album has no songs.");
 
             await _repo.AddAlbumSongsToPlaylist(playlistId, albumId);
@@ -214,3 +215,4 @@ namespace Application.UseCases
         }
     }
 }
+

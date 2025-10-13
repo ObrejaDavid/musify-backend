@@ -112,7 +112,7 @@ namespace Musify.Tests.Controllers
                 {
                     Id           = 1,
                     Title        = "Sunrise Serenade",
-                    Duration     = TimeSpan.Parse("00:04:12"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2020, 6, 15),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -147,7 +147,7 @@ namespace Musify.Tests.Controllers
                 {
                     Id           = 2,
                     Title        = "Midnight Echoes",
-                    Duration     = TimeSpan.Parse("00:05:03"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2021, 1, 23),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -182,7 +182,7 @@ namespace Musify.Tests.Controllers
                 {
                     Id           = 3,
                     Title        = "Ocean Whispers",
-                    Duration     = TimeSpan.Parse("00:03:45"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2019, 9, 5),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -217,7 +217,7 @@ namespace Musify.Tests.Controllers
                 {
                     Id           = 4,
                     Title        = "City Lights",
-                    Duration     = TimeSpan.Parse("00:04:55"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2022, 3, 12),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -252,7 +252,7 @@ namespace Musify.Tests.Controllers
                 {
                     Id           = 5,
                     Title        = "Desert Sunrise",
-                    Duration     = TimeSpan.Parse("00:06:20"),
+                    Duration     = 225,
                     CreationDate = new DateTime(2020, 11, 30),
                     AlternativeTitles = new List<SongAlternativeTitles>
                     {
@@ -388,28 +388,20 @@ namespace Musify.Tests.Controllers
 
             var seededSongs = new List<Songs>
             {
-                new Songs { Id = 1, Title = "Song A", Duration = new TimeSpan(0, 3, 30), CreationDate = new DateTime(2021, 1, 1) },
-                new Songs { Id = 2, Title = "Midnight Fire", Duration = new TimeSpan(0, 4, 15), CreationDate = new DateTime(2023, 6, 12) },
-                new Songs { Id = 3, Title = "Rise Again", Duration = new TimeSpan(0, 2, 58), CreationDate = new DateTime(2022, 11, 20) }
+                new Songs { Id = 1, Title = "Song A", Duration = 225, CreationDate = new DateTime(2021, 1, 1) },
+                new Songs { Id = 2, Title = "Midnight Fire", Duration = 225, CreationDate = new DateTime(2023, 6, 12) },
+                new Songs { Id = 3, Title = "Rise Again", Duration = 225, CreationDate = new DateTime(2022, 11, 20) }
             };
 
-            var albumSongs = new List<AlbumSongs>
-            {
-                new AlbumSongs { Id = 1, AlbumId = 1, SongId = 1, Position = 1 },
-                new AlbumSongs { Id = 2, AlbumId = 2, SongId = 2, Position = 1 },
-                new AlbumSongs { Id = 3, AlbumId = 2, SongId = 3, Position = 2 }
-            };
+   
 
             mock.Setup(r => r.GetAllAlbums()).ReturnsAsync(seededAlbums);
             mock.Setup(r => r.GetAllArtistAlbums(4)).ReturnsAsync(seededAlbums.Where(a => a.ArtistId == 4));
-            mock.Setup(r => r.GetAllAlbumSongs(2))
-                .ReturnsAsync(albumSongs.Where(asg => asg.AlbumId == 2)
-                    .Select(asg => seededSongs.First(s => s.Id == asg.SongId)));
+            
             mock.Setup(r => r.GetAlbumsById(1)).ReturnsAsync(seededAlbums.First(a => a.Id == 1));
             mock.Setup(r => r.SearchAlbums("Debut")).ReturnsAsync(seededAlbums.Where(a => a.Title.Contains("Debut")));
             mock.Setup(r => r.SearchAlbumsByGenre("Pop")).ReturnsAsync(seededAlbums.Where(a => a.Genre == "Pop"));
-            mock.Setup(r => r.GetAlbumSongPosition(2, 3)).ReturnsAsync(albumSongs.First(asg => asg.AlbumId == 2 && asg.SongId == 3).Position);
-            mock.Setup(r => r.CheckAlbumPosition(2, 2)).ReturnsAsync(albumSongs.Any(asg => asg.AlbumId == 2 && asg.Position == 2));
+          
 
             var service = new Mock<AlbumService>(mock.Object);
             return service;

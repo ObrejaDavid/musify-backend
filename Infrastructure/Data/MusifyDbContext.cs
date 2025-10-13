@@ -15,7 +15,6 @@ namespace Infrastructure.Data
 
         public DbSet<SongArtists> SongArtists { get; set; }
         public DbSet<SongAlternativeTitles> SongAlternativeTitles { get; set; }
-        public DbSet<AlbumSongs> AlbumSongs { get; set; }
         public DbSet<PlaylistSongs> PlaylistSongs { get; set; }
         public DbSet<PlaylistFollowers> PlaylistFollowers { get; set; }
 
@@ -75,8 +74,11 @@ namespace Infrastructure.Data
                       .HasMaxLength(255)
                       .IsRequired();
 
-                entity.Property(s => s.Duration)
-                      .HasColumnType("time");
+                entity.Property(s => s.Duration);
+
+                entity.Property(s => s.PlayCount);
+
+                entity.Property(s => s.TrackNumber);
 
                 entity.Property(s => s.CreationDate)
                       .HasColumnType("date");
@@ -86,6 +88,11 @@ namespace Infrastructure.Data
 
                 entity.Property(s => s.ImageUrl)
                       .HasMaxLength(1000);
+
+                entity.HasOne(s => s.Album)
+                      .WithMany(a => a.Songs)
+                      .HasForeignKey(s => s.AlbumId)
+                      .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Albums>(entity =>
@@ -93,6 +100,8 @@ namespace Infrastructure.Data
                 entity.ToTable("Albums");
 
                 entity.HasKey(a => a.Id);
+
+                entity.Property(a => a.Description).HasColumnType("varchar(max)");
 
                 entity.Property(a => a.Title)
                       .HasMaxLength(255)
@@ -141,7 +150,8 @@ namespace Infrastructure.Data
                 entity.HasOne(p => p.User)
                       .WithMany(u => u.Playlists)
                       .HasForeignKey(p => p.UserId)
-                      .OnDelete(DeleteBehavior.Cascade);
+                      .OnDelete(DeleteBehavior.Cascade)
+                      .IsRequired(false);
             });
 
             modelBuilder.Entity<Artists>(entity =>
@@ -183,10 +193,14 @@ namespace Infrastructure.Data
             });
 
             modelBuilder.Entity<Artists>()
-                .HasMany(a => a.Members)
-                .WithMany(a => a.Bands)
-                .UsingEntity(j => j.ToTable("ArtistsArtists"));
-            
+                        .HasMany(a => a.Members)
+                        .WithMany(a => a.Bands)
+                        .UsingEntity<Dictionary<string, object>>(
+                            "ArtistsArtists",
+                            j => j.HasOne<Artists>().WithMany().HasForeignKey("MembersId"),
+                            j => j.HasOne<Artists>().WithMany().HasForeignKey("BandsId")
+                        );
+
 
             modelBuilder.Entity<SongArtists>(entity =>
             {
@@ -217,24 +231,6 @@ namespace Infrastructure.Data
                       .HasForeignKey(x => x.SongId);
             });
 
-            modelBuilder.Entity<AlbumSongs>(entity =>
-            {
-                entity.ToTable("AlbumSongs");
-
-                entity.HasKey(x => x.Id);
-
-                entity.Property(x => x.Position);
-
-                entity.HasOne(x => x.Album)
-                      .WithMany(a => a.AlbumSongs)
-                      .HasForeignKey(x => x.AlbumId);
-
-                entity.HasOne(x => x.Song)
-                      .WithMany(s => s.AlbumSongs)
-                      .HasForeignKey(x => x.SongId);
-            });
-
-
             modelBuilder.Entity<PlaylistSongs>(entity =>
             {
                 entity.ToTable("PlaylistSongs");
@@ -261,7 +257,8 @@ namespace Infrastructure.Data
                 entity.HasOne(pf => pf.User)
                       .WithMany(u => u.PlaylistFollowers)
                       .HasForeignKey(pf => pf.UserId)
-                      .OnDelete(DeleteBehavior.Restrict);
+                      .OnDelete(DeleteBehavior.Restrict)
+                      .IsRequired(false);
 
                 entity.HasOne(pf => pf.Playlist)
                       .WithMany(p => p.PlaylistFollowers)
