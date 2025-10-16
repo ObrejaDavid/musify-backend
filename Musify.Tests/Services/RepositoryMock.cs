@@ -10,10 +10,10 @@ namespace Musify.Tests.Services
         {
             var mock = new Mock<IUserRepository>();
 
-            var seededUsers = new List<Users>
+            var seededUsers = new List<User>
             {
-                new Users { Id = 1, FirstName = "John", LastName = "Doe", Email = "john@example.com", Token = "" },
-                new Users { Id = 2, FirstName = "Jane", LastName = "Smith", Email = "jane@example.com", Token = "" },
+                new User { Id = 1, FirstName = "John", LastName = "Doe", Email = "john@example.com", Token = "" },
+                new User { Id = 2, FirstName = "Jane", LastName = "Smith", Email = "jane@example.com", Token = "" },
             };
 
             mock.Setup(r => r.GetAllUsers()).ReturnsAsync(seededUsers);
@@ -28,9 +28,9 @@ namespace Musify.Tests.Services
         {
             var mock = new Mock<ISongRepository>();
 
-            var seededSongs = new List<Songs>
+            var seededSongs = new List<Song>
             {
-                new Songs
+                new Song
                 {
                     Id           = 1,
                     Title        = "Sunrise Serenade",
@@ -51,13 +51,13 @@ namespace Musify.Tests.Services
                             Language         = "Spanish"
                         }
                     },
-                    SongArtists = new List<SongArtists>
+                    SongArtists = new List<SongArtist>
                     {
-                        new SongArtists {
+                        new SongArtist {
                             Id       = 201,
                             SongId   = 1,
                             ArtistId = 11,
-                            Artist   = new Artists {
+                            Artist   = new Artist {
                                 Id        = 11,
                                 StageName = "Dawn Ensemble",
                                 Type      = "band"
@@ -65,7 +65,7 @@ namespace Musify.Tests.Services
                         }
                     }
                 },
-                new Songs
+                new Song
                 {
                     Id           = 2,
                     Title        = "Midnight Echoes",
@@ -86,13 +86,13 @@ namespace Musify.Tests.Services
                             Language         = "Spanish"
                         }
                     },
-                    SongArtists = new List<SongArtists>
+                    SongArtists = new List<SongArtist>
                     {
-                        new SongArtists {
+                        new SongArtist {
                             Id       = 202,
                             SongId   = 2,
                             ArtistId = 12,
-                            Artist   = new Artists {
+                            Artist   = new Artist {
                                 Id        = 12,
                                 StageName = "Night Whispers",
                                 Type      = "band"
@@ -100,7 +100,7 @@ namespace Musify.Tests.Services
                         }
                     }
                 },
-                new Songs
+                new Song
                 {
                     Id           = 3,
                     Title        = "Ocean Whispers",
@@ -121,13 +121,13 @@ namespace Musify.Tests.Services
                             Language         = "Spanish"
                         }
                     },
-                    SongArtists = new List<SongArtists>
+                    SongArtists = new List<SongArtist>
                     {
-                        new SongArtists {
+                        new SongArtist {
                             Id       = 203,
                             SongId   = 3,
                             ArtistId = 13,
-                            Artist   = new Artists {
+                            Artist   = new Artist {
                                 Id        = 13,
                                 StageName = "Wave Riders",
                                 Type      = "band"
@@ -135,7 +135,7 @@ namespace Musify.Tests.Services
                         }
                     }
                 },
-                new Songs
+                new Song
                 {
                     Id           = 4,
                     Title        = "City Lights",
@@ -156,13 +156,13 @@ namespace Musify.Tests.Services
                             Language         = "Spanish"
                         }
                     },
-                    SongArtists = new List<SongArtists>
+                    SongArtists = new List<SongArtist>
                     {
-                        new SongArtists {
+                        new SongArtist {
                             Id       = 204,
                             SongId   = 4,
                             ArtistId = 14,
-                            Artist   = new Artists {
+                            Artist   = new Artist {
                                 Id        = 14,
                                 StageName = "Urban Pulse",
                                 Type      = "band"
@@ -170,7 +170,7 @@ namespace Musify.Tests.Services
                         }
                     }
                 },
-                new Songs
+                new Song
                 {
                     Id           = 5,
                     Title        = "Desert Sunrise",
@@ -191,13 +191,13 @@ namespace Musify.Tests.Services
                             Language         = "Spanish"
                         }
                     },
-                    SongArtists = new List<SongArtists>
+                    SongArtists = new List<SongArtist>
                     {
-                        new SongArtists {
+                        new SongArtist {
                             Id       = 205,
                             SongId   = 5,
                             ArtistId = 15,
-                            Artist   = new Artists {
+                            Artist   = new Artist {
                                 Id        = 15,
                                 StageName = "Sandstorm Symphony",
                                 Type      = "band"
@@ -213,24 +213,24 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.GetSongById(It.IsAny<int>()))
                 .ReturnsAsync((int id) => seededSongs.Find(s => s.Id == id));
 
-            mock.Setup(r => r.AddSong(It.IsAny<Songs>()))
-                .ReturnsAsync((Songs song) =>
+            mock.Setup(r => r.AddSong(It.IsAny<Song>()))
+                .ReturnsAsync((Song song) =>
                 {
                     song.Id = seededSongs.Max(s => s.Id) + 1;
                     seededSongs.Add(song);
                     return song;
                 });
 
-            mock.Setup(r => r.UpdateSong(It.IsAny<Songs>()))
+            mock.Setup(r => r.UpdateSong(It.IsAny<Song>()))
                 .Returns(Task.CompletedTask)
-                .Callback<Songs>(song =>
+                .Callback<Song>(song =>
                 {
                     var idx = seededSongs.FindIndex(s => s.Id == song.Id);
                     if (idx >= 0) seededSongs[idx].Title = song.Title;
                 });
 
-            mock.Setup(r => r.DeleteSong(It.IsAny<Songs>()))
-                .Returns<Songs>(toDelete =>
+            mock.Setup(r => r.DeleteSong(It.IsAny<Song>()))
+                .Returns<Song>(toDelete =>
                 {
                     var existing = seededSongs.FirstOrDefault(s => s.Id == toDelete.Id);
                     if (existing != null)
@@ -274,41 +274,41 @@ namespace Musify.Tests.Services
         {
             var mock = new Mock<IPlaylistRepository>();
 
-            var seededPlaylists = new List<Playlists>
+            var seededPlaylists = new List<Playlist>
             {
-                new Playlists
+                new Playlist
                 {
                     Id = 1,
                     Name = "My Favourites",
                     Type = "public",
                     UserId = 1,
-                    PlaylistSongs = new List<PlaylistSongs>
+                    PlaylistSongs = new List<PlaylistSong>
                     {
-                        new PlaylistSongs { Id = 1, PlaylistId = 1, SongId = 101, Position = 1 },
-                        new PlaylistSongs { Id = 2, PlaylistId = 1, SongId = 102, Position = 2 }
+                        new PlaylistSong { Id = 1, PlaylistId = 1, SongId = 101, Position = 1 },
+                        new PlaylistSong { Id = 2, PlaylistId = 1, SongId = 102, Position = 2 }
                     },
-                    PlaylistFollowers = new List<PlaylistFollowers>()
+                    PlaylistFollowers = new List<PlaylistFollower>()
                 },
-                new Playlists
+                new Playlist
                 {
                     Id = 2,
                     Name = "Chill Vibes",
                     Type = "private",
                     UserId = 2,
-                    PlaylistSongs = new List<PlaylistSongs>(),
-                    PlaylistFollowers = new List<PlaylistFollowers>()
+                    PlaylistSongs = new List<PlaylistSong>(),
+                    PlaylistFollowers = new List<PlaylistFollower>()
                 }
             };
 
-            var seededAlbums = new List<Albums>
+            var seededAlbums = new List<Album>
             {
-                new Albums
+                new Album
                 {
                     Id = 1,
                     Title = "Test Album",
-                    Songs = new List<Songs>
+                    Songs = new List<Song>
                     {
-                        new Songs { Id = 999, Title = "Test Song", AlbumId = 1 }
+                        new Song { Id = 999, Title = "Test Song", AlbumId = 1 }
                     }
                 }
             };
@@ -318,10 +318,10 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.GetPlaylistById(It.IsAny<int>()))
                 .ReturnsAsync((int id) => seededPlaylists.FirstOrDefault(p => p.Id == id));
 
-            mock.Setup(r => r.CreatePlaylist(It.IsAny<Playlists>()))
+            mock.Setup(r => r.CreatePlaylist(It.IsAny<Playlist>()))
                 .Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.UpdatePlaylist(It.IsAny<Playlists>()))
+            mock.Setup(r => r.UpdatePlaylist(It.IsAny<Playlist>()))
                 .Returns(Task.CompletedTask);
 
             mock.Setup(r => r.DeletePlaylist(It.IsAny<int>()))
@@ -329,18 +329,18 @@ namespace Musify.Tests.Services
 
             mock.Setup(r => r.GetSongsInPlaylist(It.Is<int>(id => id == 1))).ReturnsAsync((int playlistId) =>
             {
-                var baseSongs = seededPlaylists.FirstOrDefault(p => p.Id == playlistId)?.PlaylistSongs ?? new List<PlaylistSongs>();
+                var baseSongs = seededPlaylists.FirstOrDefault(p => p.Id == playlistId)?.PlaylistSongs ?? new List<PlaylistSong>();
 
                 if (baseSongs.All(ps => ps.SongId != 999))
                     return baseSongs;
-                return new List<PlaylistSongs>();
+                return new List<PlaylistSong>();
             });
 
             // Updated to use direct Songs relationship instead of AlbumSongs
-            mock.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Albums
+            mock.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Album
             {
                 Id = 2,
-                Songs = new List<Songs> { new Songs { Id = 999, AlbumId = 2 } }
+                Songs = new List<Song> { new Song { Id = 999, AlbumId = 2 } }
             });
 
             mock.Setup(r => r.AddSongToPlaylist(It.IsAny<int>(), It.IsAny<int>()))
@@ -358,8 +358,6 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.AlbumExists(It.IsAny<int>()))
                 .ReturnsAsync((int albumId) => seededAlbums.Any(a => a.Id == albumId));
 
-            mock.Setup(r => r.GetAlbumWithSongs(It.IsAny<int>()))
-                .ReturnsAsync((int albumId) => seededAlbums.FirstOrDefault(a => a.Id == albumId));
 
             mock.Setup(r => r.AddAlbumSongsToPlaylist(It.IsAny<int>(), It.IsAny<int>()))
                 .Returns(Task.CompletedTask);
@@ -376,7 +374,7 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.GetFollowedPlaylists(It.IsAny<int>()))
                 .ReturnsAsync(seededPlaylists.Where(p => p.Type == "public"));
 
-            mock.Setup(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSongs>>()))
+            mock.Setup(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSong>>()))
                 .Returns(Task.CompletedTask);
 
             mock.Setup(r => r.FollowPublicPlaylist(It.IsAny<int>(), It.IsAny<int>()))
@@ -401,9 +399,9 @@ namespace Musify.Tests.Services
         {
             var mock = new Mock<IArtistRepository>();
 
-            var seededArtists = new List<Artists>
+            var seededArtists = new List<Artist>
             {
-                new Artists
+                new Artist
                 {
                     Id = 1,
                     FirstName = "John",
@@ -413,7 +411,7 @@ namespace Musify.Tests.Services
                     ActiveStart = new DateTime(2010, 1, 1),
                     ActiveEnd = null
                 },
-                new Artists
+                new Artist
                 {
                     Id = 2,
                     BandName = "The Rockers",
@@ -422,7 +420,7 @@ namespace Musify.Tests.Services
                     ActiveStart = new DateTime(2005, 1, 1),
                     ActiveEnd = null
                 },
-                new Artists
+                new Artist
                 {
                     Id = 3,
                     FirstName = "Emily",
@@ -441,15 +439,15 @@ namespace Musify.Tests.Services
 
             mock.Setup(r => r.GetArtistById(It.IsAny<int>())).ReturnsAsync((int id) => seededArtists.FirstOrDefault(a => a.Id == id));
 
-            mock.Setup(r => r.AddArtist(It.IsAny<Artists>())).Callback<Artists>(artist => seededArtists.Add(artist)).Returns(Task.CompletedTask);
+            mock.Setup(r => r.AddArtist(It.IsAny<Artist>())).Callback<Artist>(artist => seededArtists.Add(artist)).Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.UpdateArtist(It.IsAny<Artists>())).Returns(Task.CompletedTask);
+            mock.Setup(r => r.UpdateArtist(It.IsAny<Artist>())).Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.DeleteArtist(It.IsAny<Artists>())).Callback<Artists>(artist => seededArtists.Remove(artist)).Returns(Task.CompletedTask);
+            mock.Setup(r => r.DeleteArtist(It.IsAny<Artist>())).Callback<Artist>(artist => seededArtists.Remove(artist)).Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.AddBandMember(It.IsAny<Artists>(), It.IsAny<Artists>())).Returns(Task.CompletedTask);
+            mock.Setup(r => r.AddBand(It.IsAny<Artist>())).Callback<Artist>(band => seededArtists.Add(band)).Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.RemoveBandMember(It.IsAny<Artists>(), It.IsAny<Artists>())).Returns(Task.CompletedTask);
+            mock.Setup(r => r.RemoveBand(It.IsAny<Artist>())).Callback<Artist>(band => seededArtists.Remove(band)).Returns(Task.CompletedTask);
 
             mock.Setup(r => r.Search(It.IsAny<string>()))
                 .ReturnsAsync((string name) =>
@@ -467,38 +465,38 @@ namespace Musify.Tests.Services
         {
             var mock = new Mock<IAlbumRepository>();
 
-            var seededAlbums = new List<Albums>
-    {
-        new Albums
-        {
-            Id = 1,
-            Title = "Debut Album",
-            Description = "First release",
-            Genre = "Pop",
-            ArtistId = 1,
-            ReleaseDate = new DateTime(2021, 3, 1),
-            Label = "Universal",
-            Songs = new List<Songs>()
-        },
-        new Albums
-        {
-            Id = 2,
-            Title = "Night Sparks",
-            Description = "Second release",
-            Genre = "Electronic",
-            ArtistId = 4,
-            ReleaseDate = new DateTime(2023, 10, 15),
-            Label = "ElectroBeat",
-            Songs = new List<Songs>()
-        }
-    };
+            var seededAlbums = new List<Album>
+            {
+                new Album
+                {
+                    Id = 1,
+                    Title = "Debut Album",
+                    Description = "First release",
+                    Genre = "Pop",
+                    ArtistId = 1,
+                    ReleaseDate = new DateTime(2021, 3, 1),
+                    Label = "Universal",
+                    Songs = new List<Song>()
+                },
+                new Album
+                {
+                    Id = 2,
+                    Title = "Night Sparks",
+                    Description = "Second release",
+                    Genre = "Electronic",
+                    ArtistId = 4,
+                    ReleaseDate = new DateTime(2023, 10, 15),
+                    Label = "ElectroBeat",
+                    Songs = new List<Song>()
+                }
+            };
 
-            var seededSongs = new List<Songs>
-    {
-        new Songs { Id = 1, Title = "Song A", Duration = 210, CreationDate = new DateTime(2021, 1, 1), AlbumId = 1 }, // 3:30 in seconds
-        new Songs { Id = 2, Title = "Midnight Fire", Duration = 255, CreationDate = new DateTime(2023, 6, 12), AlbumId = 2 }, // 4:15 in seconds
-        new Songs { Id = 3, Title = "Rise Again", Duration = 178, CreationDate = new DateTime(2022, 11, 20), AlbumId = 2 } // 2:58 in seconds
-    };
+            var seededSongs = new List<Song>
+            {
+                new Song { Id = 1, Title = "Song A", Duration = 210, CreationDate = new DateTime(2021, 1, 1), AlbumId = 1 }, // 3:30 in seconds
+                new Song { Id = 2, Title = "Midnight Fire", Duration = 255, CreationDate = new DateTime(2023, 6, 12), AlbumId = 2 }, // 4:15 in seconds
+                new Song { Id = 3, Title = "Rise Again", Duration = 178, CreationDate = new DateTime(2022, 11, 20), AlbumId = 2 } // 2:58 in seconds
+            };
 
             // Set up album-song relationships
             seededAlbums[0].Songs.Add(seededSongs[0]); // Album 1 has Song A
@@ -521,10 +519,10 @@ namespace Musify.Tests.Services
             mock.Setup(r => r.SearchAlbumsByGenre(It.IsAny<string>()))
                 .ReturnsAsync((string genre) => seededAlbums.Where(a => a.Genre.Contains(genre)));
 
-            mock.Setup(r => r.CreateAlbums(It.IsAny<Albums>()))
+            mock.Setup(r => r.CreateAlbums(It.IsAny<Album>()))
                 .Returns(Task.CompletedTask);
 
-            mock.Setup(r => r.UpdateAlbums(It.IsAny<Albums>()))
+            mock.Setup(r => r.UpdateAlbums(It.IsAny<Album>()))
                 .Returns(Task.CompletedTask);
 
             mock.Setup(r => r.DeleteAlbums(It.IsAny<int>()))

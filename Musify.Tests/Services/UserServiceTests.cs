@@ -21,7 +21,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GetAllUsers_ShouldReturnUsers_WhenExists()
         {
-            var users = new List<Users> { new Users { Id = 1 }, new Users { Id = 2 } };
+            var users = new List<User> { new User { Id = 1 }, new User { Id = 2 } };
             _repoMock.Setup(r => r.GetAllUsers()).ReturnsAsync(users);
 
             var result = await _service.GetAllUsers();
@@ -32,7 +32,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GetAllUsers_ShouldThrowException_WhenNoneFound()
         {
-            _repoMock.Setup(r => r.GetAllUsers()).ReturnsAsync(new List<Users>());
+            _repoMock.Setup(r => r.GetAllUsers()).ReturnsAsync(new List<User>());
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.GetAllUsers());
         }
@@ -40,7 +40,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GetUserById_ShouldReturnUser_WhenExists()
         {
-            var user = new Users { Id = 1 };
+            var user = new User { Id = 1 };
             _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync(user);
 
             var result = await _service.GetUserById(1);
@@ -51,7 +51,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GetUserById_ShouldThrowException_WhenNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.GetUserById(1));
         }
@@ -59,9 +59,9 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task UpdateUser_ShouldThrowException_WhenNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((User?)null);
 
-            var userToUpdate = new Users { Id = 1, Email = "new@email.com" };
+            var userToUpdate = new User { Id = 1, Email = "new@email.com" };
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.UpdateUser(userToUpdate));
         }
@@ -69,7 +69,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task UpdateUser_ShouldUpdateFields_WhenUserExists()
         {
-            var existingUser = new Users
+            var existingUser = new User
             {
                 Id = 1,
                 FirstName = "Old",
@@ -81,7 +81,7 @@ namespace Musify.Tests.Services
                 IsDeleted = false
             };
 
-            var updated = new Users
+            var updated = new User
             {
                 Id = 1,
                 FirstName = "New",
@@ -97,7 +97,7 @@ namespace Musify.Tests.Services
 
             await _service.UpdateUser(updated);
 
-            _repoMock.Verify(r => r.UpdateUser(It.Is<Users>(u =>
+            _repoMock.Verify(r => r.UpdateUser(It.Is<User>(u =>
                 u.FirstName == "New" &&
                 u.LastName == "New" &&
                 u.Email == "new@email.com" &&
@@ -111,7 +111,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GetUserByEmail_ShouldReturnUser_WhenExists()
         {
-            var user = new Users { Email = "found@example.com" };
+            var user = new User { Email = "found@example.com" };
             _repoMock.Setup(r => r.GetUserByEmail("found@example.com")).ReturnsAsync(user);
 
             var result = await _service.GetUserByEmail("found@example.com");
@@ -122,12 +122,12 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ResetPassword_ShouldSucceed_WhenValid()
         {
-            var user = new Users { Token = "abc123" };
+            var user = new User { Token = "abc123" };
             _repoMock.Setup(r => r.GetUserByToken("abc123")).ReturnsAsync(user);
 
-            Users? updatedUser = null;
-            _repoMock.Setup(r => r.UpdateUser(It.IsAny<Users>()))
-                     .Callback<Users>(u => updatedUser = u);
+            User? updatedUser = null;
+            _repoMock.Setup(r => r.UpdateUser(It.IsAny<User>()))
+                     .Callback<User>(u => updatedUser = u);
 
             var result = await _service.ResetPassword("abc123", "Valid1@Pass");
 
@@ -140,7 +140,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ResetPassword_ShouldThrowException_WhenUserNotFound()
         {
-            _repoMock.Setup(r => r.GetUserByToken("invalid")).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserByToken("invalid")).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.ResetPassword("invalid", "Valid1@Pass"));
         }
@@ -148,7 +148,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangeUserRole_ShouldUpdateRole_WhenUserExists()
         {
-            var user = new Users { Id = 1, Role = "user" };
+            var user = new User { Id = 1, Role = "user" };
             _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync(user);
 
             await _service.ChangeUserRole(1, "admin");
@@ -160,7 +160,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangeUserRole_ShouldThrowException_WhenUserNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(99)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(99)).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.ChangeUserRole(99, "admin"));
         }
@@ -168,10 +168,10 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task CreateUser_Should_ThrowException_IfEmailExists()
         {
-            var existingUser = new Users { Email = "test@example.com" };
+            var existingUser = new User { Email = "test@example.com" };
             _repoMock.Setup(r => r.GetUserByEmail("test@example.com")).ReturnsAsync(existingUser);
 
-            var newUser = new Users { Email = "test@example.com", PasswordHash = "abc" };
+            var newUser = new User { Email = "test@example.com", PasswordHash = "abc" };
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.CreateUser(newUser));
         }
@@ -179,18 +179,18 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task CreateUser_Should_AddUser_IfEmailNotExists()
         {
-            var newUser = new Users { Email = "new@example.com", PasswordHash = "abc" };
-            _repoMock.Setup(r => r.GetUserByEmail("new@example.com")).ReturnsAsync((Users?)null);
+            var newUser = new User { Email = "new@example.com", PasswordHash = "abc" };
+            _repoMock.Setup(r => r.GetUserByEmail("new@example.com")).ReturnsAsync((User?)null);
 
             await _service.CreateUser(newUser);
 
-            _repoMock.Verify(r => r.AddUser(It.IsAny<Users>()), Times.Once);
+            _repoMock.Verify(r => r.AddUser(It.IsAny<User>()), Times.Once);
         }
 
         [Fact]
         public async Task DeleteUser_Should_ThrowException_IfUserNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(99)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(99)).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.DeleteUser(99));
         }
@@ -198,7 +198,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task DeleteUser_Should_MarkUserAsDeleted()
         {
-            var user = new Users { Id = 1, IsDeleted = false };
+            var user = new User { Id = 1, IsDeleted = false };
             _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync(user);
 
             await _service.DeleteUser(1);
@@ -210,7 +210,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangePassword_Should_ThrowException_IfUserNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.ChangePassword(1, "old", "NewPass123!"));
         }
@@ -218,7 +218,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangePassword_Should_ThrowException_IfPasswordInvalid()
         {
-            var user = new Users
+            var user = new User
             {
                 Id = 1,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("correct") // Valid hash
@@ -233,7 +233,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangePassword_Should_UpdatePassword_WhenValid()
         {
-            var user = new Users
+            var user = new User
             {
                 Id = 1,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("oldPass123!")
@@ -241,9 +241,9 @@ namespace Musify.Tests.Services
 
             _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync(user);
 
-            Users updatedUser = null!;
-            _repoMock.Setup(r => r.UpdateUser(It.IsAny<Users>()))
-                     .Callback<Users>(u => updatedUser = u);
+            User updatedUser = null!;
+            _repoMock.Setup(r => r.UpdateUser(It.IsAny<User>()))
+                     .Callback<User>(u => updatedUser = u);
 
             await _service.ChangePassword(1, "oldPass123!", "NewPass123!");
 
@@ -254,7 +254,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ChangePassword_Should_ThrowException_IfNewPasswordIsWeak()
         {
-            var user = new Users
+            var user = new User
             {
                 Id = 1,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("correct")
@@ -269,7 +269,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task GenerateResetToken_Should_SetToken_IfUserExists()
         {
-            var user = new Users { Email = "email@example.com" };
+            var user = new User { Email = "email@example.com" };
             _repoMock.Setup(r => r.GetUserByEmail("email@example.com")).ReturnsAsync(user);
 
             var token = await _service.GeneratePasswordResetToken("email@example.com");
@@ -281,7 +281,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ResetPassword_Should_ReturnFalse_IfInvalidPassword()
         {
-            var user = new Users { Token = "token" };
+            var user = new User { Token = "token" };
             _repoMock.Setup(r => r.GetUserByToken("token")).ReturnsAsync(user);
 
             var result = await _service.ResetPassword("token", "short");
@@ -292,7 +292,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task DeactivateUser_Should_ThrowException_IfUserNotFound()
         {
-            _repoMock.Setup(r => r.GetUserById(10)).ReturnsAsync((Users?)null);
+            _repoMock.Setup(r => r.GetUserById(10)).ReturnsAsync((User?)null);
 
             await Assert.ThrowsAsync<BusinessException>(() => _service.DeactivateUser(10));
         }
@@ -300,7 +300,7 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task ActivateUser_Should_Activate_ExistingUser()
         {
-            var user = new Users { Id = 1, IsActive = false };
+            var user = new User { Id = 1, IsActive = false };
             _repoMock.Setup(r => r.GetUserById(1)).ReturnsAsync(user);
 
             await _service.ActivateUser(1);

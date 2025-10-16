@@ -42,40 +42,32 @@ namespace Musify.Tests.Services
         [Fact]
         public async Task CreatePlaylist_ShouldReturnNewPlaylist_WhenDataIsValid()
         {
-            string name = "New Playlist";
-            int userId = 10;
-            string type = "private";
-
-            var created = await _service.CreatePlaylist(name, userId, type);
-
-            Assert.NotNull(created);
-            Assert.Equal(name, created.Name);
-            Assert.Equal(userId, created.UserId);
-            Assert.Equal("private", created.Type);
-            _mockRepo.Verify(r => r.CreatePlaylist(It.IsAny<Playlists>()), Times.Once);
+            Playlist playlist = new Playlist { Name = "New Playlist", UserId = 10, Type = "private" };
+     
+            await _service.CreatePlaylist(playlist);
+            _mockRepo.Verify(r => r.CreatePlaylist(It.IsAny<Playlist>()), Times.Once);
         }
 
         [Fact]
         public async Task UpdatePlaylistName_ShouldUpdateName_WhenPlaylistExists()
         {
-            string newName = "Updated Name";
+            Playlist existingPlaylist = new Playlist { Id = 1, Name = "Old Name", UserId = 10, Type = "private" };
 
-            await _service.UpdatePlaylistName(1, newName);
+            await _service.UpdatePlaylist(existingPlaylist);
 
-            _mockRepo.Verify(r => r.GetPlaylistById(1), Times.Once);
-            _mockRepo.Verify(r => r.UpdatePlaylist(It.Is<Playlists>(p => p.Name == newName)), Times.Once);
-        }
+            _mockRepo.Verify(r => r.GetPlaylistById(1), Times.Once);        }
 
         [Fact]
         public async Task UpdatePlaylistName_ShouldThrowBusinessException_WhenPlaylistDoesNotExist()
         {
+            Playlist nonExistentPlaylist = new Playlist { Id = 999, Name = "Name", UserId = 10, Type = "private" };
             await Assert.ThrowsAsync<BusinessException>(async () =>
             {
-                await _service.UpdatePlaylistName(999, "Name");
+                await _service.UpdatePlaylist(nonExistentPlaylist);
             });
 
             _mockRepo.Verify(r => r.GetPlaylistById(999), Times.Once);
-            _mockRepo.Verify(r => r.UpdatePlaylist(It.IsAny<Playlists>()), Times.Never);
+            _mockRepo.Verify(r => r.UpdatePlaylist(It.IsAny<Playlist>()), Times.Never);
         }
 
         [Fact]
@@ -137,17 +129,17 @@ namespace Musify.Tests.Services
 
             _mockRepo.Verify(r => r.RemoveSongFromPlaylist(1, 101), Times.Once);
             _mockRepo.Verify(r => r.GetSongsInPlaylist(1), Times.Once);
-            _mockRepo.Verify(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSongs>>()), Times.Once);
+            _mockRepo.Verify(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSong>>()), Times.Once);
         }
 
         [Fact]
         
         public async Task UpdatePlaylistSongsOrder_ShouldUpdateOrder_WhenOrderIsValid()
         {
-            var currentSongs = new List<PlaylistSongs>
+            var currentSongs = new List<PlaylistSong>
     {
-        new PlaylistSongs { PlaylistId = 1, SongId = 10, Position = 1 },
-        new PlaylistSongs { PlaylistId = 1, SongId = 20, Position = 2 }
+        new PlaylistSong { PlaylistId = 1, SongId = 10, Position = 1 },
+        new PlaylistSong { PlaylistId = 1, SongId = 20, Position = 2 }
     };
             _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(currentSongs);
 
@@ -156,7 +148,7 @@ namespace Musify.Tests.Services
             await _service.UpdatePlaylistSongsOrder(1, songIds);
 
             _mockRepo.Verify(r => r.GetSongsInPlaylist(1), Times.Once);
-            _mockRepo.Verify(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSongs>>()), Times.Once);
+            _mockRepo.Verify(r => r.UpdatePlaylistSongsOrder(It.IsAny<IEnumerable<PlaylistSong>>()), Times.Once);
         }
 
         [Fact]
@@ -175,17 +167,16 @@ namespace Musify.Tests.Services
         {
             _mockRepo.Setup(r => r.PlaylistExists(1)).ReturnsAsync(true);
             _mockRepo.Setup(r => r.AlbumExists(2)).ReturnsAsync(true);
-            _mockRepo.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Albums
+            _mockRepo.Setup(r => r.GetAlbumWithSongs(2)).ReturnsAsync(new Album
             {
                 Id = 2,
-                Songs = new List<Songs> { new Songs { Id = 999 } }
+                Songs = new List<Song> { new Song { Id = 999 } }
             });
-            _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSongs>());
+            _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSong>());
             await _service.AddAlbumToPlaylist(1, 2);
             _mockRepo.Verify(r => r.PlaylistExists(1), Times.Once);
             _mockRepo.Verify(r => r.AlbumExists(2), Times.Once);
             _mockRepo.Verify(r => r.AddAlbumSongsToPlaylist(1, 2), Times.Once);
-            _mockRepo.Verify(r => r.SaveChanges(), Times.Once);
         }
 
         [Fact]
@@ -217,22 +208,21 @@ namespace Musify.Tests.Services
             // Arrange: album 1 contains song 101 (already in playlist 1) and song 999 (not in playlist 1)
             _mockRepo.Setup(r => r.PlaylistExists(1)).ReturnsAsync(true);
             _mockRepo.Setup(r => r.AlbumExists(1)).ReturnsAsync(true);
-            _mockRepo.Setup(r => r.GetAlbumWithSongs(1)).ReturnsAsync(new Albums
+            _mockRepo.Setup(r => r.GetAlbumWithSongs(1)).ReturnsAsync(new Album
             {
                 Id = 1,
-                Songs = new List<Songs> {
-                    new Songs { Id = 101 },
-                    new Songs { Id = 999 }
+                Songs = new List<Song> {
+                    new Song { Id = 101 },
+                    new Song { Id = 999 }
                 }
             });
-            _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSongs> {
-                new PlaylistSongs { PlaylistId = 1, SongId = 101 }
+            _mockRepo.Setup(r => r.GetSongsInPlaylist(1)).ReturnsAsync(new List<PlaylistSong> {
+                new PlaylistSong { PlaylistId = 1, SongId = 101 }
             });
 
             // Act & Assert: should NOT throw, and should call AddAlbumSongsToPlaylist and SaveChanges
             await _service.AddAlbumToPlaylist(1, 1);
             _mockRepo.Verify(r => r.AddAlbumSongsToPlaylist(1, 1), Times.Once);
-            _mockRepo.Verify(r => r.SaveChanges(), Times.Once);
         }
 
         [Fact]

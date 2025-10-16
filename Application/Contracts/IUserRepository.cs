@@ -4,12 +4,12 @@ namespace Application.Contracts
 {
     public interface IUserRepository
     {
-        Task<IEnumerable<Users>> GetAllUsers();
-        Task<Users> GetUserById(int id);
-        Task AddUser(Users user);
-        Task UpdateUser(Users user);
-        Task<Users?> GetUserByEmail(string email);
-        Task<Users?> GetUserByToken(string token);
-        Task<Users?> GetUserByEmailIncludeDeleted(string email);
+        Task<IEnumerable<User>> GetAllUsers();
+        Task<User> GetUserById(int id);
+        Task AddUser(User user);
+        Task UpdateUser(User user);
+        Task<User?> GetUserByEmail(string email);
+        Task<User?> GetUserByToken(string token);
+        Task<User?> GetUserByEmailIncludeDeleted(string email);
     }
 }

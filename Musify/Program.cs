@@ -5,7 +5,6 @@ using Infrastructure.Data;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Musify.Helpers;
@@ -14,16 +13,62 @@ using Musify.Validations;
 using System.Text;
 using Microsoft.AspNetCore.Diagnostics;
 using Azure.Storage.Blobs;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile($"appsettings-development.json", optional: true);
+
+var keyVaultUrl = builder.Configuration["AzureKeyVaultUrl"];
+if (!string.IsNullOrEmpty(keyVaultUrl))
+{
+    if (builder.Environment.IsDevelopment())
+    {
+        try
+        {
+            var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions
+            {
+                ExcludeEnvironmentCredential = true,
+                ExcludeManagedIdentityCredential = true,
+                ExcludeAzureCliCredential = false,
+                ExcludeVisualStudioCredential = false,
+                ExcludeVisualStudioCodeCredential = true,
+                ExcludeAzurePowerShellCredential = true,
+                ExcludeAzureDeveloperCliCredential = true
+            });
+
+            builder.Configuration.AddAzureKeyVault(new Uri(keyVaultUrl), credential);
+            Console.WriteLine("Successfully connected to Azure Key Vault (Development)");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Warning: Could not connect to Key Vault: {ex.Message}");
+            Console.WriteLine("Falling back to local configuration (appsettings.Development.json)");
+        }
+    }
+    else
+    {
+        var credential = new DefaultAzureCredential();
+        builder.Configuration.AddAzureKeyVault(new Uri(keyVaultUrl), credential);
+        Console.WriteLine("Connected to Azure Key Vault using Managed Identity");
+    }
+}
 
 builder.Services.Configure<DbSettings>(builder.Configuration.GetSection(ConfigurationKeys.ConnectionString));
 builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection("GoogleAuth"));
+builder.Services.Configure<CorsSettings>(builder.Configuration.GetSection(ConfigurationKeys.Cors));
+builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(ConfigurationKeys.Jwt));
 
+var connectionString = builder.Configuration["ConnectionStrings--DefaultConnection"]
+    ?? builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (string.IsNullOrEmpty(connectionString))
+{
+    throw new InvalidOperationException("Database connection string not found in configuration");
+}
 
 builder.Services.AddDbContext<MusifyDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
+        connectionString,
         sqlOptions => {
             sqlOptions.EnableRetryOnFailure(
                 maxRetryCount: 5,
@@ -35,18 +80,11 @@ builder.Services.AddDbContext<MusifyDbContext>(options =>
     )
 );
 
-builder.Services.Configure<CorsSettings>(
-    builder.Configuration.GetSection(ConfigurationKeys.Cors)
-);
+builder.Services.AddControllers();
 
 var corsSettings = builder.Configuration
     .GetSection(ConfigurationKeys.Cors)
-    .Get<CorsSettings>();
-
-builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(ConfigurationKeys.Jwt));
-
-builder.Services.AddControllers();
-
+    .Get<CorsSettings>() ?? new CorsSettings { AllowedOrigins = Array.Empty<string>() };
 
 builder.Services.AddCors(options =>
 {
@@ -61,7 +99,7 @@ builder.Services.AddCors(options =>
                 if (origin.EndsWith(".azurewebsites.net"))
                     return true;
 
-                return corsSettings.AllowedOrigins.Contains(origin);
+                return corsSettings.AllowedOrigins?.Contains(origin) ?? false;
             })
             .AllowAnyHeader()
             .AllowAnyMethod()
@@ -69,10 +107,7 @@ builder.Services.AddCors(options =>
     });
 });
 
-
-
 builder.Services.AddEndpointsApiExplorer();
-
 
 builder.Services.AddSwaggerGen(c =>
 {
@@ -80,10 +115,10 @@ builder.Services.AddSwaggerGen(c =>
 
     c.AddSecurityDefinition(ConfigurationKeys.SwaggerBearerSchemeId, new OpenApiSecurityScheme
     {
-        Name = ConfigurationKeys.BearerName, 
+        Name = ConfigurationKeys.BearerName,
         Type = SecuritySchemeType.ApiKey,
-        Scheme = ConfigurationKeys.SwaggerBearerSchemeId, 
-        BearerFormat = ConfigurationKeys.BearerFormat, 
+        Scheme = ConfigurationKeys.SwaggerBearerSchemeId,
+        BearerFormat = ConfigurationKeys.BearerFormat,
         In = ParameterLocation.Header,
         Description = ConfigurationKeys.BearerDescription
     });
@@ -96,7 +131,7 @@ builder.Services.AddSwaggerGen(c =>
                 Reference = new OpenApiReference
                 {
                     Type = ReferenceType.SecurityScheme,
-                    Id = ConfigurationKeys.SwaggerBearerSchemeId 
+                    Id = ConfigurationKeys.SwaggerBearerSchemeId
                 }
             },
             Array.Empty<string>()
@@ -104,9 +139,6 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-
-
-// Register repositories and services
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 
@@ -126,15 +158,24 @@ builder.Services.AddScoped<AlbumControllerValidator>();
 
 builder.Services.AddSingleton(x =>
 {
-    var blobSasUrl = builder.Configuration["Blob_SAS_token"];
+    var blobSasUrl = builder.Configuration["Blob-SAS-token"]
+        ?? builder.Configuration["Blob_SAS_token"];
+
+    if (string.IsNullOrEmpty(blobSasUrl))
+    {
+        throw new InvalidOperationException(
+            "Blob SAS token not found in configuration. " +
+            "Ensure 'Blob-SAS-token' (Key Vault) or 'Blob_SAS_token' (local) is configured."
+        );
+    }
+
     return new BlobServiceClient(new Uri(blobSasUrl));
 });
 
-
-//helpers
+// JWT Token Generator
 builder.Services.AddScoped<JwtTokenGenerator>();
 
-
+// JWT Authentication
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -144,26 +185,37 @@ builder.Services.AddAuthentication(options =>
 {
     var jwtOptions = builder.Configuration.GetSection(ConfigurationKeys.Jwt).Get<JwtOptions>();
 
+    if (jwtOptions == null || string.IsNullOrEmpty(jwtOptions.Key))
+    {
+        throw new InvalidOperationException(
+            "JWT configuration is missing or invalid. " +
+            "Ensure 'Jwt--Key' is configured in Key Vault or appsettings."
+        );
+    }
+
     options.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = true, //from the correct api
-        ValidateAudience = true, //meant for this api
-        ValidateLifetime = true, // check if expired
-        ValidateIssuerSigningKey = true, //check if token was made with the secretkey
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
         ValidIssuer = jwtOptions.Issuer,
         ValidAudience = jwtOptions.Audience,
         IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(jwtOptions.Key)), //provides the actual secret key
-        ClockSkew = TimeSpan.Zero //almost expired not allowed
+            Encoding.UTF8.GetBytes(jwtOptions.Key)),
+        ClockSkew = TimeSpan.Zero
     };
 });
+
+// Exception Handling
 builder.Services.AddSingleton<IExceptionHandler, GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
 
-// Configure the HTTP request pipeline.
+// Configure HTTP Pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -171,13 +223,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseCors(ConfigurationKeys.Frontend);
-
 app.UseAuthentication();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

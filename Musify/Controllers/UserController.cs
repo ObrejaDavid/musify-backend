@@ -22,7 +22,7 @@ namespace Musify.Controllers
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)] 
-        public async Task<ActionResult<IEnumerable<UserReadDto>>> GetUser()
+        public async Task<ActionResult<IEnumerable<UserReadDTO>>> GetUser()
         {
             var users = await _userService.GetAllUsers();
             var userDtos = users.Select(u => u.ToDto());
@@ -31,7 +31,7 @@ namespace Musify.Controllers
 
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<UserReadDto>> GetUserById(int id)
+        public async Task<ActionResult<UserReadDTO>> GetUserById(int id)
         {
             var user = await _userService.GetUserById(id);
             var userDto = user.ToDto();
@@ -40,7 +40,7 @@ namespace Musify.Controllers
 
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
-        public async Task<IActionResult> CreateUser([FromBody] UserCreateDto dto)
+        public async Task<IActionResult> CreateUser([FromBody] UserCreateDTO dto)
         {
             var user = dto.ToEntity();
             await _userService.CreateUser(user);
@@ -51,7 +51,7 @@ namespace Musify.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpdateUser(int id, [FromBody] UserUpdateDto dto)
+        public async Task<IActionResult> UpdateUser(int id, [FromBody] UserUpdateDTO dto)
         {
             if (id != dto.Id)
                 return BadRequest("User ID mismatch.");
@@ -73,7 +73,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Put))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDTO dto)
         {
             int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value!);
             try

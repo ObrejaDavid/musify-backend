@@ -30,7 +30,7 @@ namespace Musify.Tests.Controllers
             var actionResult = await _controller.GetSong();
 
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
-            var dtos = Assert.IsAssignableFrom<IEnumerable<BriefSongDTO>>(okResult.Value);
+            var dtos = Assert.IsAssignableFrom<IEnumerable<SongDTO>>(okResult.Value);
             Assert.Equal(5, dtos.Count());
         }
 
@@ -44,7 +44,7 @@ namespace Musify.Tests.Controllers
 
             // Assert
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
-            var dto = Assert.IsType<BriefSongDTO>(okResult.Value);
+            var dto = Assert.IsType<SongDTO>(okResult.Value);
             Assert.Equal(id, dto.Id);
         }
 
@@ -73,7 +73,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task CreateSong_Valid_ReturnsCreated()
         {
-            var dto = new BriefSongCreationDTO { Title = "New Song", CreationDate = DateTime.UtcNow };
+            var dto = new SongCreationDTO { Title = "New Song", CreationDate = DateTime.UtcNow };
             var actionResult = await _controller.CreateSong(dto);
 
             var createdResult = Assert.IsType<CreatedAtActionResult>(actionResult.Result);
@@ -83,7 +83,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task CreateSong_InvalidModel_ReturnsBadRequest()
         {
-            var dto = new BriefSongCreationDTO { Title = "", CreationDate = DateTime.UtcNow };
+            var dto = new SongCreationDTO { Title = "", CreationDate = DateTime.UtcNow };
             var actionResult = await _controller.CreateSong(dto);
             Assert.IsType<BadRequestObjectResult>(actionResult.Result);
         }
@@ -91,7 +91,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task UpdateSong_Valid_ReturnsNoContent()
         {
-            var dto = new BriefSongUpdateDTO { Title = "Updated", ArtistIds = new List<int>() };
+            var dto = new SongUpdateDTO { Title = "Updated", ArtistIds = new List<int>() };
             var result = await _controller.UpdateSong(1, dto);
             Assert.IsType<NoContentResult>(result);
         }
@@ -101,7 +101,7 @@ namespace Musify.Tests.Controllers
         [InlineData(-1)]
         public async Task UpdateSong_InvalidId_ReturnsBadRequest(int id)
         {
-            var dto = new BriefSongUpdateDTO { Title = "X", ArtistIds = new List<int>() };
+            var dto = new SongUpdateDTO { Title = "X", ArtistIds = new List<int>() };
             var result = await _controller.UpdateSong(id, dto);
             Assert.IsType<BadRequestObjectResult>(result);
         }
@@ -109,8 +109,8 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task UpdateSong_NotFound_ReturnsNotFound()
         {
-            _mockService.Setup(s => s.GetSongById(It.IsAny<int>())).ReturnsAsync((Songs)null);
-            var dto = new BriefSongUpdateDTO { Title = "X", ArtistIds = new List<int>() };
+            _mockService.Setup(s => s.GetSongById(It.IsAny<int>())).ReturnsAsync((Song)null);
+            var dto = new SongUpdateDTO { Title = "X", ArtistIds = new List<int>() };
             var result = await _controller.UpdateSong(1, dto);
             Assert.IsType<NotFoundResult>(result);
         }
@@ -142,7 +142,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task SearchSong_NoMatches_ReturnsNotFound()
         {
-            _mockService.Setup(s => s.SearchSongsByName(It.IsAny<string>())).ReturnsAsync(Enumerable.Empty<Songs>());
+            _mockService.Setup(s => s.SearchSongsByName(It.IsAny<string>())).ReturnsAsync(Enumerable.Empty<Song>());
             var actionResult = await _controller.SearchSong("ZZZ");
             Assert.IsType<NotFoundResult>(actionResult.Result);
         }
@@ -152,14 +152,14 @@ namespace Musify.Tests.Controllers
         {
             var actionResult = await _controller.GetTrendingSongs();
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
-            var dtos = Assert.IsAssignableFrom<IEnumerable<BriefSongDTO>>(okResult.Value);
+            var dtos = Assert.IsAssignableFrom<IEnumerable<SongDTO>>(okResult.Value);
             Assert.Equal(3, dtos.Count());
         }
 
         [Fact]
         public async Task GetArtistSongs_NoSongs_ReturnsNotFound()
         {
-            _mockService.Setup(s => s.GetAllArtistSongs(It.IsAny<int>())).ReturnsAsync(Enumerable.Empty<Songs>());
+            _mockService.Setup(s => s.GetAllArtistSongs(It.IsAny<int>())).ReturnsAsync(Enumerable.Empty<Song>());
             var actionResult = await _controller.GetArtistSongs(99);
             Assert.IsType<NotFoundResult>(actionResult.Result);
         }
@@ -167,13 +167,13 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task GetArtistSongs_ReturnsSongs()
         {
-            var song = new Songs { Id = 6, Title = "Artist Song", SongArtists = new List<SongArtists> { new SongArtists { ArtistId = 42, Artist = new Artists { Id = 42 } } } };
+            var song = new Song { Id = 6, Title = "Artist Song", SongArtists = new List<SongArtist> { new SongArtist { ArtistId = 42, Artist = new Artist { Id = 42 } } } };
             _mockService.Setup(s => s.GetAllArtistSongs(42)).ReturnsAsync(new[] { song });
 
             var actionResult = await _controller.GetArtistSongs(42);
 
             var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
-            var dtos = Assert.IsAssignableFrom<IEnumerable<BriefSongDTO>>(okResult.Value);
+            var dtos = Assert.IsAssignableFrom<IEnumerable<SongDTO>>(okResult.Value);
             Assert.Single(dtos);
         }
 

@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities
 {
-    public class Songs
+    public class Song
     {
         public int Id { get; set; }
         public string Title { get; set; } = null!;
@@ -11,11 +11,11 @@
         public string? ImageUrl { get; set; }
 
         public int? AlbumId { get; set; }
-        public Albums? Album { get; set; }
+        public Album? Album { get; set; }
         public int? TrackNumber { get; set; } = null;
 
-        public ICollection<SongArtists> SongArtists { get; set; } = new List<SongArtists>();
+        public ICollection<SongArtist> SongArtists { get; set; } = new List<SongArtist>();
         public ICollection<SongAlternativeTitles> AlternativeTitles { get; set; } = new List<SongAlternativeTitles>();
-        public ICollection<PlaylistSongs> PlaylistSongs { get; set; } = new List<PlaylistSongs>();
+        public ICollection<PlaylistSong> PlaylistSongs { get; set; } = new List<PlaylistSong>();
     }
 }

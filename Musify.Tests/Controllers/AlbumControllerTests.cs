@@ -20,18 +20,21 @@ namespace Musify.Tests.Controllers
         private readonly Mock<IAlbumService> _albumServiceMock;
         private readonly AlbumControllerValidator _validator;
         private readonly AlbumController _controller;
+        private readonly Mock<Microsoft.Extensions.Configuration.IConfiguration> _mockConfiguration;
+
 
         public AlbumControllerTests()
         {
             _albumServiceMock = new Mock<IAlbumService>();
             _validator = new AlbumControllerValidator();
-            _controller = new AlbumController(_albumServiceMock.Object, _validator);
+            _mockConfiguration = new Mock<Microsoft.Extensions.Configuration.IConfiguration>();
+            _controller = new AlbumController(_albumServiceMock.Object, _validator, _mockConfiguration.Object);
         }
 
         [Fact]
         public async Task GetAllAlbums_ReturnsOk_WithAlbums()
         {
-            var albums = new List<Albums>
+            var albums = new List<Album>
             {
             new() { Id = 1, Title = "Test", Genre = "Rock", Label = "X", ReleaseDate = System.DateTime.UtcNow, ArtistId = 1 }
             };
@@ -69,7 +72,7 @@ namespace Musify.Tests.Controllers
 
             var result = await _controller.CreateAlbum(dto);
 
-            _albumServiceMock.Verify(s => s.CreateAlbum(It.IsAny<Albums>()), Times.Once);
+            _albumServiceMock.Verify(s => s.CreateAlbum(It.IsAny<Album>()), Times.Once);
             Assert.IsType<OkResult>(result);
         }
 
@@ -100,7 +103,7 @@ namespace Musify.Tests.Controllers
 
             var result = await _controller.UpdateAlbum(validDto);
 
-            _albumServiceMock.Verify(s => s.UpdateAlbums(It.Is<Albums>(a => a.Id == 5 && a.Title == "Updated")), Times.Once);
+            _albumServiceMock.Verify(s => s.UpdateAlbums(It.Is<Album>(a => a.Id == 5 && a.Title == "Updated")), Times.Once);
             Assert.IsType<OkResult>(result);
         }
 
@@ -108,7 +111,7 @@ namespace Musify.Tests.Controllers
         public async Task GetAlbumSongs_WithValidId_ReturnsOk()
         {
             var albumId = 3;
-            _albumServiceMock.Setup(s => s.GetAllAlbumSongs(albumId)).ReturnsAsync(new List<Songs>
+            _albumServiceMock.Setup(s => s.GetAllAlbumSongs(albumId)).ReturnsAsync(new List<Song>
             {
                new() { Id = 1, Title = "Song A", Duration = 225, CreationDate = new DateTime(2021, 1, 1) },
             });
@@ -116,14 +119,14 @@ namespace Musify.Tests.Controllers
             var result = await _controller.GetAlbumSongs(albumId);
 
             var okResult = Assert.IsType<OkObjectResult>(result);
-            var list = Assert.IsAssignableFrom<IEnumerable<BriefSongDTO>>(okResult.Value);
+            var list = Assert.IsAssignableFrom<IEnumerable<SongDTO>>(okResult.Value);
             Assert.Single(list);
         }
 
         [Fact]
         public async Task GetAlbumSongs_EmptyList_ReturnsNotFound()
         {
-            _albumServiceMock.Setup(s => s.GetAllAlbumSongs(99)).ReturnsAsync(new List<Songs>());
+            _albumServiceMock.Setup(s => s.GetAllAlbumSongs(99)).ReturnsAsync(new List<Song>());
             var result = await _controller.GetAlbumSongs(99);
 
             var notFoundResult = Assert.IsType<NotFoundResult>(result);
@@ -132,7 +135,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task Search_WithMatchingQuery_ReturnsFilteredResults()
         {
-            var albums = new List<Albums>
+            var albums = new List<Album>
             {
             new() { Title = "First Album", Genre = "Rock", Label = "Label1", ReleaseDate = DateTime.Now, ArtistId = 1 },
             };
@@ -150,7 +153,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task SearchGenre_WithMatchingQuery_ReturnsFilteredResults()
         {
-            var albums = new List<Albums>
+            var albums = new List<Album>
             {
             new() { Title = "First Album", Genre = "Rock", Label = "Label1", ReleaseDate = DateTime.Now, ArtistId = 1 },
             };

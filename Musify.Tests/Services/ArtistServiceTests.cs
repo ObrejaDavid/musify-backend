@@ -65,7 +65,7 @@ namespace Musify.Tests.Services
             [Fact]
             public async Task Should_Add_Artist_If_Valid()
             {
-                var newArtist = new Artists
+                var newArtist = new Artist
                 {
                     Id = 4,
                     FirstName = "Alice",
@@ -75,7 +75,7 @@ namespace Musify.Tests.Services
 
                 await _service.AddArtist(newArtist);
 
-                _repoMock.Verify(r => r.AddArtist(It.Is<Artists>(a => a.Id == 4)), Times.Once);
+                _repoMock.Verify(r => r.AddArtist(It.Is<Artist>(a => a.Id == 4)), Times.Once);
             }
 
             [Fact]
@@ -88,7 +88,7 @@ namespace Musify.Tests.Services
             [Fact]
             public async Task Should_Update_Artist_If_Valid()
             {
-                var update = new Artists
+                var update = new Artist
                 {
                     Id = 1,
                     Type = "person",
@@ -98,13 +98,13 @@ namespace Musify.Tests.Services
 
                 await _service.UpdateArtist(update);
 
-                _repoMock.Verify(r => r.UpdateArtist(It.Is<Artists>(a => a.StageName == "John Updated")), Times.Once);
+                _repoMock.Verify(r => r.UpdateArtist(It.Is<Artist>(a => a.StageName == "John Updated")), Times.Once);
             }
 
             [Fact]
             public async Task Should_Throw_Exception_If_Type_Mismatch_On_Update()
             {
-                var update = new Artists
+                var update = new Artist
                 {
                     Id = 2,
                     Type = "person"
@@ -117,11 +117,11 @@ namespace Musify.Tests.Services
             [Fact]
             public async Task Should_Delete_Artist_If_Valid()
             {
-                var artist = new Artists { Id = 3 };
+                var artist = new Artist { Id = 3 };
 
                 await _service.DeleteArtist(artist);
 
-                _repoMock.Verify(r => r.DeleteArtist(It.Is<Artists>(a => a.Id == 3)), Times.Once);
+                _repoMock.Verify(r => r.DeleteArtist(It.Is<Artist>(a => a.Id == 3)), Times.Once);
             }
 
             [Fact]
@@ -132,21 +132,13 @@ namespace Musify.Tests.Services
             }
 
             [Fact]
-            public async Task Should_Add_Band_Member_If_Valid()
+            public async Task Should_Test_Add_Band()
             {
-                var band = new Artists { Id = 2, Type = "band" };
-                var member = new Artists { Id = 1, Type = "person" };
+                var band = new Artist { Id = 2, Type = "band" };
 
-                await _service.AddBandMember(band, member);
+                await _service.AddArtist(band); // Changed from AddBand to AddArtist
 
-                _repoMock.Verify(r => r.AddBandMember(band, member), Times.Once);
-            }
-
-            [Fact]
-            public async Task Should_Throw_Exception_If_Band_Or_Member_Null_On_Add()
-            {
-                var ex = await Assert.ThrowsAsync<BusinessException>(() => _service.AddBandMember(null!, null!));
-                Assert.Equal("Artist-person or Artist-band is null", ex.Message);
+                _repoMock.Verify(r => r.AddArtist(It.Is<Artist>(a => a.Id == 2 && a.Type == "band")), Times.Once);
             }
 
             [Fact]

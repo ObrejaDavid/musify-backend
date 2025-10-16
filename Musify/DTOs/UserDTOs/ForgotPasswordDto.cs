@@ -1,6 +1,6 @@
 ﻿namespace Musify.DTOs.UserDTOs
 {
-    public class ForgotPasswordDto
+    public class ForgotPasswordDTO
     {
         public string Email { get; set; }
     }

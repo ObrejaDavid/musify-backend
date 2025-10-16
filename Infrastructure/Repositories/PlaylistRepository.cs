@@ -14,23 +14,30 @@ namespace Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Playlists>> GetAllPlaylists()
+        public async Task<IEnumerable<Playlist>> GetAllPlaylists()
         {
             return await _context.Playlists.ToListAsync();
         }
 
-        public async Task<Playlists?> GetPlaylistById(int playlistId)
+        public async Task<Playlist?> GetPlaylistById(int playlistId)
         {
-            return await _context.Playlists.FindAsync(playlistId);
+            return await _context.Playlists
+                            .Include(p => p.User)                    
+                            .Include(p => p.PlaylistSongs)           
+                                .ThenInclude(ps => ps.Song)          
+                            .Include(p => p.PlaylistFollowers)       
+                            .AsSplitQuery()
+                            .FirstOrDefaultAsync(p => p.Id == playlistId);
+
         }
 
-        public async Task CreatePlaylist(Playlists playlist)
+        public async Task CreatePlaylist(Playlist playlist)
         {
             await _context.Playlists.AddAsync(playlist);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdatePlaylist(Playlists playlist)
+        public async Task UpdatePlaylist(Playlist playlist)
         {
             _context.Playlists.Update(playlist);
             await _context.SaveChangesAsync();
@@ -46,7 +53,7 @@ namespace Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<PlaylistSongs>> GetSongsInPlaylist(int playlistId)
+        public async Task<IEnumerable<PlaylistSong>> GetSongsInPlaylist(int playlistId)
         {
             return await _context.PlaylistSongs
                 .Where(ps => ps.PlaylistId == playlistId)
@@ -69,7 +76,7 @@ namespace Infrastructure.Repositories
 
             var maxPosition = positions.Any() ? positions.Max() : 0;
 
-            var newEntry = new PlaylistSongs
+            var newEntry = new PlaylistSong
             {
                 PlaylistId = playlistId,
                 SongId = songId,
@@ -116,7 +123,7 @@ namespace Infrastructure.Repositories
             return await _context.Albums.AnyAsync(a => a.Id == albumId);
         }
 
-        public async Task<Albums?> GetAlbumWithSongs(int albumId)
+        public async Task<Album?> GetAlbumWithSongs(int albumId)
         {
             return await _context.Albums
                 .Include(a => a.Songs)
@@ -138,14 +145,14 @@ namespace Infrastructure.Repositories
                 .Where(ps => ps.PlaylistId == playlistId)
                 .MaxAsync(ps => (int?)ps.Position) ?? 0;
 
-            var newPlaylistSongs = new List<PlaylistSongs>();
+            var newPlaylistSongs = new List<PlaylistSong>();
 
             foreach (var song in album.Songs)
             {
                 if (!existingSongIds.Contains(song.Id))
                 {
                     maxPosition++;
-                    newPlaylistSongs.Add(new PlaylistSongs
+                    newPlaylistSongs.Add(new PlaylistSong
                     {
                         PlaylistId = playlistId,
                         SongId = song.Id,
@@ -160,14 +167,14 @@ namespace Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Playlists>> GetPrivatePlaylists()
+        public async Task<IEnumerable<Playlist>> GetPrivatePlaylists()
         {
             return await _context.Playlists
                 .Where(p => p.Type.ToLower() == "private")
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Playlists>> GetPublicPlaylists()
+        public async Task<IEnumerable<Playlist>> GetPublicPlaylists()
         {
             return await _context.Playlists
                 .Where(p => p.Type.ToLower() == "public")
@@ -179,7 +186,7 @@ namespace Infrastructure.Repositories
             return await _context.Playlists.AnyAsync(p => p.Id == playlistId);
         }
 
-        public async Task<IEnumerable<Playlists>> GetFollowedPlaylists(int userId)
+        public async Task<IEnumerable<Playlist>> GetFollowedPlaylists(int userId)
         {
             return await _context.PlaylistFollowers
                 .Where(f => f.UserId == userId)
@@ -188,7 +195,7 @@ namespace Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public async Task UpdatePlaylistSongsOrder(IEnumerable<PlaylistSongs> playlistSongs)
+        public async Task UpdatePlaylistSongsOrder(IEnumerable<PlaylistSong> playlistSongs)
         {
             foreach (var ps in playlistSongs)
             {
@@ -218,7 +225,7 @@ namespace Infrastructure.Repositories
             if (exists)
                 return;
 
-            _context.PlaylistFollowers.Add(new PlaylistFollowers
+            _context.PlaylistFollowers.Add(new PlaylistFollower
             {
                 PlaylistId = playlistId,
                 UserId = userId
@@ -239,10 +246,10 @@ namespace Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Playlists>> SearchPlaylistsByName(string name)
+        public async Task<IEnumerable<Playlist>> SearchPlaylistsByName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                return new List<Playlists>();
+                return new List<Playlist>();
 
             return await _context.Playlists
                 .Where(p => p.Name.Contains(name))
@@ -272,7 +279,7 @@ namespace Infrastructure.Repositories
             }
         }
 
-        public async Task<IEnumerable<Albums>> GetAlbumsFromPlaylist(int playlistId)
+        public async Task<IEnumerable<Album>> GetAlbumsFromPlaylist(int playlistId)
         {
             var songIds = await _context.PlaylistSongs
                 .Where(ps => ps.PlaylistId == playlistId)

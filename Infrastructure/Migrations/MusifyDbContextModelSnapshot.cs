@@ -37,7 +37,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("ArtistsArtists");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Albums", b =>
+            modelBuilder.Entity("Domain.Entities.Album", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -158,7 +158,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 8,
-                            ArtistId = 57,
+                            ArtistId = 97,
                             Description = "Migos' debut studio album that helped define modern trap music with catchy hooks and triplet flows.",
                             Genre = "Hip-Hop",
                             ImageUrl = "albums_photo/culture.jpg",
@@ -246,7 +246,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 16,
-                            ArtistId = 74,
+                            ArtistId = 80,
                             Description = "Fetty Wap's self-titled debut album featuring his signature melodic rap style and catchy hooks.",
                             Genre = "Hip-Hop",
                             ImageUrl = "albums_photo/fetty-wap-deluxe.jpg",
@@ -806,7 +806,7 @@ namespace Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Domain.Entities.Artists", b =>
+            modelBuilder.Entity("Domain.Entities.Artist", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1812,6 +1812,18 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 80,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2013),
+                            Birthday = new DateTime(1991, 6, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Willie",
+                            ImageUrl = "artists_photo/fetty-wap.jpg",
+                            LastName = "Maxwell II",
+                            Location = "Paterson, NJ",
+                            StageName = "Fetty Wap",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 81,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2011),
                             BandName = "Ayo & Teo",
                             ImageUrl = "artists_photo/ayo-and-teo-band.jpg",
@@ -1820,7 +1832,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 81,
+                            Id = 82,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1991),
                             BandName = "Blackstreet",
                             ImageUrl = "artists_photo/blackstreet-band.jpg",
@@ -1829,7 +1841,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 82,
+                            Id = 83,
                             ActiveEnd = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2021),
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1993),
                             BandName = "Daft Punk",
@@ -1839,7 +1851,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 83,
+                            Id = 84,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1999),
                             BandName = "G-Unit",
                             ImageUrl = "artists_photo/g-unit-band.jpg",
@@ -1848,7 +1860,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 84,
+                            Id = 85,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1995),
                             BandName = "Grits",
                             ImageUrl = "artists_photo/grits-band.jpg",
@@ -1857,7 +1869,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 85,
+                            Id = 86,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1993),
                             BandName = "Jurassic 5",
                             ImageUrl = "artists_photo/jurassic-5-band.jpg",
@@ -1866,7 +1878,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 86,
+                            Id = 87,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2009),
                             BandName = "Keinemusik",
                             ImageUrl = "artists_photo/keinemusik-band.jpg",
@@ -1875,7 +1887,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 87,
+                            Id = 88,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1996),
                             BandName = "Linkin Park",
                             ImageUrl = "artists_photo/linkin-park-band.jpg",
@@ -1884,7 +1896,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 88,
+                            Id = 89,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1994),
                             BandName = "Maroon 5",
                             ImageUrl = "artists_photo/maroon-5-band.jpg",
@@ -1893,7 +1905,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 89,
+                            Id = 90,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2002),
                             BandName = "OneRepublic",
                             ImageUrl = "artists_photo/onerepublic-band.jpg",
@@ -1902,7 +1914,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 90,
+                            Id = 91,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2009),
                             BandName = "Rae Sremmurd",
                             ImageUrl = "artists_photo/rae-sremmurd-band.jpg",
@@ -1911,7 +1923,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 91,
+                            Id = 92,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1994),
                             BandName = "Rammstein",
                             ImageUrl = "artists_photo/rammstein-band.jpg",
@@ -1920,7 +1932,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 92,
+                            Id = 93,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2017),
                             BandName = "Shouse",
                             ImageUrl = "artists_photo/shouse-band.jpg",
@@ -1929,7 +1941,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 93,
+                            Id = 94,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2012),
                             BandName = "The Chainsmokers",
                             ImageUrl = "artists_photo/the-chainsmokers-band.jpg",
@@ -1938,7 +1950,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 94,
+                            Id = 95,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2011),
                             BandName = "The Neighbourhood",
                             ImageUrl = "artists_photo/the-neighbourhood-band.jpg",
@@ -1947,16 +1959,109 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 95,
+                            Id = 96,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1952),
                             BandName = "The Platters",
                             ImageUrl = "artists_photo/the-platters-band.jpg",
                             Location = "Los Angeles, CA",
                             Type = "band"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2008),
+                            BandName = "Migos",
+                            ImageUrl = "artists_photo/migos-band.jpg",
+                            Location = "Lawrenceville, Georgia",
+                            Type = "band"
                         });
                 });
 
-            modelBuilder.Entity("Domain.Entities.PlaylistFollowers", b =>
+            modelBuilder.Entity("Domain.Entities.Playlist", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Playlists", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Morning Motivation",
+                            Type = "public",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Hip-Hop Classics",
+                            Type = "public",
+                            UpdatedAt = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Romanian Hits",
+                            Type = "public",
+                            UpdatedAt = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Electronic Vibes",
+                            Type = "private",
+                            UpdatedAt = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Rock Anthems",
+                            Type = "public",
+                            UpdatedAt = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UserId = 1
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.PlaylistFollower", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1979,7 +2084,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("PlaylistFollowers", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.PlaylistSongs", b =>
+            modelBuilder.Entity("Domain.Entities.PlaylistSong", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2168,1279 +2273,7 @@ namespace Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Domain.Entities.Playlists", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Playlists", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Morning Motivation",
-                            Type = "public",
-                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CreatedAt = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Hip-Hop Classics",
-                            Type = "public",
-                            UpdatedAt = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CreatedAt = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Romanian Hits",
-                            Type = "public",
-                            UpdatedAt = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CreatedAt = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Electronic Vibes",
-                            Type = "private",
-                            UpdatedAt = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CreatedAt = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Rock Anthems",
-                            Type = "public",
-                            UpdatedAt = new DateTime(2024, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = 1
-                        });
-                });
-
-            modelBuilder.Entity("Domain.Entities.SongAlternativeTitles", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("AlternativeTitle")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("Language")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<int>("SongId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("SongId");
-
-                    b.ToTable("SongAlternativeTitles", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AlternativeTitle = "zahar",
-                            Language = "Romanian",
-                            SongId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AlternativeTitle = "Schimbare",
-                            Language = "Romanian",
-                            SongId = 17
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AlternativeTitle = "Only Love",
-                            Language = "English",
-                            SongId = 23
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AlternativeTitle = "Girls from the Club",
-                            Language = "English",
-                            SongId = 31
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AlternativeTitle = "Gypsy Style",
-                            Language = "English",
-                            SongId = 40
-                        },
-                        new
-                        {
-                            Id = 6,
-                            AlternativeTitle = "I Fell in Love Only with Her",
-                            Language = "English",
-                            SongId = 60
-                        },
-                        new
-                        {
-                            Id = 7,
-                            AlternativeTitle = "Stay More",
-                            Language = "English",
-                            SongId = 62
-                        },
-                        new
-                        {
-                            Id = 8,
-                            AlternativeTitle = "We're Not the Same",
-                            Language = "English",
-                            SongId = 79
-                        },
-                        new
-                        {
-                            Id = 9,
-                            AlternativeTitle = "Sing Me Cobzar",
-                            Language = "English",
-                            SongId = 99
-                        },
-                        new
-                        {
-                            Id = 10,
-                            AlternativeTitle = "Bari Talent",
-                            Language = "English",
-                            SongId = 117
-                        },
-                        new
-                        {
-                            Id = 11,
-                            AlternativeTitle = "A Million Roses",
-                            Language = "English",
-                            SongId = 125
-                        },
-                        new
-                        {
-                            Id = 12,
-                            AlternativeTitle = "Come Into My Arms",
-                            Language = "English",
-                            SongId = 127
-                        },
-                        new
-                        {
-                            Id = 13,
-                            AlternativeTitle = "I Want to Share My Life with You",
-                            Language = "English",
-                            SongId = 128
-                        });
-                });
-
-            modelBuilder.Entity("Domain.Entities.SongArtists", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ArtistId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SongId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ArtistId");
-
-                    b.HasIndex("SongId");
-
-                    b.ToTable("SongArtists", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            ArtistId = 1,
-                            SongId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            ArtistId = 75,
-                            SongId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ArtistId = 57,
-                            SongId = 2
-                        },
-                        new
-                        {
-                            Id = 4,
-                            ArtistId = 23,
-                            SongId = 3
-                        },
-                        new
-                        {
-                            Id = 5,
-                            ArtistId = 88,
-                            SongId = 4
-                        },
-                        new
-                        {
-                            Id = 6,
-                            ArtistId = 52,
-                            SongId = 5
-                        },
-                        new
-                        {
-                            Id = 7,
-                            ArtistId = 44,
-                            SongId = 6
-                        },
-                        new
-                        {
-                            Id = 8,
-                            ArtistId = 35,
-                            SongId = 7
-                        },
-                        new
-                        {
-                            Id = 9,
-                            ArtistId = 51,
-                            SongId = 7
-                        },
-                        new
-                        {
-                            Id = 10,
-                            ArtistId = 70,
-                            SongId = 7
-                        },
-                        new
-                        {
-                            Id = 11,
-                            ArtistId = 41,
-                            SongId = 8
-                        },
-                        new
-                        {
-                            Id = 12,
-                            ArtistId = 70,
-                            SongId = 8
-                        },
-                        new
-                        {
-                            Id = 13,
-                            ArtistId = 73,
-                            SongId = 9
-                        },
-                        new
-                        {
-                            Id = 14,
-                            ArtistId = 90,
-                            SongId = 10
-                        },
-                        new
-                        {
-                            Id = 15,
-                            ArtistId = 75,
-                            SongId = 11
-                        },
-                        new
-                        {
-                            Id = 16,
-                            ArtistId = 78,
-                            SongId = 12
-                        },
-                        new
-                        {
-                            Id = 17,
-                            ArtistId = 21,
-                            SongId = 12
-                        },
-                        new
-                        {
-                            Id = 18,
-                            ArtistId = 70,
-                            SongId = 12
-                        },
-                        new
-                        {
-                            Id = 19,
-                            ArtistId = 13,
-                            SongId = 13
-                        },
-                        new
-                        {
-                            Id = 20,
-                            ArtistId = 30,
-                            SongId = 14
-                        },
-                        new
-                        {
-                            Id = 21,
-                            ArtistId = 17,
-                            SongId = 15
-                        },
-                        new
-                        {
-                            Id = 22,
-                            ArtistId = 4,
-                            SongId = 16
-                        },
-                        new
-                        {
-                            Id = 23,
-                            ArtistId = 56,
-                            SongId = 17
-                        },
-                        new
-                        {
-                            Id = 24,
-                            ArtistId = 33,
-                            SongId = 17
-                        },
-                        new
-                        {
-                            Id = 25,
-                            ArtistId = 27,
-                            SongId = 17
-                        },
-                        new
-                        {
-                            Id = 26,
-                            ArtistId = 39,
-                            SongId = 18
-                        },
-                        new
-                        {
-                            Id = 27,
-                            ArtistId = 76,
-                            SongId = 19
-                        },
-                        new
-                        {
-                            Id = 28,
-                            ArtistId = 89,
-                            SongId = 20
-                        },
-                        new
-                        {
-                            Id = 29,
-                            ArtistId = 8,
-                            SongId = 21
-                        },
-                        new
-                        {
-                            Id = 30,
-                            ArtistId = 11,
-                            SongId = 22
-                        },
-                        new
-                        {
-                            Id = 31,
-                            ArtistId = 25,
-                            SongId = 23
-                        },
-                        new
-                        {
-                            Id = 32,
-                            ArtistId = 70,
-                            SongId = 24
-                        },
-                        new
-                        {
-                            Id = 33,
-                            ArtistId = 18,
-                            SongId = 25
-                        },
-                        new
-                        {
-                            Id = 34,
-                            ArtistId = 70,
-                            SongId = 26
-                        },
-                        new
-                        {
-                            Id = 35,
-                            ArtistId = 34,
-                            SongId = 27
-                        },
-                        new
-                        {
-                            Id = 36,
-                            ArtistId = 71,
-                            SongId = 28
-                        },
-                        new
-                        {
-                            Id = 37,
-                            ArtistId = 64,
-                            SongId = 28
-                        },
-                        new
-                        {
-                            Id = 38,
-                            ArtistId = 21,
-                            SongId = 29
-                        },
-                        new
-                        {
-                            Id = 39,
-                            ArtistId = 61,
-                            SongId = 30
-                        },
-                        new
-                        {
-                            Id = 40,
-                            ArtistId = 18,
-                            SongId = 31
-                        },
-                        new
-                        {
-                            Id = 41,
-                            ArtistId = 47,
-                            SongId = 32
-                        },
-                        new
-                        {
-                            Id = 42,
-                            ArtistId = 42,
-                            SongId = 33
-                        },
-                        new
-                        {
-                            Id = 43,
-                            ArtistId = 26,
-                            SongId = 33
-                        },
-                        new
-                        {
-                            Id = 44,
-                            ArtistId = 54,
-                            SongId = 33
-                        },
-                        new
-                        {
-                            Id = 45,
-                            ArtistId = 2,
-                            SongId = 34
-                        },
-                        new
-                        {
-                            Id = 46,
-                            ArtistId = 15,
-                            SongId = 35
-                        },
-                        new
-                        {
-                            Id = 47,
-                            ArtistId = 37,
-                            SongId = 35
-                        },
-                        new
-                        {
-                            Id = 48,
-                            ArtistId = 14,
-                            SongId = 36
-                        },
-                        new
-                        {
-                            Id = 49,
-                            ArtistId = 75,
-                            SongId = 37
-                        },
-                        new
-                        {
-                            Id = 50,
-                            ArtistId = 82,
-                            SongId = 38
-                        },
-                        new
-                        {
-                            Id = 51,
-                            ArtistId = 51,
-                            SongId = 38
-                        },
-                        new
-                        {
-                            Id = 52,
-                            ArtistId = 46,
-                            SongId = 38
-                        },
-                        new
-                        {
-                            Id = 53,
-                            ArtistId = 4,
-                            SongId = 39
-                        },
-                        new
-                        {
-                            Id = 54,
-                            ArtistId = 48,
-                            SongId = 39
-                        },
-                        new
-                        {
-                            Id = 55,
-                            ArtistId = 44,
-                            SongId = 39
-                        },
-                        new
-                        {
-                            Id = 56,
-                            ArtistId = 16,
-                            SongId = 40
-                        },
-                        new
-                        {
-                            Id = 57,
-                            ArtistId = 88,
-                            SongId = 41
-                        },
-                        new
-                        {
-                            Id = 58,
-                            ArtistId = 4,
-                            SongId = 42
-                        },
-                        new
-                        {
-                            Id = 59,
-                            ArtistId = 44,
-                            SongId = 42
-                        },
-                        new
-                        {
-                            Id = 60,
-                            ArtistId = 47,
-                            SongId = 43
-                        },
-                        new
-                        {
-                            Id = 61,
-                            ArtistId = 63,
-                            SongId = 43
-                        },
-                        new
-                        {
-                            Id = 62,
-                            ArtistId = 75,
-                            SongId = 44
-                        },
-                        new
-                        {
-                            Id = 63,
-                            ArtistId = 34,
-                            SongId = 45
-                        },
-                        new
-                        {
-                            Id = 64,
-                            ArtistId = 83,
-                            SongId = 46
-                        },
-                        new
-                        {
-                            Id = 65,
-                            ArtistId = 21,
-                            SongId = 47
-                        },
-                        new
-                        {
-                            Id = 66,
-                            ArtistId = 75,
-                            SongId = 48
-                        },
-                        new
-                        {
-                            Id = 67,
-                            ArtistId = 12,
-                            SongId = 48
-                        },
-                        new
-                        {
-                            Id = 68,
-                            ArtistId = 4,
-                            SongId = 49
-                        },
-                        new
-                        {
-                            Id = 69,
-                            ArtistId = 19,
-                            SongId = 50
-                        },
-                        new
-                        {
-                            Id = 70,
-                            ArtistId = 87,
-                            SongId = 51
-                        },
-                        new
-                        {
-                            Id = 71,
-                            ArtistId = 59,
-                            SongId = 52
-                        },
-                        new
-                        {
-                            Id = 72,
-                            ArtistId = 3,
-                            SongId = 53
-                        },
-                        new
-                        {
-                            Id = 73,
-                            ArtistId = 13,
-                            SongId = 54
-                        },
-                        new
-                        {
-                            Id = 74,
-                            ArtistId = 38,
-                            SongId = 54
-                        },
-                        new
-                        {
-                            Id = 75,
-                            ArtistId = 30,
-                            SongId = 55
-                        },
-                        new
-                        {
-                            Id = 76,
-                            ArtistId = 59,
-                            SongId = 56
-                        },
-                        new
-                        {
-                            Id = 77,
-                            ArtistId = 21,
-                            SongId = 57
-                        },
-                        new
-                        {
-                            Id = 78,
-                            ArtistId = 39,
-                            SongId = 58
-                        },
-                        new
-                        {
-                            Id = 79,
-                            ArtistId = 34,
-                            SongId = 59
-                        },
-                        new
-                        {
-                            Id = 80,
-                            ArtistId = 22,
-                            SongId = 60
-                        },
-                        new
-                        {
-                            Id = 81,
-                            ArtistId = 54,
-                            SongId = 61
-                        },
-                        new
-                        {
-                            Id = 82,
-                            ArtistId = 25,
-                            SongId = 62
-                        },
-                        new
-                        {
-                            Id = 83,
-                            ArtistId = 45,
-                            SongId = 63
-                        },
-                        new
-                        {
-                            Id = 84,
-                            ArtistId = 91,
-                            SongId = 64
-                        },
-                        new
-                        {
-                            Id = 85,
-                            ArtistId = 31,
-                            SongId = 65
-                        },
-                        new
-                        {
-                            Id = 86,
-                            ArtistId = 72,
-                            SongId = 66
-                        },
-                        new
-                        {
-                            Id = 87,
-                            ArtistId = 75,
-                            SongId = 67
-                        },
-                        new
-                        {
-                            Id = 88,
-                            ArtistId = 34,
-                            SongId = 68
-                        },
-                        new
-                        {
-                            Id = 89,
-                            ArtistId = 5,
-                            SongId = 69
-                        },
-                        new
-                        {
-                            Id = 90,
-                            ArtistId = 62,
-                            SongId = 69
-                        },
-                        new
-                        {
-                            Id = 91,
-                            ArtistId = 86,
-                            SongId = 69
-                        },
-                        new
-                        {
-                            Id = 92,
-                            ArtistId = 50,
-                            SongId = 69
-                        },
-                        new
-                        {
-                            Id = 93,
-                            ArtistId = 77,
-                            SongId = 70
-                        },
-                        new
-                        {
-                            Id = 94,
-                            ArtistId = 70,
-                            SongId = 71
-                        },
-                        new
-                        {
-                            Id = 95,
-                            ArtistId = 59,
-                            SongId = 72
-                        },
-                        new
-                        {
-                            Id = 96,
-                            ArtistId = 47,
-                            SongId = 73
-                        },
-                        new
-                        {
-                            Id = 97,
-                            ArtistId = 81,
-                            SongId = 74
-                        },
-                        new
-                        {
-                            Id = 98,
-                            ArtistId = 20,
-                            SongId = 74
-                        },
-                        new
-                        {
-                            Id = 99,
-                            ArtistId = 66,
-                            SongId = 75
-                        },
-                        new
-                        {
-                            Id = 100,
-                            ArtistId = 40,
-                            SongId = 76
-                        },
-                        new
-                        {
-                            Id = 101,
-                            ArtistId = 19,
-                            SongId = 77
-                        },
-                        new
-                        {
-                            Id = 102,
-                            ArtistId = 34,
-                            SongId = 78
-                        },
-                        new
-                        {
-                            Id = 103,
-                            ArtistId = 25,
-                            SongId = 79
-                        },
-                        new
-                        {
-                            Id = 104,
-                            ArtistId = 87,
-                            SongId = 80
-                        },
-                        new
-                        {
-                            Id = 105,
-                            ArtistId = 65,
-                            SongId = 81
-                        },
-                        new
-                        {
-                            Id = 106,
-                            ArtistId = 79,
-                            SongId = 81
-                        },
-                        new
-                        {
-                            Id = 107,
-                            ArtistId = 59,
-                            SongId = 82
-                        },
-                        new
-                        {
-                            Id = 108,
-                            ArtistId = 68,
-                            SongId = 83
-                        },
-                        new
-                        {
-                            Id = 109,
-                            ArtistId = 69,
-                            SongId = 84
-                        },
-                        new
-                        {
-                            Id = 110,
-                            ArtistId = 32,
-                            SongId = 84
-                        },
-                        new
-                        {
-                            Id = 111,
-                            ArtistId = 43,
-                            SongId = 84
-                        },
-                        new
-                        {
-                            Id = 112,
-                            ArtistId = 39,
-                            SongId = 85
-                        },
-                        new
-                        {
-                            Id = 113,
-                            ArtistId = 84,
-                            SongId = 86
-                        },
-                        new
-                        {
-                            Id = 114,
-                            ArtistId = 39,
-                            SongId = 87
-                        },
-                        new
-                        {
-                            Id = 115,
-                            ArtistId = 6,
-                            SongId = 88
-                        },
-                        new
-                        {
-                            Id = 116,
-                            ArtistId = 9,
-                            SongId = 89
-                        },
-                        new
-                        {
-                            Id = 117,
-                            ArtistId = 72,
-                            SongId = 90
-                        },
-                        new
-                        {
-                            Id = 118,
-                            ArtistId = 10,
-                            SongId = 90
-                        },
-                        new
-                        {
-                            Id = 119,
-                            ArtistId = 75,
-                            SongId = 91
-                        },
-                        new
-                        {
-                            Id = 120,
-                            ArtistId = 13,
-                            SongId = 92
-                        },
-                        new
-                        {
-                            Id = 121,
-                            ArtistId = 53,
-                            SongId = 93
-                        },
-                        new
-                        {
-                            Id = 122,
-                            ArtistId = 47,
-                            SongId = 94
-                        },
-                        new
-                        {
-                            Id = 123,
-                            ArtistId = 48,
-                            SongId = 95
-                        },
-                        new
-                        {
-                            Id = 124,
-                            ArtistId = 44,
-                            SongId = 95
-                        },
-                        new
-                        {
-                            Id = 125,
-                            ArtistId = 55,
-                            SongId = 96
-                        },
-                        new
-                        {
-                            Id = 126,
-                            ArtistId = 4,
-                            SongId = 96
-                        },
-                        new
-                        {
-                            Id = 127,
-                            ArtistId = 91,
-                            SongId = 97
-                        },
-                        new
-                        {
-                            Id = 128,
-                            ArtistId = 4,
-                            SongId = 98
-                        },
-                        new
-                        {
-                            Id = 129,
-                            ArtistId = 44,
-                            SongId = 98
-                        },
-                        new
-                        {
-                            Id = 130,
-                            ArtistId = 25,
-                            SongId = 99
-                        },
-                        new
-                        {
-                            Id = 131,
-                            ArtistId = 58,
-                            SongId = 100
-                        },
-                        new
-                        {
-                            Id = 132,
-                            ArtistId = 70,
-                            SongId = 101
-                        },
-                        new
-                        {
-                            Id = 133,
-                            ArtistId = 74,
-                            SongId = 102
-                        },
-                        new
-                        {
-                            Id = 134,
-                            ArtistId = 23,
-                            SongId = 103
-                        },
-                        new
-                        {
-                            Id = 135,
-                            ArtistId = 70,
-                            SongId = 104
-                        },
-                        new
-                        {
-                            Id = 136,
-                            ArtistId = 29,
-                            SongId = 104
-                        },
-                        new
-                        {
-                            Id = 137,
-                            ArtistId = 24,
-                            SongId = 105
-                        },
-                        new
-                        {
-                            Id = 138,
-                            ArtistId = 54,
-                            SongId = 106
-                        },
-                        new
-                        {
-                            Id = 139,
-                            ArtistId = 57,
-                            SongId = 107
-                        },
-                        new
-                        {
-                            Id = 140,
-                            ArtistId = 94,
-                            SongId = 108
-                        },
-                        new
-                        {
-                            Id = 141,
-                            ArtistId = 23,
-                            SongId = 109
-                        },
-                        new
-                        {
-                            Id = 142,
-                            ArtistId = 91,
-                            SongId = 110
-                        },
-                        new
-                        {
-                            Id = 143,
-                            ArtistId = 13,
-                            SongId = 111
-                        },
-                        new
-                        {
-                            Id = 144,
-                            ArtistId = 38,
-                            SongId = 111
-                        },
-                        new
-                        {
-                            Id = 145,
-                            ArtistId = 24,
-                            SongId = 112
-                        },
-                        new
-                        {
-                            Id = 146,
-                            ArtistId = 70,
-                            SongId = 113
-                        },
-                        new
-                        {
-                            Id = 147,
-                            ArtistId = 54,
-                            SongId = 114
-                        },
-                        new
-                        {
-                            Id = 148,
-                            ArtistId = 94,
-                            SongId = 115
-                        },
-                        new
-                        {
-                            Id = 149,
-                            ArtistId = 19,
-                            SongId = 116
-                        },
-                        new
-                        {
-                            Id = 150,
-                            ArtistId = 16,
-                            SongId = 117
-                        },
-                        new
-                        {
-                            Id = 151,
-                            ArtistId = 36,
-                            SongId = 118
-                        },
-                        new
-                        {
-                            Id = 152,
-                            ArtistId = 70,
-                            SongId = 119
-                        },
-                        new
-                        {
-                            Id = 153,
-                            ArtistId = 4,
-                            SongId = 119
-                        },
-                        new
-                        {
-                            Id = 154,
-                            ArtistId = 74,
-                            SongId = 120
-                        },
-                        new
-                        {
-                            Id = 155,
-                            ArtistId = 7,
-                            SongId = 121
-                        },
-                        new
-                        {
-                            Id = 156,
-                            ArtistId = 75,
-                            SongId = 122
-                        },
-                        new
-                        {
-                            Id = 157,
-                            ArtistId = 95,
-                            SongId = 123
-                        },
-                        new
-                        {
-                            Id = 158,
-                            ArtistId = 60,
-                            SongId = 124
-                        },
-                        new
-                        {
-                            Id = 159,
-                            ArtistId = 26,
-                            SongId = 124
-                        },
-                        new
-                        {
-                            Id = 160,
-                            ArtistId = 25,
-                            SongId = 125
-                        },
-                        new
-                        {
-                            Id = 161,
-                            ArtistId = 54,
-                            SongId = 126
-                        },
-                        new
-                        {
-                            Id = 162,
-                            ArtistId = 25,
-                            SongId = 127
-                        },
-                        new
-                        {
-                            Id = 163,
-                            ArtistId = 25,
-                            SongId = 128
-                        },
-                        new
-                        {
-                            Id = 164,
-                            ArtistId = 65,
-                            SongId = 129
-                        },
-                        new
-                        {
-                            Id = 165,
-                            ArtistId = 28,
-                            SongId = 130
-                        },
-                        new
-                        {
-                            Id = 166,
-                            ArtistId = 49,
-                            SongId = 130
-                        },
-                        new
-                        {
-                            Id = 167,
-                            ArtistId = 67,
-                            SongId = 130
-                        },
-                        new
-                        {
-                            Id = 168,
-                            ArtistId = 87,
-                            SongId = 131
-                        },
-                        new
-                        {
-                            Id = 169,
-                            ArtistId = 24,
-                            SongId = 132
-                        },
-                        new
-                        {
-                            Id = 170,
-                            ArtistId = 92,
-                            SongId = 133
-                        },
-                        new
-                        {
-                            Id = 171,
-                            ArtistId = 4,
-                            SongId = 134
-                        },
-                        new
-                        {
-                            Id = 172,
-                            ArtistId = 26,
-                            SongId = 134
-                        },
-                        new
-                        {
-                            Id = 173,
-                            ArtistId = 41,
-                            SongId = 135
-                        },
-                        new
-                        {
-                            Id = 174,
-                            ArtistId = 4,
-                            SongId = 135
-                        });
-                });
-
-            modelBuilder.Entity("Domain.Entities.Songs", b =>
+            modelBuilder.Entity("Domain.Entities.Song", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -5005,7 +3838,1195 @@ namespace Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Domain.Entities.Users", b =>
+            modelBuilder.Entity("Domain.Entities.SongAlternativeTitles", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AlternativeTitle")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Language")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("SongId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SongId");
+
+                    b.ToTable("SongAlternativeTitles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AlternativeTitle = "zahar",
+                            Language = "Romanian",
+                            SongId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AlternativeTitle = "Schimbare",
+                            Language = "Romanian",
+                            SongId = 17
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AlternativeTitle = "Only Love",
+                            Language = "English",
+                            SongId = 23
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AlternativeTitle = "Girls from the Club",
+                            Language = "English",
+                            SongId = 31
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AlternativeTitle = "Gypsy Style",
+                            Language = "English",
+                            SongId = 40
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AlternativeTitle = "I Fell in Love Only with Her",
+                            Language = "English",
+                            SongId = 60
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AlternativeTitle = "Stay More",
+                            Language = "English",
+                            SongId = 62
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AlternativeTitle = "We're Not the Same",
+                            Language = "English",
+                            SongId = 79
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AlternativeTitle = "Sing Me Cobzar",
+                            Language = "English",
+                            SongId = 99
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AlternativeTitle = "Bari Talent",
+                            Language = "English",
+                            SongId = 117
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AlternativeTitle = "A Million Roses",
+                            Language = "English",
+                            SongId = 125
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AlternativeTitle = "Come Into My Arms",
+                            Language = "English",
+                            SongId = 127
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AlternativeTitle = "I Want to Share My Life with You",
+                            Language = "English",
+                            SongId = 128
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.SongArtist", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArtistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SongId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArtistId");
+
+                    b.HasIndex("SongId");
+
+                    b.ToTable("SongArtists", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArtistId = 1,
+                            SongId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArtistId = 75,
+                            SongId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArtistId = 57,
+                            SongId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArtistId = 23,
+                            SongId = 3
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArtistId = 88,
+                            SongId = 4
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArtistId = 52,
+                            SongId = 5
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArtistId = 44,
+                            SongId = 6
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ArtistId = 35,
+                            SongId = 7
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ArtistId = 51,
+                            SongId = 7
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ArtistId = 70,
+                            SongId = 7
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ArtistId = 41,
+                            SongId = 8
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ArtistId = 70,
+                            SongId = 8
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ArtistId = 73,
+                            SongId = 9
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ArtistId = 90,
+                            SongId = 10
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ArtistId = 75,
+                            SongId = 11
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ArtistId = 78,
+                            SongId = 12
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ArtistId = 21,
+                            SongId = 12
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ArtistId = 70,
+                            SongId = 12
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ArtistId = 13,
+                            SongId = 13
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ArtistId = 30,
+                            SongId = 14
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ArtistId = 17,
+                            SongId = 15
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ArtistId = 4,
+                            SongId = 16
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ArtistId = 56,
+                            SongId = 17
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ArtistId = 33,
+                            SongId = 17
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ArtistId = 27,
+                            SongId = 17
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ArtistId = 39,
+                            SongId = 18
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ArtistId = 76,
+                            SongId = 19
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ArtistId = 89,
+                            SongId = 20
+                        },
+                        new
+                        {
+                            Id = 29,
+                            ArtistId = 8,
+                            SongId = 21
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ArtistId = 11,
+                            SongId = 22
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ArtistId = 25,
+                            SongId = 23
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ArtistId = 70,
+                            SongId = 24
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ArtistId = 18,
+                            SongId = 25
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ArtistId = 70,
+                            SongId = 26
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ArtistId = 34,
+                            SongId = 27
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ArtistId = 71,
+                            SongId = 28
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ArtistId = 64,
+                            SongId = 28
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ArtistId = 21,
+                            SongId = 29
+                        },
+                        new
+                        {
+                            Id = 39,
+                            ArtistId = 61,
+                            SongId = 30
+                        },
+                        new
+                        {
+                            Id = 40,
+                            ArtistId = 18,
+                            SongId = 31
+                        },
+                        new
+                        {
+                            Id = 41,
+                            ArtistId = 47,
+                            SongId = 32
+                        },
+                        new
+                        {
+                            Id = 42,
+                            ArtistId = 42,
+                            SongId = 33
+                        },
+                        new
+                        {
+                            Id = 43,
+                            ArtistId = 26,
+                            SongId = 33
+                        },
+                        new
+                        {
+                            Id = 44,
+                            ArtistId = 54,
+                            SongId = 33
+                        },
+                        new
+                        {
+                            Id = 45,
+                            ArtistId = 2,
+                            SongId = 34
+                        },
+                        new
+                        {
+                            Id = 46,
+                            ArtistId = 15,
+                            SongId = 35
+                        },
+                        new
+                        {
+                            Id = 47,
+                            ArtistId = 37,
+                            SongId = 35
+                        },
+                        new
+                        {
+                            Id = 48,
+                            ArtistId = 14,
+                            SongId = 36
+                        },
+                        new
+                        {
+                            Id = 49,
+                            ArtistId = 75,
+                            SongId = 37
+                        },
+                        new
+                        {
+                            Id = 50,
+                            ArtistId = 82,
+                            SongId = 38
+                        },
+                        new
+                        {
+                            Id = 51,
+                            ArtistId = 51,
+                            SongId = 38
+                        },
+                        new
+                        {
+                            Id = 52,
+                            ArtistId = 46,
+                            SongId = 38
+                        },
+                        new
+                        {
+                            Id = 53,
+                            ArtistId = 4,
+                            SongId = 39
+                        },
+                        new
+                        {
+                            Id = 54,
+                            ArtistId = 48,
+                            SongId = 39
+                        },
+                        new
+                        {
+                            Id = 55,
+                            ArtistId = 44,
+                            SongId = 39
+                        },
+                        new
+                        {
+                            Id = 56,
+                            ArtistId = 16,
+                            SongId = 40
+                        },
+                        new
+                        {
+                            Id = 57,
+                            ArtistId = 88,
+                            SongId = 41
+                        },
+                        new
+                        {
+                            Id = 58,
+                            ArtistId = 4,
+                            SongId = 42
+                        },
+                        new
+                        {
+                            Id = 59,
+                            ArtistId = 44,
+                            SongId = 42
+                        },
+                        new
+                        {
+                            Id = 60,
+                            ArtistId = 47,
+                            SongId = 43
+                        },
+                        new
+                        {
+                            Id = 61,
+                            ArtistId = 63,
+                            SongId = 43
+                        },
+                        new
+                        {
+                            Id = 62,
+                            ArtistId = 75,
+                            SongId = 44
+                        },
+                        new
+                        {
+                            Id = 63,
+                            ArtistId = 34,
+                            SongId = 45
+                        },
+                        new
+                        {
+                            Id = 64,
+                            ArtistId = 83,
+                            SongId = 46
+                        },
+                        new
+                        {
+                            Id = 65,
+                            ArtistId = 21,
+                            SongId = 47
+                        },
+                        new
+                        {
+                            Id = 66,
+                            ArtistId = 75,
+                            SongId = 48
+                        },
+                        new
+                        {
+                            Id = 67,
+                            ArtistId = 12,
+                            SongId = 48
+                        },
+                        new
+                        {
+                            Id = 68,
+                            ArtistId = 4,
+                            SongId = 49
+                        },
+                        new
+                        {
+                            Id = 69,
+                            ArtistId = 19,
+                            SongId = 50
+                        },
+                        new
+                        {
+                            Id = 70,
+                            ArtistId = 87,
+                            SongId = 51
+                        },
+                        new
+                        {
+                            Id = 71,
+                            ArtistId = 59,
+                            SongId = 52
+                        },
+                        new
+                        {
+                            Id = 72,
+                            ArtistId = 3,
+                            SongId = 53
+                        },
+                        new
+                        {
+                            Id = 73,
+                            ArtistId = 13,
+                            SongId = 54
+                        },
+                        new
+                        {
+                            Id = 74,
+                            ArtistId = 38,
+                            SongId = 54
+                        },
+                        new
+                        {
+                            Id = 75,
+                            ArtistId = 30,
+                            SongId = 55
+                        },
+                        new
+                        {
+                            Id = 76,
+                            ArtistId = 59,
+                            SongId = 56
+                        },
+                        new
+                        {
+                            Id = 77,
+                            ArtistId = 21,
+                            SongId = 57
+                        },
+                        new
+                        {
+                            Id = 78,
+                            ArtistId = 39,
+                            SongId = 58
+                        },
+                        new
+                        {
+                            Id = 79,
+                            ArtistId = 34,
+                            SongId = 59
+                        },
+                        new
+                        {
+                            Id = 80,
+                            ArtistId = 22,
+                            SongId = 60
+                        },
+                        new
+                        {
+                            Id = 81,
+                            ArtistId = 54,
+                            SongId = 61
+                        },
+                        new
+                        {
+                            Id = 82,
+                            ArtistId = 25,
+                            SongId = 62
+                        },
+                        new
+                        {
+                            Id = 83,
+                            ArtistId = 45,
+                            SongId = 63
+                        },
+                        new
+                        {
+                            Id = 84,
+                            ArtistId = 91,
+                            SongId = 64
+                        },
+                        new
+                        {
+                            Id = 85,
+                            ArtistId = 31,
+                            SongId = 65
+                        },
+                        new
+                        {
+                            Id = 86,
+                            ArtistId = 72,
+                            SongId = 66
+                        },
+                        new
+                        {
+                            Id = 87,
+                            ArtistId = 75,
+                            SongId = 67
+                        },
+                        new
+                        {
+                            Id = 88,
+                            ArtistId = 34,
+                            SongId = 68
+                        },
+                        new
+                        {
+                            Id = 89,
+                            ArtistId = 5,
+                            SongId = 69
+                        },
+                        new
+                        {
+                            Id = 90,
+                            ArtistId = 62,
+                            SongId = 69
+                        },
+                        new
+                        {
+                            Id = 91,
+                            ArtistId = 86,
+                            SongId = 69
+                        },
+                        new
+                        {
+                            Id = 92,
+                            ArtistId = 50,
+                            SongId = 69
+                        },
+                        new
+                        {
+                            Id = 93,
+                            ArtistId = 77,
+                            SongId = 70
+                        },
+                        new
+                        {
+                            Id = 94,
+                            ArtistId = 70,
+                            SongId = 71
+                        },
+                        new
+                        {
+                            Id = 95,
+                            ArtistId = 59,
+                            SongId = 72
+                        },
+                        new
+                        {
+                            Id = 96,
+                            ArtistId = 47,
+                            SongId = 73
+                        },
+                        new
+                        {
+                            Id = 97,
+                            ArtistId = 81,
+                            SongId = 74
+                        },
+                        new
+                        {
+                            Id = 98,
+                            ArtistId = 20,
+                            SongId = 74
+                        },
+                        new
+                        {
+                            Id = 99,
+                            ArtistId = 66,
+                            SongId = 75
+                        },
+                        new
+                        {
+                            Id = 100,
+                            ArtistId = 40,
+                            SongId = 76
+                        },
+                        new
+                        {
+                            Id = 101,
+                            ArtistId = 19,
+                            SongId = 77
+                        },
+                        new
+                        {
+                            Id = 102,
+                            ArtistId = 34,
+                            SongId = 78
+                        },
+                        new
+                        {
+                            Id = 103,
+                            ArtistId = 25,
+                            SongId = 79
+                        },
+                        new
+                        {
+                            Id = 104,
+                            ArtistId = 87,
+                            SongId = 80
+                        },
+                        new
+                        {
+                            Id = 105,
+                            ArtistId = 65,
+                            SongId = 81
+                        },
+                        new
+                        {
+                            Id = 106,
+                            ArtistId = 79,
+                            SongId = 81
+                        },
+                        new
+                        {
+                            Id = 107,
+                            ArtistId = 59,
+                            SongId = 82
+                        },
+                        new
+                        {
+                            Id = 108,
+                            ArtistId = 68,
+                            SongId = 83
+                        },
+                        new
+                        {
+                            Id = 109,
+                            ArtistId = 69,
+                            SongId = 84
+                        },
+                        new
+                        {
+                            Id = 110,
+                            ArtistId = 32,
+                            SongId = 84
+                        },
+                        new
+                        {
+                            Id = 111,
+                            ArtistId = 43,
+                            SongId = 84
+                        },
+                        new
+                        {
+                            Id = 112,
+                            ArtistId = 39,
+                            SongId = 85
+                        },
+                        new
+                        {
+                            Id = 113,
+                            ArtistId = 84,
+                            SongId = 86
+                        },
+                        new
+                        {
+                            Id = 114,
+                            ArtistId = 39,
+                            SongId = 87
+                        },
+                        new
+                        {
+                            Id = 115,
+                            ArtistId = 6,
+                            SongId = 88
+                        },
+                        new
+                        {
+                            Id = 116,
+                            ArtistId = 9,
+                            SongId = 89
+                        },
+                        new
+                        {
+                            Id = 117,
+                            ArtistId = 72,
+                            SongId = 90
+                        },
+                        new
+                        {
+                            Id = 118,
+                            ArtistId = 10,
+                            SongId = 90
+                        },
+                        new
+                        {
+                            Id = 119,
+                            ArtistId = 75,
+                            SongId = 91
+                        },
+                        new
+                        {
+                            Id = 120,
+                            ArtistId = 13,
+                            SongId = 92
+                        },
+                        new
+                        {
+                            Id = 121,
+                            ArtistId = 53,
+                            SongId = 93
+                        },
+                        new
+                        {
+                            Id = 122,
+                            ArtistId = 47,
+                            SongId = 94
+                        },
+                        new
+                        {
+                            Id = 123,
+                            ArtistId = 48,
+                            SongId = 95
+                        },
+                        new
+                        {
+                            Id = 124,
+                            ArtistId = 44,
+                            SongId = 95
+                        },
+                        new
+                        {
+                            Id = 125,
+                            ArtistId = 55,
+                            SongId = 96
+                        },
+                        new
+                        {
+                            Id = 126,
+                            ArtistId = 4,
+                            SongId = 96
+                        },
+                        new
+                        {
+                            Id = 127,
+                            ArtistId = 91,
+                            SongId = 97
+                        },
+                        new
+                        {
+                            Id = 128,
+                            ArtistId = 4,
+                            SongId = 98
+                        },
+                        new
+                        {
+                            Id = 129,
+                            ArtistId = 44,
+                            SongId = 98
+                        },
+                        new
+                        {
+                            Id = 130,
+                            ArtistId = 25,
+                            SongId = 99
+                        },
+                        new
+                        {
+                            Id = 131,
+                            ArtistId = 58,
+                            SongId = 100
+                        },
+                        new
+                        {
+                            Id = 132,
+                            ArtistId = 70,
+                            SongId = 101
+                        },
+                        new
+                        {
+                            Id = 133,
+                            ArtistId = 74,
+                            SongId = 102
+                        },
+                        new
+                        {
+                            Id = 134,
+                            ArtistId = 23,
+                            SongId = 103
+                        },
+                        new
+                        {
+                            Id = 135,
+                            ArtistId = 70,
+                            SongId = 104
+                        },
+                        new
+                        {
+                            Id = 136,
+                            ArtistId = 29,
+                            SongId = 104
+                        },
+                        new
+                        {
+                            Id = 137,
+                            ArtistId = 24,
+                            SongId = 105
+                        },
+                        new
+                        {
+                            Id = 138,
+                            ArtistId = 54,
+                            SongId = 106
+                        },
+                        new
+                        {
+                            Id = 139,
+                            ArtistId = 57,
+                            SongId = 107
+                        },
+                        new
+                        {
+                            Id = 140,
+                            ArtistId = 94,
+                            SongId = 108
+                        },
+                        new
+                        {
+                            Id = 141,
+                            ArtistId = 23,
+                            SongId = 109
+                        },
+                        new
+                        {
+                            Id = 142,
+                            ArtistId = 91,
+                            SongId = 110
+                        },
+                        new
+                        {
+                            Id = 143,
+                            ArtistId = 13,
+                            SongId = 111
+                        },
+                        new
+                        {
+                            Id = 144,
+                            ArtistId = 38,
+                            SongId = 111
+                        },
+                        new
+                        {
+                            Id = 145,
+                            ArtistId = 24,
+                            SongId = 112
+                        },
+                        new
+                        {
+                            Id = 146,
+                            ArtistId = 70,
+                            SongId = 113
+                        },
+                        new
+                        {
+                            Id = 147,
+                            ArtistId = 54,
+                            SongId = 114
+                        },
+                        new
+                        {
+                            Id = 148,
+                            ArtistId = 94,
+                            SongId = 115
+                        },
+                        new
+                        {
+                            Id = 149,
+                            ArtistId = 19,
+                            SongId = 116
+                        },
+                        new
+                        {
+                            Id = 150,
+                            ArtistId = 16,
+                            SongId = 117
+                        },
+                        new
+                        {
+                            Id = 151,
+                            ArtistId = 36,
+                            SongId = 118
+                        },
+                        new
+                        {
+                            Id = 152,
+                            ArtistId = 70,
+                            SongId = 119
+                        },
+                        new
+                        {
+                            Id = 153,
+                            ArtistId = 4,
+                            SongId = 119
+                        },
+                        new
+                        {
+                            Id = 154,
+                            ArtistId = 74,
+                            SongId = 120
+                        },
+                        new
+                        {
+                            Id = 155,
+                            ArtistId = 7,
+                            SongId = 121
+                        },
+                        new
+                        {
+                            Id = 156,
+                            ArtistId = 75,
+                            SongId = 122
+                        },
+                        new
+                        {
+                            Id = 157,
+                            ArtistId = 95,
+                            SongId = 123
+                        },
+                        new
+                        {
+                            Id = 158,
+                            ArtistId = 60,
+                            SongId = 124
+                        },
+                        new
+                        {
+                            Id = 159,
+                            ArtistId = 26,
+                            SongId = 124
+                        },
+                        new
+                        {
+                            Id = 160,
+                            ArtistId = 25,
+                            SongId = 125
+                        },
+                        new
+                        {
+                            Id = 161,
+                            ArtistId = 54,
+                            SongId = 126
+                        },
+                        new
+                        {
+                            Id = 162,
+                            ArtistId = 25,
+                            SongId = 127
+                        },
+                        new
+                        {
+                            Id = 163,
+                            ArtistId = 25,
+                            SongId = 128
+                        },
+                        new
+                        {
+                            Id = 164,
+                            ArtistId = 65,
+                            SongId = 129
+                        },
+                        new
+                        {
+                            Id = 165,
+                            ArtistId = 28,
+                            SongId = 130
+                        },
+                        new
+                        {
+                            Id = 166,
+                            ArtistId = 49,
+                            SongId = 130
+                        },
+                        new
+                        {
+                            Id = 167,
+                            ArtistId = 67,
+                            SongId = 130
+                        },
+                        new
+                        {
+                            Id = 168,
+                            ArtistId = 87,
+                            SongId = 131
+                        },
+                        new
+                        {
+                            Id = 169,
+                            ArtistId = 24,
+                            SongId = 132
+                        },
+                        new
+                        {
+                            Id = 170,
+                            ArtistId = 92,
+                            SongId = 133
+                        },
+                        new
+                        {
+                            Id = 171,
+                            ArtistId = 4,
+                            SongId = 134
+                        },
+                        new
+                        {
+                            Id = 172,
+                            ArtistId = 26,
+                            SongId = 134
+                        },
+                        new
+                        {
+                            Id = 173,
+                            ArtistId = 41,
+                            SongId = 135
+                        },
+                        new
+                        {
+                            Id = 174,
+                            ArtistId = 4,
+                            SongId = 135
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -5083,37 +5104,47 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("ArtistsArtists", b =>
                 {
-                    b.HasOne("Domain.Entities.Artists", null)
+                    b.HasOne("Domain.Entities.Artist", null)
                         .WithMany()
                         .HasForeignKey("BandsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Artists", null)
+                    b.HasOne("Domain.Entities.Artist", null)
                         .WithMany()
                         .HasForeignKey("MembersId")
                         .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Domain.Entities.Albums", b =>
+            modelBuilder.Entity("Domain.Entities.Album", b =>
                 {
-                    b.HasOne("Domain.Entities.Artists", "Artist")
+                    b.HasOne("Domain.Entities.Artist", "Artist")
                         .WithMany("Albums")
                         .HasForeignKey("ArtistId");
 
                     b.Navigation("Artist");
                 });
 
-            modelBuilder.Entity("Domain.Entities.PlaylistFollowers", b =>
+            modelBuilder.Entity("Domain.Entities.Playlist", b =>
                 {
-                    b.HasOne("Domain.Entities.Playlists", "Playlist")
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithMany("Playlists")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Entities.PlaylistFollower", b =>
+                {
+                    b.HasOne("Domain.Entities.Playlist", "Playlist")
                         .WithMany("PlaylistFollowers")
                         .HasForeignKey("PlaylistId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Users", "User")
+                    b.HasOne("Domain.Entities.User", "User")
                         .WithMany("PlaylistFollowers")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -5123,15 +5154,15 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Entities.PlaylistSongs", b =>
+            modelBuilder.Entity("Domain.Entities.PlaylistSong", b =>
                 {
-                    b.HasOne("Domain.Entities.Playlists", "Playlist")
+                    b.HasOne("Domain.Entities.Playlist", "Playlist")
                         .WithMany("PlaylistSongs")
                         .HasForeignKey("PlaylistId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Songs", "Song")
+                    b.HasOne("Domain.Entities.Song", "Song")
                         .WithMany("PlaylistSongs")
                         .HasForeignKey("SongId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -5142,19 +5173,19 @@ namespace Infrastructure.Migrations
                     b.Navigation("Song");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Playlists", b =>
+            modelBuilder.Entity("Domain.Entities.Song", b =>
                 {
-                    b.HasOne("Domain.Entities.Users", "User")
-                        .WithMany("Playlists")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                    b.HasOne("Domain.Entities.Album", "Album")
+                        .WithMany("Songs")
+                        .HasForeignKey("AlbumId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
-                    b.Navigation("User");
+                    b.Navigation("Album");
                 });
 
             modelBuilder.Entity("Domain.Entities.SongAlternativeTitles", b =>
                 {
-                    b.HasOne("Domain.Entities.Songs", "Song")
+                    b.HasOne("Domain.Entities.Song", "Song")
                         .WithMany("AlternativeTitles")
                         .HasForeignKey("SongId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -5163,15 +5194,15 @@ namespace Infrastructure.Migrations
                     b.Navigation("Song");
                 });
 
-            modelBuilder.Entity("Domain.Entities.SongArtists", b =>
+            modelBuilder.Entity("Domain.Entities.SongArtist", b =>
                 {
-                    b.HasOne("Domain.Entities.Artists", "Artist")
+                    b.HasOne("Domain.Entities.Artist", "Artist")
                         .WithMany("SongArtists")
                         .HasForeignKey("ArtistId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.Songs", "Song")
+                    b.HasOne("Domain.Entities.Song", "Song")
                         .WithMany("SongArtists")
                         .HasForeignKey("SongId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -5182,36 +5213,26 @@ namespace Infrastructure.Migrations
                     b.Navigation("Song");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Songs", b =>
-                {
-                    b.HasOne("Domain.Entities.Albums", "Album")
-                        .WithMany("Songs")
-                        .HasForeignKey("AlbumId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("Album");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Albums", b =>
+            modelBuilder.Entity("Domain.Entities.Album", b =>
                 {
                     b.Navigation("Songs");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Artists", b =>
+            modelBuilder.Entity("Domain.Entities.Artist", b =>
                 {
                     b.Navigation("Albums");
 
                     b.Navigation("SongArtists");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Playlists", b =>
+            modelBuilder.Entity("Domain.Entities.Playlist", b =>
                 {
                     b.Navigation("PlaylistFollowers");
 
                     b.Navigation("PlaylistSongs");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Songs", b =>
+            modelBuilder.Entity("Domain.Entities.Song", b =>
                 {
                     b.Navigation("AlternativeTitles");
 
@@ -5220,7 +5241,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("SongArtists");
                 });
 
-            modelBuilder.Entity("Domain.Entities.Users", b =>
+            modelBuilder.Entity("Domain.Entities.User", b =>
                 {
                     b.Navigation("PlaylistFollowers");
 

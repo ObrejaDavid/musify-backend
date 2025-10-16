@@ -4,18 +4,18 @@ namespace Application.Contracts
 {
     public interface ISongRepository
     {
-        Task<IEnumerable<Songs>> GetAllSongs();
-        Task<Songs?> GetSongById(int id);
-        Task<Songs?> GetSongByIdWithArtists(int id);
-        Task<Songs> AddSong(Songs song);
-        Task UpdateSong(Songs song);
-        Task DeleteSong(Songs song);
-        Task<IEnumerable<Songs>> SearchSongsByName(string name);
-        Task<IEnumerable<Songs>> GetTrendingSongs();
+        Task<IEnumerable<Song>> GetAllSongs();
+        Task<Song?> GetSongById(int id);
+        Task<Song?> GetSongByIdWithArtists(int id);
+        Task<Song> AddSong(Song song);
+        Task UpdateSong(Song song);
+        Task DeleteSong(Song song);
+        Task<IEnumerable<Song>> SearchSongsByName(string name);
+        Task<IEnumerable<Song>> GetTrendingSongs();
 
-        Task<Songs?> GetByIdWithAlternatives(int id);
+        Task<Song?> GetByIdWithAlternatives(int id);
         Task SaveChanges();
-        Task<IEnumerable<Songs>> GetAllArtistSongs(int artistId);
-        Task RemoveSongArtists(IEnumerable<SongArtists> songArtists);
+        Task<IEnumerable<Song>> GetAllArtistSongs(int artistId);
+        Task RemoveSongArtists(IEnumerable<SongArtist> songArtists);
     }
 }

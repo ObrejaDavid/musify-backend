@@ -4,18 +4,18 @@ namespace Application.Interfaces
 {
     public interface ISongService
     {
-        Task<IEnumerable<Songs>> GetAllSongs();
+        Task<IEnumerable<Song>> GetAllSongs();
 
-        Task<Songs?> GetSongById(int id);
+        Task<Song?> GetSongById(int id);
 
-        Task<Songs> CreateSong(Songs song);
-        Task UpdateSong(Songs song);
+        Task<Song> CreateSong(Song song);
+        Task UpdateSong(Song song);
 
         Task DeleteSong(int id);
 
-        Task<IEnumerable<Songs>> SearchSongsByName(string name);
-        Task<IEnumerable<Songs>> GetTrendingSongs();
+        Task<IEnumerable<Song>> SearchSongsByName(string name);
+        Task<IEnumerable<Song>> GetTrendingSongs();
         Task AddAlternativeTitles(int id, List<SongAlternativeTitles> alternatives);
-        Task<IEnumerable<Songs>> GetAllArtistSongs(int artistId);
+        Task<IEnumerable<Song>> GetAllArtistSongs(int artistId);
     }
 }

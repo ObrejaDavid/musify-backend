@@ -4,15 +4,16 @@ namespace Application.Contracts
 {
     public interface IArtistRepository
     {
-        Task<IEnumerable<Artists>> GetAllArtists();
-        Task<Artists?> GetArtistById(int id);
-        Task<IEnumerable<Artists>> Search(string name);
-        Task AddArtist(Artists artist);
-        Task UpdateArtist(Artists artist);
-        Task DeleteArtist(Artists artist);
-        Task<IEnumerable<Artists>> GetAllBands();
-        public Task<IEnumerable<Artists>> GetAll();
-        Task AddBandMember(Artists band, Artists member);
-        Task RemoveBandMember(Artists band, Artists member);
+        Task<IEnumerable<Artist>> GetAllArtists();
+        Task<Artist?> GetArtistById(int id);
+        Task<Artist?> GetBandById(int id);
+        Task<IEnumerable<Artist>> Search(string name);
+        Task AddArtist(Artist artist);
+        Task UpdateArtist(Artist artist);
+        Task DeleteArtist(Artist artist);
+        Task<IEnumerable<Artist>> GetAllBands();
+        Task<IEnumerable<Artist>> GetAll();
+        Task AddBand(Artist band);
+        Task RemoveBand(Artist band);
     }
 }
