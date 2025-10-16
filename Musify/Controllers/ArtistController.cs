@@ -17,14 +17,17 @@ namespace Musify.Controllers
     public class ArtistController : ControllerBase
     {
         private readonly IArtistService _artistService;
+        private readonly BlobServiceClient _blobServiceClient;
         private readonly IConfiguration _configuration;
 
-        public ArtistController(IArtistService artistService, IConfiguration configuration)
+        public ArtistController(IArtistService artistService, BlobServiceClient blobServiceClient, IConfiguration configuration)
         {
             _artistService = artistService;
+            _blobServiceClient = blobServiceClient
+                ?? throw new ArgumentNullException(nameof(blobServiceClient));
             _configuration = configuration;
-        }
-
+        }        
+        
         [HttpGet("{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -157,8 +160,13 @@ namespace Musify.Controllers
             if (artist == null || string.IsNullOrEmpty(artist.ImageUrl))
                 return NotFound();
 
-            var containerSasUrl = _configuration["Blob_SAS_token"];
-            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(artist.ImageUrl);
 
             if (!await blobClient.ExistsAsync())
