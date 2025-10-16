@@ -15,15 +15,18 @@ namespace Musify.Controllers
     public class SongController : ControllerBase
     {
         private readonly ISongService _songService;
+        private readonly BlobServiceClient _blobServiceClient;
         private readonly IConfiguration _configuration;
 
-        public SongController(ISongService songService, IConfiguration configuration)
+        public SongController(ISongService songService, BlobServiceClient blobServiceClient, IConfiguration configuration)
         {
             _songService = songService
                 ?? throw new ArgumentNullException(nameof(songService));
+            _blobServiceClient = blobServiceClient
+                ?? throw new ArgumentNullException(nameof(blobServiceClient));
             _configuration = configuration;
-        }
-
+        }        
+        
         [HttpGet]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -218,8 +221,14 @@ namespace Musify.Controllers
             song.PlayCount++;
             await _songService.UpdateSong(song);
 
-            var containerSasUrl = _configuration["Blob_SAS_token"];
-            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            // Get container name from configuration
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(song.Mp3Url);
 
             if (!await blobClient.ExistsAsync())
@@ -239,8 +248,13 @@ namespace Musify.Controllers
             if (song == null || string.IsNullOrEmpty(song.ImageUrl))
                 return NotFound();
 
-            var containerSasUrl = _configuration["Blob_SAS_token"];
-            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(song.ImageUrl);
 
             if (!await blobClient.ExistsAsync())
