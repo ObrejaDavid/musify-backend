@@ -1,6 +1,6 @@
 ﻿namespace Musify.DTOs.PlaylistDTOs
 {
-    public class CreatePlaylistDto
+    public class PlaylistCreateDTO
     {
         public string Name { get; set;  } = null!;
         public int UserId { get; set; }

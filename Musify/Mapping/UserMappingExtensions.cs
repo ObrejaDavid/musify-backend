@@ -6,7 +6,7 @@ namespace Musify.Mapping
 {
     public static class UserMappingExtensions
     {
-        public static UserReadDto ToDto(this Users src) => new()
+        public static UserReadDTO ToDto(this User src) => new()
         {
             Id = src.Id,
             FirstName = src.FirstName,
@@ -18,7 +18,7 @@ namespace Musify.Mapping
             IsDeleted = src.IsDeleted
         };
 
-        public static Users ToEntity(this UserCreateDto dto) => new()
+        public static User ToEntity(this UserCreateDTO dto) => new()
         {
             FirstName = dto.FirstName,
             LastName = dto.LastName,
@@ -30,8 +30,8 @@ namespace Musify.Mapping
             Token = string.Empty
         };
 
-        public static Users ToEntity(this UserUpdateDto dto) {
-            return new Users
+        public static User ToEntity(this UserUpdateDTO dto) {
+            return new User
             {
                 Id = dto.Id,
                 FirstName = dto.FirstName,
@@ -44,9 +44,9 @@ namespace Musify.Mapping
             };
         }
 
-        public static Users ToEntity(this UserRegisterDto dto)
+        public static User ToEntity(this UserRegisterDTO dto)
         {
-            return new Users
+            return new User
             {
                 FirstName = dto.FirstName,
                 LastName = dto.LastName,

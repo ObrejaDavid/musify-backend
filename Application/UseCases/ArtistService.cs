@@ -15,101 +15,18 @@ namespace Application.UseCases
             _repo = repo;
         }
 
-        private Artists SimplifyArtistRelations(Artists artist)
+
+        public async Task<IEnumerable<Artist>> GetAllArtists()
         {
-            if (artist == null)
-                return null!;
-
-            var simpleMembers = artist.Members?.Select(m => new Artists
-            {
-                Id = m.Id,
-                StageName = m.StageName,
-                BandName = m.BandName,
-                Type = m.Type,
-                Birthday = m.Birthday,
-                FirstName = m.FirstName,
-                LastName = m.LastName,
-                ActiveStart = m.ActiveStart,
-                ActiveEnd = m.ActiveEnd,
-                Location = m.Location
-            }).ToList();
-
-            var simpleBands = artist.Bands?.Select(b => new Artists
-            {
-                Id = b.Id,
-                StageName = b.StageName,
-                BandName = b.BandName,
-                Type = b.Type,
-                Birthday = b.Birthday,
-                FirstName = b.FirstName,
-                LastName = b.LastName,
-                ActiveStart = b.ActiveStart,
-                ActiveEnd = b.ActiveEnd,
-                Location = b.Location
-            }).ToList();
-
-
-            var simpleAlbums = artist.Albums?.Select(a => new Albums
-            {
-                Id = a.Id,
-                Title = a.Title,
-                Genre = a.Genre,
-                Label = a.Label,
-                Description = a.Description,
-                ReleaseDate = a.ReleaseDate
-            }).ToList();
-
-
-            var simpleSongs = artist.SongArtists?.Select(sa => new SongArtists
-            {
-                SongId = sa.SongId,
-                ArtistId = sa.ArtistId,
-                Song = sa.Song == null ? null : new Songs
-                {
-                    Id = sa.Song.Id,
-                    Title = sa.Song.Title,
-                    Duration = sa.Song.Duration,
-                    CreationDate = sa.Song.CreationDate
-                }
-            }).ToList();
-
-            artist.Members = simpleMembers ?? new List<Artists>();
-            artist.Bands = simpleBands ?? new List<Artists>();
-            artist.Albums = simpleAlbums ?? new List<Albums>();
-            artist.SongArtists = simpleSongs ?? new List<SongArtists>();
-
-            return artist;
+            return await _repo.GetAllArtists();
         }
 
-
-
-        public async Task<IEnumerable<Artists>> GetAll(string? type = null)
+        public async Task<IEnumerable<Artist>> GetAll()
         {
-            IEnumerable<Artists> artists;
-
-            if (!string.IsNullOrWhiteSpace(type) && type.ToLower() == ArtistEnum.band.ToString())
-                artists = await _repo.GetAllBands();
-            else if (!string.IsNullOrWhiteSpace(type) && type.ToLower() == ArtistEnum.person.ToString())
-                artists = await _repo.GetAllArtists();
-            else
-                artists = await _repo.GetAll();
-
-            return artists.Select(a => SimplifyArtistRelations(a));
+            return await _repo.GetAll();
         }
 
-        public async Task<IEnumerable<Artists>> GetAll()
-        {
-            var artists = await _repo.GetAll();
-            return artists.Select(a => SimplifyArtistRelations(a));
-        }
-
-        public async Task<IEnumerable<Artists>> GetAllArtists()
-        {
-            var artists = await _repo.GetAllArtists();
-            return artists.Select(a => SimplifyArtistRelations(a));
-        }
-
-        public async Task<Artists?> GetArtistById(int id)
+        public async Task<Artist?> GetArtistById(int id)
         {
             var artist = await _repo.GetArtistById(id);
 
@@ -117,12 +34,12 @@ namespace Application.UseCases
                 throw new BusinessException("Artist not found");
             }
 
-            return SimplifyArtistRelations(artist);
+            return artist;
         }
 
-        public async Task<Artists?> GetArtist(int id)
+        public async Task<Artist?> GetBandById(int id)
         {
-            var artist = await _repo.GetArtistById(id);
+            var artist = await _repo.GetBandById(id);
 
             if (artist == null)
             {
@@ -132,7 +49,7 @@ namespace Application.UseCases
             return artist;
         }
 
-        public async Task AddArtist(Artists artist)
+        public async Task AddArtist(Artist artist)
         {
             if (artist == null) 
             {
@@ -141,7 +58,7 @@ namespace Application.UseCases
             await _repo.AddArtist(artist);
         }
 
-        public async Task UpdateArtist(Artists artist)
+        public async Task UpdateArtist(Artist artist)
         {
             var existingArtist = await _repo.GetArtistById(artist.Id);
 
@@ -156,20 +73,14 @@ namespace Application.UseCases
 
             existingArtist.ActiveStart = artist.ActiveStart;
             existingArtist.ActiveEnd = artist.ActiveEnd;
-
-            if (existingArtist.Type == ArtistEnum.person.ToString())
-            {
-                existingArtist.StageName = artist.StageName;
-            }
-            else {
-                existingArtist.BandName = artist.BandName;
-                existingArtist.Location = artist.Location;
-            }
+            existingArtist.Location = artist.Location;
+            existingArtist.StageName = artist.StageName;
+            existingArtist.ImageUrl = artist.ImageUrl;
 
             await _repo.UpdateArtist(existingArtist);
         }
 
-        public async Task DeleteArtist(Artists artist)
+        public async Task DeleteArtist(Artist artist)
         {
             if (artist == null)
             {
@@ -179,33 +90,51 @@ namespace Application.UseCases
            await _repo.DeleteArtist(artist);
         }
 
-        public Task<IEnumerable<Artists>> GetAllBands()
+        public Task<IEnumerable<Artist>> GetAllBands()
         {
             return _repo.GetAllBands();
         }
 
-        public async Task AddBandMember(Artists band, Artists member)
+        public async Task AddBand(Artist band)
         {
-            if (band == null || member == null) 
+            if (band == null) 
+            {
+                throw new BusinessException("Band is null");
+            }
+            await _repo.AddArtist(band);
+        }
+
+        public async Task RemoveBand(Artist band)
+        {
+            if (band == null)
             {
                 throw new BusinessException("Artist-person or Artist-band is null");
             }
-            await _repo.AddBandMember(band, member);
+            await _repo.DeleteArtist(band);
         }
 
-        public async Task RemoveBandMember(Artists band, Artists member)
+        public async Task UpdateBand(Artist band)
         {
-            if (band == null || member == null)
+            var existingBand = await _repo.GetBandById(band.Id);
+            if (existingBand == null)
             {
-                throw new BusinessException("Artist-person or Artist-band is null");
+                throw new BusinessException("Band is null");
             }
-            await _repo.RemoveBandMember(band, member);
+            if (existingBand.Type != band.Type)
+            {
+                throw new BusinessException("Artist found doesn't match type");
+            }
+            existingBand.ActiveStart = band.ActiveStart;
+            existingBand.ActiveEnd = band.ActiveEnd;
+            existingBand.BandName = band.BandName;
+            existingBand.Location = band.Location;
+            existingBand.ImageUrl = band.ImageUrl;
+            await _repo.UpdateArtist(existingBand);
         }
 
-        public async Task<IEnumerable<Artists>> Search(string name) 
+        public async Task<IEnumerable<Artist>> Search(string name) 
         {
-            var artists = await _repo.Search(name);
-            return artists.Select(a => SimplifyArtistRelations(a));
+            return await _repo.Search(name);    
         }
 
     }

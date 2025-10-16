@@ -7,72 +7,85 @@ namespace Musify.Mapping
 {
     public static class ArtistMappingExtensions
     {
-        public static Artists ToEntity(this ArtistDto dto)
+        public static Artist ToEntity(this ArtistCreateDTO dto)
         {
-            var artist = new Artists
+            var artist = new Artist
             {
-                Type = dto.Type,
+                StageName = dto.StageName,
+                FirstName = dto.FirstName,
+                LastName = dto.LastName,
+                Birthday = dto.Birthday,
                 ActiveStart = dto.ActiveStart,
-                ActiveEnd = dto.ActiveEnd
+                ActiveEnd = dto.ActiveEnd,
+                ImageUrl = dto.ImageUrl,
+                Location = dto.Location,
+                Type = "person"
             };
 
-            if (ArtistEnum.person.ToString() == dto.Type)
-            {
-                artist.StageName = dto.StageName;
-                artist.FirstName = dto.FirstName;
-                artist.LastName = dto.LastName;
-                artist.Birthday = dto.Birthday;
-            }
-            else if (ArtistEnum.band.ToString() == dto.Type)
-            {
-                artist.BandName = dto.BandName;
-                artist.Location = dto.Location;
-            }
 
             return artist;
         }
 
-        public static ArtistDto ToDto(this Artists artist)
+        public static ArtistDto ToDto(this Artist artist)
         {
             var dto = new ArtistDto
             {
-                Type = artist.Type,
+                Id = artist.Id,
+                StageName = artist.StageName,
+                FirstName = artist.FirstName,
+                LastName = artist.LastName,
+                Birthday = artist.Birthday,
                 ActiveStart = artist.ActiveStart,
-                ActiveEnd = artist.ActiveEnd
+                ActiveEnd = artist.ActiveEnd,
+                Location = artist.Location,
+                ImageUrl = $"/api/Artist/photo/{artist.Id}"
             };
-
-            if (ArtistEnum.person.ToString() == dto.Type)
-            {
-                artist.StageName = dto.StageName;
-                artist.FirstName = dto.FirstName;
-                artist.LastName = dto.LastName;
-                artist.Birthday = dto.Birthday;
-            }
-            else if (ArtistEnum.band.ToString() == dto.Type)
-            {
-                artist.BandName = dto.BandName;
-                artist.Location = dto.Location;
-            }
-
             return dto;
         }
 
 
-        public static Artists ToEntity(this ArtistUpdateDto dto)
+        public static Artist ToEntity(this ArtistUpdateDto dto)
         {
-            var artist = new Artists
+            var artist = new Artist
             {
                 Id = dto.Id,
                 StageName = dto.StageName,
+                Location = dto.Location,
+                ActiveStart = dto.ActiveStart,
+                ActiveEnd = dto.ActiveEnd,
+                ImageUrl = dto.ImageUrl,
+                Type = "person"
+            };
+
+            return artist;
+
+        }
+
+        public static Artist ToEntity(this BandCreateDTO dto)
+        {
+            return new Artist
+            {
                 BandName = dto.BandName,
                 Location = dto.Location,
                 ActiveStart = dto.ActiveStart,
                 ActiveEnd = dto.ActiveEnd,
-                Type = dto.Type
+                ImageUrl = dto.ImageUrl,
+                Type = "band"
             };
+        }
 
-            return artist;
-           
+        public static Artist ToEntity(this BandUpdateDTO dto)
+        {
+            return new Artist
+            {
+                Id = dto.Id,
+                BandName = dto.BandName,
+                Location = dto.Location,
+                ActiveStart = dto.ActiveStart,
+                ActiveEnd = dto.ActiveEnd,
+                ImageUrl = dto.ImageUrl,
+                Type = "band"
+            };
         }
     }
 }

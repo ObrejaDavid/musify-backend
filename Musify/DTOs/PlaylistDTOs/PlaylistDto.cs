@@ -1,6 +1,8 @@
-﻿namespace Musify.DTOs.PlaylistDTOs
+﻿using Musify.DTOs.SongDTOs;
+
+namespace Musify.DTOs.PlaylistDTOs
 {
-    public class PlaylistDto
+    public class PlaylistDTO
     {
         public int Id { get; set; }
         public string Name { get; set; } = null!;
@@ -8,5 +10,6 @@
         public string Type { get; set; } = null!;
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+        public List<int>? SongIds { get; set; }
     }
 }

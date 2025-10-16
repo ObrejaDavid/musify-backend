@@ -26,7 +26,7 @@ namespace Musify.Tests.Repositories
 
         private async Task SeedData()
         {
-            var artist1 = new Artists
+            var artist1 = new Artist
             {
                 Id = 1,
                 FirstName = "John",
@@ -35,7 +35,7 @@ namespace Musify.Tests.Repositories
                 Type = "person"
             };
 
-            var artist2 = new Artists
+            var artist2 = new Artist
             {
                 Id = 2,
                 BandName = "The Rockers",
@@ -43,7 +43,7 @@ namespace Musify.Tests.Repositories
                 Location = "NY"
             };
 
-            var artist3 = new Artists
+            var artist3 = new Artist
             {
                 Id = 3,
                 FirstName = "Jane",
@@ -98,7 +98,7 @@ namespace Musify.Tests.Repositories
         [Fact]
         public async Task Should_Add_Artist()
         {
-            var newArtist = new Artists
+            var newArtist = new Artist
             {
                 Id = 4,
                 FirstName = "Alice",
@@ -134,33 +134,6 @@ namespace Musify.Tests.Repositories
 
             var result = await _repository.GetArtistById(1);
             Assert.Null(result);
-        }
-
-        [Fact]
-        public async Task Should_Add_Band_Member()
-        {
-            var band = await _repository.GetArtistById(2);
-            var member = await _repository.GetArtistById(1);
-
-            await _repository.AddBandMember(band, member);
-
-            var result = await _repository.GetArtistById(2);
-            Assert.Contains(result.Members, m => m.Id == 1);
-        }
-
-        [Fact]
-        public async Task Should_Remove_Band_Member()
-        {
-            var band = await _repository.GetArtistById(2);
-            var member = await _repository.GetArtistById(1);
-
-            band.Members.Add(member);
-            await _context.SaveChangesAsync();
-
-            await _repository.RemoveBandMember(band, member);
-
-            var result = await _repository.GetArtistById(2);
-            Assert.DoesNotContain(result.Members, m => m.Id == 1);
         }
 
         [Fact]

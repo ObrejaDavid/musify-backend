@@ -2,13 +2,12 @@
 {
     public class SongWithAlternativeTitlesDTO
     {
-        public int Id { get; set; }
+        public int SongId { get; set; }
         public string Title { get; set; } = null!;
         public int? Duration { get; set; }
         public DateTime? CreationDate { get; set; }
 
         public List<String>? ArtistsStageName { get; set; }
-        public List<int>? SongsId { get; set; }
 
         public List<AlternativeTitleDTO>? AlternativeTitles { get; set; }
 

@@ -1,5 +1,7 @@
 ﻿using Application.Exceptions;
 using Application.Interfaces;
+using Application.UseCases;
+using Azure.Storage.Blobs;
 using Microsoft.AspNetCore.Mvc;
 using Musify.DTOs.PlaylistDTOs;
 using Musify.Mappings;
@@ -23,7 +25,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<PlaylistDto>>> GetPlaylist()
+        public async Task<ActionResult<IEnumerable<PlaylistDTO>>> GetPlaylist()
         {
             var playlists = await _playlistService.GetAllPlaylists();
             return Ok(playlists.Select(p => p.ToDto()));
@@ -34,7 +36,7 @@ namespace Musify.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<PlaylistDto>> GetPlaylistById(int id)
+        public async Task<ActionResult<PlaylistDTO>> GetPlaylistById(int id)
         {
             var errors = PlaylistValidations.ValidatePlaylistId(id);
             if (errors.Any())
@@ -48,31 +50,38 @@ namespace Musify.Controllers
             return Ok(playlist.ToDto());
         }
 
+        
+
         [HttpPost]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreatePlaylist([FromBody] CreatePlaylistDto dto)
+        public async Task<IActionResult> CreatePlaylist([FromBody] PlaylistCreateDTO dto)
         {
             var errors = PlaylistValidations.ValidatePlaylistCreate(dto);
             if (errors.Any()) return BadRequest(errors);
 
-            var created = await _playlistService.CreatePlaylist(dto.Name!, dto.UserId, dto.Type);
-            return CreatedAtAction(nameof(GetPlaylistById), new { id = created.Id }, created.ToDto());
+            var playlist = dto.ToEntity();
+
+            await _playlistService.CreatePlaylist(playlist);
+
+            return Ok();
         }
 
-        [HttpPut("{id}/name")]
+        [HttpPut()]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Put))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> UpdatePlaylist(int id, [FromBody] string newName)
+        public async Task<IActionResult> UpdatePlaylist([FromBody] PlaylistUpdateDTO playlistUpdateDTO)
         {
-            var errors = PlaylistValidations.ValidatePlaylistUpdateName(newName)
-                .Concat(PlaylistValidations.ValidatePlaylistId(id));
+            var errors = PlaylistValidations.ValidatePlaylistUpdate(playlistUpdateDTO);
+
             if (errors.Any()) return BadRequest(errors);
 
-            await _playlistService.UpdatePlaylistName(id, newName);
+            var playlist = playlistUpdateDTO.ToEntity();
+
+            await _playlistService.UpdatePlaylist(playlist);
             return NoContent();
         }
 
@@ -93,17 +102,18 @@ namespace Musify.Controllers
             return NoContent();
         }
 
-        [HttpPost("{id}/songs")]
+        [HttpPost("songs")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AddSongToPlaylist(int id, [FromBody] int songId)
+        public async Task<IActionResult> AddSongToPlaylist([FromBody] PlaylistSongDTO playlistSongDTO)
         {
-            var errors = PlaylistValidations.ValidateAddSongToPlaylist(id, songId);
+            var errors = PlaylistValidations.ValidateAddSongToPlaylist(playlistSongDTO.PlaylistId, playlistSongDTO.SongId);
             if (errors.Any()) return BadRequest(errors);
+
             try
             {
-                await _playlistService.AddSongToPlaylist(id, songId);
+                await _playlistService.AddSongToPlaylist(playlistSongDTO.PlaylistId, playlistSongDTO.SongId);
                 return NoContent();
             }
             catch (BusinessException ex)
@@ -112,41 +122,32 @@ namespace Musify.Controllers
             }
         }
 
-        [HttpDelete("{playlistId}/songs/{songId}")]
+        [HttpDelete("songs")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Delete))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> RemoveSongFromPlaylist(int playlistId, int songId)
+        public async Task<IActionResult> RemoveSongFromPlaylist([FromBody] PlaylistSongDTO playlistSongDTO)
         {
-            var errors = PlaylistValidations.ValidateAddSongToPlaylist(playlistId, songId);
+            var errors = PlaylistValidations.ValidateAddSongToPlaylist(playlistSongDTO.PlaylistId, playlistSongDTO.SongId);
             if (errors.Any()) return BadRequest(errors);
 
-            await _playlistService.RemoveSongFromPlaylist(playlistId, songId);
-            return NoContent();
-        }
-
-        [HttpGet("{id}/songs")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<object>>> GetSongsFromPlaylist(int id)
-        {
-            var songs = await _playlistService.GetSongsInPlaylist(id);
-            var result = songs.Select(ps => new
+            try
             {
-                ps.SongId,
-                ps.Position,
-                SongTitle = ps.Song?.Title
-            });
-
-            return Ok(result);
+                await _playlistService.RemoveSongFromPlaylist(playlistSongDTO.PlaylistId, playlistSongDTO.SongId);
+                return NoContent();
+            }
+            catch (BusinessException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
+
 
         [HttpGet("private")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<PlaylistDto>>> GetPrivatePlaylists()
+        public async Task<ActionResult<IEnumerable<PlaylistDTO>>> GetPrivatePlaylists()
         {
             var playlists = await _playlistService.GetPrivatePlaylists();
             if (playlists == null || !playlists.Any())
@@ -159,7 +160,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<PlaylistDto>>> GetPublicPlaylists()
+        public async Task<ActionResult<IEnumerable<PlaylistDTO>>> GetPublicPlaylists()
         {
             var playlists = await _playlistService.GetPublicPlaylists();
             if (playlists == null || !playlists.Any())
@@ -171,13 +172,13 @@ namespace Musify.Controllers
         [HttpGet("followed/{userId}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<IEnumerable<PlaylistDto>>> GetFollowedPlaylists(int userId)
+        public async Task<ActionResult<IEnumerable<PlaylistDTO>>> GetFollowedPlaylists(int userId)
         {
             var playlists = await _playlistService.GetFollowedPlaylists(userId);
             return Ok(playlists.Select(p => p.ToDto()));
         }
 
-        [HttpPut("{id}/songs/order")]
+        [HttpPut("{id}/songs-order")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Put))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -190,38 +191,27 @@ namespace Musify.Controllers
             return NoContent();
         }
 
-        [HttpPost("{playlistId}/follow/{userId}")]
+        [HttpPost("follow")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> FollowPlaylist(int playlistId, int userId)
+        public async Task<IActionResult> FollowPlaylist([FromBody] PlaylistUserDTO playlistUserDTO)
         {
-            try
-            {
-                await _playlistService.FollowPublicPlaylist(playlistId, userId);
-                return Ok(new { message = "Playlist followed successfully." });
-            }
-            catch (BusinessException ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
+            
+            await _playlistService.FollowPublicPlaylist(playlistUserDTO.PlaylistId, playlistUserDTO.UserId);
+            return Ok();
         }
 
-        [HttpPost("{playlistId}/unfollow/{userId}")]
+        [HttpPost("unfollow")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UnfollowPlaylist(int playlistId, int userId)
+        public async Task<IActionResult> UnfollowPlaylist([FromBody] PlaylistUserDTO playlistUserDTO)
         {
-            try
-            {
-                await _playlistService.UnfollowPublicPlaylist(playlistId, userId);
-                return Ok(new { message = "Playlist unfollowed successfully." });
-            }
-            catch (BusinessException ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
+
+            await _playlistService.UnfollowPublicPlaylist(playlistUserDTO.PlaylistId, playlistUserDTO.UserId);
+            return Ok();
+            
         }
 
         [HttpPost("{playlistId}/albums/{albumId}")]
@@ -251,17 +241,6 @@ namespace Musify.Controllers
             return Ok(new { message = "Album removed from playlist successfully." });
         }
 
-        [HttpGet("{playlistId}/albums")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetAlbumsFromPlaylist(int playlistId)
-        {
-            var albums = await _playlistService.GetAlbumsFromPlaylist(playlistId);
-            if (albums == null || !albums.Any())
-                return NotFound();
-            return Ok(albums);
-        }
 
         [HttpGet("search")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
@@ -275,5 +254,6 @@ namespace Musify.Controllers
             var playlists = await _playlistService.SearchPlaylistsByName(name);
             return Ok(playlists.Select(p => p.ToDto()));
         }
+
     }
 }

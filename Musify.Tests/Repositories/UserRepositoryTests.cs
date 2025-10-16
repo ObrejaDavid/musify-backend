@@ -28,9 +28,9 @@ namespace Musify.Tests.Repositories
         {
             _context.Users.RemoveRange(_context.Users);
 
-            _context.Users.AddRange(new List<Users>
+            _context.Users.AddRange(new List<User>
             {
-                new Users
+                new User
                 {
                     Id = 1,
                     FirstName = "John",
@@ -43,7 +43,7 @@ namespace Musify.Tests.Repositories
                     IsDeleted = false,
                     Token = ""
                 },
-                new Users
+                new User
                 {
                     Id = 2,
                     FirstName = "Jane",
@@ -79,7 +79,7 @@ namespace Musify.Tests.Repositories
         [Fact]
         public async Task AddUser_ShouldAddUser()
         {
-            var newUser = new Users
+            var newUser = new User
             {
                 Id = 3,
                 FirstName = "Alice",
@@ -114,7 +114,7 @@ namespace Musify.Tests.Repositories
         [Fact]
         public async Task UpdateUser_ShouldNotThrow_ForDeletedUser()
         {
-            var deletedUser = new Users
+            var deletedUser = new User
             {
                 Id = 4,
                 FirstName = "Ghost",

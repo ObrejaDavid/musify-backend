@@ -6,7 +6,7 @@ namespace Musify.Mapping
 {
     public static class AlbumMappingExtensions
     {
-        public static AlbumResponseDTO ToDTO(this Albums album) => new()
+        public static AlbumResponseDTO ToDTO(this Album album) => new()
         {
             Id = album.Id,
             Title = album.Title,
@@ -15,9 +15,10 @@ namespace Musify.Mapping
             Genre = album.Genre,
             ReleaseDate = album.ReleaseDate,
             Label = album.Label,
+            ImageUrl = $"/api/Album/photo/{album.Id}"
         };
 
-        public static Albums ToEntity(this AlbumRequestDTO albumRequestDTO) => new()
+        public static Album ToEntity(this AlbumRequestDTO albumRequestDTO) => new()
         {
             Title = albumRequestDTO.Title,
             Description = albumRequestDTO.Description,
@@ -25,9 +26,10 @@ namespace Musify.Mapping
             Genre = albumRequestDTO.Genre,
             ReleaseDate = albumRequestDTO.ReleaseDate,
             Label = albumRequestDTO.Label,
+            ImageUrl = albumRequestDTO.ImageUrl
         };
 
-        public static Albums ToEntity(this AlbumDTO albumDTO) => new()
+        public static Album ToEntity(this AlbumDTO albumDTO) => new()
         {
             Id = albumDTO.Id,
             Title = albumDTO.Title,
@@ -36,6 +38,7 @@ namespace Musify.Mapping
             Genre = albumDTO.Genre,
             ReleaseDate = albumDTO.ReleaseDate,
             Label = albumDTO.Label,
+            ImageUrl = albumDTO.ImageUrl
         };
 
     }

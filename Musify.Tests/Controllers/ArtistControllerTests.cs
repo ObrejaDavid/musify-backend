@@ -1,192 +1,193 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Moq;
 using Musify.Controllers;
 using Musify.DTOs.ArtistDTOs;
 using Xunit;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System;
 
 namespace Musify.Tests.Controllers
 {
     public class ArtistControllerTests
     {
-        private readonly Mock<IArtistService> _mockService;
+        private readonly Mock<IArtistService> _artistServiceMock;
+        private readonly Mock<IConfiguration> _configurationMock;
         private readonly ArtistController _controller;
 
         public ArtistControllerTests()
         {
-            _mockService = GetArtistServiceMock();
-            _controller = new ArtistController(_mockService.Object);
-        }
-
-        private static Mock<IArtistService> GetArtistServiceMock()
-        {
-            var seededArtists = new List<Artists>
-            {
-                new Artists
-                {
-                    Id = 1,
-                    FirstName = "John",
-                    LastName = "Doe",
-                    StageName = "JD",
-                    Type = "person",
-                    ActiveStart = new DateTime(2010, 1, 1),
-                    ActiveEnd = null
-                },
-                new Artists
-                {
-                    Id = 2,
-                    BandName = "The Rockers",
-                    Type = "band",
-                    Location = "NY",
-                    ActiveStart = new DateTime(2005, 1, 1),
-                    ActiveEnd = null
-                },
-                new Artists
-                {
-                    Id = 3,
-                    FirstName = "Emily",
-                    LastName = "Stone",
-                    StageName = "EmStone",
-                    Type = "person",
-                    ActiveStart = new DateTime(2012, 5, 1),
-                    ActiveEnd = null
-                }
-            };
-
-            var mock = new Mock<IArtistService>();
-
-            mock.Setup(s => s.GetArtistById(It.IsAny<int>()))
-                .ReturnsAsync((int id) => seededArtists.FirstOrDefault(a => a.Id == id));
-
-            mock.Setup(s => s.GetArtist(It.IsAny<int>()))
-                .ReturnsAsync((int id) => seededArtists.FirstOrDefault(a => a.Id == id));
-
-            mock.Setup(s => s.GetAll(It.IsAny<string>()))
-                .ReturnsAsync((string type) =>
-                    string.IsNullOrEmpty(type) ? seededArtists : seededArtists.Where(a => a.Type == type));
-
-            mock.Setup(s => s.AddArtist(It.IsAny<Artists>()))
-                .Returns(Task.CompletedTask);
-
-            mock.Setup(s => s.UpdateArtist(It.IsAny<Artists>()))
-                                .Returns<Artists>(artist =>
-                                {
-                                    var existingArtist = seededArtists.FirstOrDefault(a => a.Id == artist.Id);
-                                    if (existingArtist != null)
-                                    {
-                                        existingArtist.FirstName = artist.FirstName;
-                                        existingArtist.LastName = artist.LastName;
-                                        existingArtist.StageName = artist.StageName;
-                                        existingArtist.Type = artist.Type;
-                                        existingArtist.ActiveStart = artist.ActiveStart;
-                                        existingArtist.ActiveEnd = artist.ActiveEnd;
-                                    }
-                                    return Task.CompletedTask;
-                                });
-
-            mock.Setup(s => s.DeleteArtist(It.IsAny<Artists>()))
-                .Returns(Task.CompletedTask);
-
-            mock.Setup(s => s.Search(It.IsAny<string>()))
-                .ReturnsAsync((string name) => seededArtists.Where(a =>
-                    (a.FirstName != null && a.FirstName.Contains(name, StringComparison.OrdinalIgnoreCase)) ||
-                    (a.LastName != null && a.LastName.Contains(name, StringComparison.OrdinalIgnoreCase)) ||
-                    (a.StageName != null && a.StageName.Contains(name, StringComparison.OrdinalIgnoreCase)) ||
-                    (a.BandName != null && a.BandName.Contains(name, StringComparison.OrdinalIgnoreCase))
-                ));
-
-            return mock;
+            _artistServiceMock = new Mock<IArtistService>();
+            _configurationMock = new Mock<IConfiguration>();
+            _controller = new ArtistController(_artistServiceMock.Object, _configurationMock.Object);
         }
 
         [Fact]
-        public async Task Should_Output_The_Artist_For_The_Given_Id()
+        public async Task GetArtistById_ReturnsOk_WhenArtistExists()
         {
+            var artist = new Artist { Id = 1, FirstName = "John", StageName = "JD", ImageUrl = "img.jpg" };
+            _artistServiceMock.Setup(s => s.GetArtistById(1)).ReturnsAsync(artist);
+
             var result = await _controller.GetArtistById(1);
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
-            var artist = Assert.IsType<Artists>(okResult.Value);
-            Assert.Equal("John", artist.FirstName);
-            Assert.Equal("JD", artist.StageName);
-            Assert.Equal("person", artist.Type);
+            var dto = Assert.IsType<ArtistDto>(okResult.Value);
+            Assert.Equal("John", dto.FirstName);
         }
 
         [Fact]
-        public async Task Should_Return_NotFound_If_Artist_Does_Not_Exist()
+        public async Task GetArtistById_ReturnsNotFound_WhenArtistDoesNotExist()
         {
-            var result = await _controller.GetArtistById(999);
+            _artistServiceMock.Setup(s => s.GetArtistById(99)).ReturnsAsync((Artist)null);
+
+            var result = await _controller.GetArtistById(99);
 
             Assert.IsType<NotFoundResult>(result.Result);
         }
 
         [Fact]
-        public async Task Should_Search_Artists_By_Name()
+        public async Task GetAll_ReturnsAllArtists()
         {
-            var result = await _controller.Search("Rockers");
+            var artists = new List<Artist>
+            {
+                new Artist { Id = 1, FirstName = "A" },
+                new Artist { Id = 2, FirstName = "B" }
+            };
+            _artistServiceMock.Setup(s => s.GetAll()).ReturnsAsync(artists);
+
+            var result = await _controller.GetAll();
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
-            var artists = Assert.IsAssignableFrom<IEnumerable<Artists>>(okResult.Value);
-            Assert.Single(artists);
-            Assert.Equal("The Rockers", artists.First().BandName);
+            var dtos = Assert.IsAssignableFrom<IEnumerable<ArtistDto>>(okResult.Value);
+            Assert.Equal(2, dtos.Count());
         }
 
         [Fact]
-        public async Task Should_Create_Artist_When_Valid_Data_Is_Provided()
+        public async Task CreateArtist_ReturnsOk_WhenValid()
         {
-            var newArtistDto = new ArtistDto
+            var dto = new ArtistCreateDTO
             {
                 FirstName = "Alice",
                 LastName = "Smith",
                 StageName = "Ali",
-                Type = "person",
-                ActiveStart = new DateTime(2020, 1, 1),
-                Birthday = DateTime.Now.AddYears(-30)
+                ActiveStart = DateTime.UtcNow,
+                Birthday = new DateTime(1990, 1, 1), 
+                Location = "LA",
+                ImageUrl = "alice.jpg" 
             };
 
-            var result = await _controller.CreateArtist(newArtistDto);
+            _artistServiceMock.Setup(s => s.AddArtist(It.IsAny<Artist>())).Returns(Task.CompletedTask);
 
-            var okResult = Assert.IsType<OkResult>(result.Result);
-            _mockService.Verify(s => s.AddArtist(It.IsAny<Artists>()), Times.Once);
+            var result = await _controller.CreateArtist(dto);
+
+            Assert.IsType<OkResult>(result.Result);
+            _artistServiceMock.Verify(s => s.AddArtist(It.IsAny<Artist>()), Times.Once);
         }
 
         [Fact]
-        public async Task Should_Update_Artist_When_Valid_Data_Is_Provided()
+        public async Task CreateArtist_ReturnsBadRequest_WhenDtoIsNull()
         {
-            var updateDto = new ArtistUpdateDto
-            {
-                Id = 1,
-                StageName = "JD Updated",
-                Type = "person",
-                ActiveStart = new DateTime(2010, 1, 1)
-            };
+            var result = await _controller.CreateArtist(null);
 
-            var result = await _controller.UpdateArtist(updateDto);
-
-            var okResult = Assert.IsType<OkObjectResult>(result.Result);
-            var updatedArtist = Assert.IsType<Artists>(okResult.Value);
-            Assert.Equal("JD Updated", updatedArtist.StageName);
-
-            _mockService.Verify(s => s.UpdateArtist(It.IsAny<Artists>()), Times.Once);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var errors = Assert.IsType<List<string>>(badRequest.Value);
+            Assert.Contains("DTO cannot be null.", errors);
         }
 
         [Fact]
-        public async Task Should_Delete_Artist_When_Valid_Id_Is_Provided()
+        public async Task UpdateArtist_ReturnsOk_WhenValid()
         {
-            var artist = new Artists
+            var dto = new ArtistUpdateDto
             {
                 Id = 1,
-                FirstName = "John",
-                LastName = "Doe",
-                Type = "person"
+                StageName = "JD",
+                Location = "NY",
+                ActiveStart = DateTime.UtcNow,
+                ImageUrl = "img.jpg"
             };
 
-            _mockService.Setup(s => s.GetArtist(It.IsAny<int>())).ReturnsAsync(artist);
+            _artistServiceMock.Setup(s => s.UpdateArtist(It.IsAny<Artist>())).Returns(Task.CompletedTask);
+
+            var result = await _controller.UpdateArtist(dto);
+
+            Assert.IsType<OkResult>(result);
+            _artistServiceMock.Verify(s => s.UpdateArtist(It.IsAny<Artist>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task DeleteArtist_ReturnsOk()
+        {
+            _artistServiceMock.Setup(s => s.GetArtistById(1)).ReturnsAsync(new Artist { Id = 1, Type = "person" });
+            _artistServiceMock.Setup(s => s.DeleteArtist(It.IsAny<Artist>())).Returns(Task.CompletedTask);
 
             var result = await _controller.DeleteArtist(1);
 
             Assert.IsType<OkResult>(result);
-            _mockService.Verify(s => s.DeleteArtist(It.IsAny<Artists>()), Times.Once);
+            _artistServiceMock.Verify(s => s.DeleteArtist(It.IsAny<Artist>()), Times.Once);
         }
 
+        [Fact]
+        public async Task Search_ReturnsArtists_WhenFound()
+        {
+            var artists = new List<Artist> { new Artist { Id = 1, FirstName = "John" } };
+            _artistServiceMock.Setup(s => s.Search("John")).ReturnsAsync(artists);
+
+            var result = await _controller.Search("John");
+
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var found = Assert.IsAssignableFrom<IEnumerable<Artist>>(okResult.Value);
+            Assert.Single(found);
+        }
+
+        [Fact]
+        public async Task GetPhoto_ReturnsNotFound_WhenNoImage()
+        {
+            _artistServiceMock.Setup(s => s.GetArtistById(1)).ReturnsAsync(new Artist { Id = 1, ImageUrl = null });
+
+            var result = await _controller.GetPhoto(1);
+
+            Assert.IsType<NotFoundResult>(result);
+        }
+
+        [Fact]
+        public async Task CreateBand_ReturnsOk_WhenValid()
+        {
+            var dto = new BandCreateDTO
+            {
+                BandName = "The Band",
+                Location = "LA",
+                ActiveStart = DateTime.UtcNow
+            };
+
+            _artistServiceMock.Setup(s => s.AddBand(It.IsAny<Artist>())).Returns(Task.CompletedTask);
+
+            var result = await _controller.CreateBand(dto);
+
+            Assert.IsType<OkResult>(result.Result);
+            _artistServiceMock.Verify(s => s.AddBand(It.IsAny<Artist>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task DeleteBand_ReturnsOk()
+        {
+            _artistServiceMock.Setup(s => s.GetBandById(2)).ReturnsAsync(new Artist { Id = 2, Type = "band" });
+            _artistServiceMock.Setup(s => s.RemoveBand(It.IsAny<Artist>())).Returns(Task.CompletedTask);
+
+            var result = await _controller.DeleteBand(2);
+
+            Assert.IsType<OkResult>(result);
+            _artistServiceMock.Verify(s => s.RemoveBand(It.IsAny<Artist>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task Controller_Propagates_Service_Exception()
+        {
+            _artistServiceMock.Setup(s => s.GetArtistById(It.IsAny<int>())).ThrowsAsync(new Exception("Service error"));
+
+            await Assert.ThrowsAsync<Exception>(() => _controller.GetArtistById(1));
+        }
     }
 }

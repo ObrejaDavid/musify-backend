@@ -17,7 +17,7 @@ namespace Application.UseCases
             _songRepository = songRepository;
         }
 
-        public async Task CreateAlbum(Albums album)
+        public async Task CreateAlbum(Album album)
         {
             if (album.ArtistId.HasValue && await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
             {
@@ -26,7 +26,7 @@ namespace Application.UseCases
             await _repository.CreateAlbums(album);
         }
 
-        public async Task<Albums?> GetAlbumsById(int id)
+        public async Task<Album?> GetAlbumsById(int id)
         {
             var album = await _repository.GetAlbumsById(id);
 
@@ -36,13 +36,13 @@ namespace Application.UseCases
             return album;
         }
 
-        public async Task<IEnumerable<Albums>> GetAllAlbums()
+        public async Task<IEnumerable<Album>> GetAllAlbums()
         {
             var albums = await _repository.GetAllAlbums();
             return albums;
         }
 
-        public async Task<IEnumerable<Albums>> GetAllArtistAlbums(int artistId)
+        public async Task<IEnumerable<Album>> GetAllArtistAlbums(int artistId)
         {
             if (await _artistRepository.GetArtistById(artistId) == null)
                 throw new BusinessException($"Artist {artistId} doesn't exist!");
@@ -51,13 +51,13 @@ namespace Application.UseCases
             return albums;
         }
 
-        public async Task<IEnumerable<Albums>> SearchAlbums(string searchQuery)
+        public async Task<IEnumerable<Album>> SearchAlbums(string searchQuery)
         {
             var albums = await _repository.SearchAlbums(searchQuery);
             return albums;
         }
 
-        public async Task UpdateAlbums(Albums album)
+        public async Task UpdateAlbums(Album album)
         {
             if (album.ArtistId.HasValue && await _artistRepository.GetArtistById(album.ArtistId.Value) == null)
                 throw new BusinessException($"Artist {album.ArtistId.Value} doesn't exist!");
@@ -73,7 +73,7 @@ namespace Application.UseCases
             await _repository.DeleteAlbums(id);
         }
 
-        public async Task<IEnumerable<Songs>> GetAllAlbumSongs(int id)
+        public async Task<IEnumerable<Song>> GetAllAlbumSongs(int id)
         {
             if (await _repository.GetAlbumsById(id) == null)
                 throw new BusinessException($"Album {id} doesn't exist!");
@@ -112,7 +112,7 @@ namespace Application.UseCases
             await _repository.RemoveSongFromAlbum(songId);
         }
 
-        public async Task<Albums?> GetAlbumWithSongs(int albumId)
+        public async Task<Album?> GetAlbumWithSongs(int albumId)
         {
             if (await _repository.GetAlbumsById(albumId) == null)
                 throw new BusinessException($"Album {albumId} doesn't exist!");
@@ -120,12 +120,12 @@ namespace Application.UseCases
             return await _repository.GetAlbumWithSongs(albumId);
         }
 
-        public async Task<IEnumerable<Albums>> SearchAlbumsByGenre(string searchQuery)
+        public async Task<IEnumerable<Album>> SearchAlbumsByGenre(string searchQuery)
         {
             return await _repository.SearchAlbumsByGenre(searchQuery);
         }
 
-        public async Task<Albums?> GetSongAlbum(int songId)
+        public async Task<Album?> GetSongAlbum(int songId)
         {
             if (await _songRepository.GetSongById(songId) == null)
                 throw new BusinessException($"Song {songId} doesn't exist!");

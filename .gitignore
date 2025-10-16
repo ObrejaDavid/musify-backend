@@ -99,3 +99,7 @@ node_modules/
 package-lock.json
 yarn.lock
 *.jfm
+
+appsettings-development.json
+appsettings-production.json
+appsettings*.json

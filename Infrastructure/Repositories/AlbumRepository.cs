@@ -24,7 +24,7 @@ public class AlbumRepository : IAlbumRepository
         }
     }
 
-    public async Task CreateAlbums(Albums album)
+    public async Task CreateAlbums(Album album)
     {
         await _context.AddAsync(album);
         await _context.SaveChangesAsync();
@@ -35,7 +35,6 @@ public class AlbumRepository : IAlbumRepository
         var album = await _context.Albums.FindAsync(id);
         if (album != null)
         {
-            // Remove album reference from all songs in this album
             var songs = await _context.Songs.Where(s => s.AlbumId == id).ToListAsync();
             foreach (var song in songs)
             {
@@ -57,12 +56,12 @@ public class AlbumRepository : IAlbumRepository
         }
     }
 
-    public async Task<Albums?> GetAlbumsById(int id)
+    public async Task<Album?> GetAlbumsById(int id)
     {
         return await _context.Albums.FindAsync(id);
     }
 
-    public async Task<Albums?> GetAlbumWithSongs(int albumId)
+    public async Task<Album?> GetAlbumWithSongs(int albumId)
     {
         return await _context.Albums
             .Include(a => a.Songs)
@@ -71,10 +70,10 @@ public class AlbumRepository : IAlbumRepository
             .FirstOrDefaultAsync(a => a.Id == albumId);
     }
 
-    public async Task<IEnumerable<Albums>> GetAllAlbums()
+    public async Task<IEnumerable<Album>> GetAllAlbums()
         => await _context.Albums.ToListAsync();
 
-    public async Task<IEnumerable<Songs>> GetAllAlbumSongs(int albumId)
+    public async Task<IEnumerable<Song>> GetAllAlbumSongs(int albumId)
     {
         return await _context.Songs
             .Where(s => s.AlbumId == albumId)
@@ -83,24 +82,24 @@ public class AlbumRepository : IAlbumRepository
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<Albums>> GetAllArtistAlbums(int artistId)
+    public async Task<IEnumerable<Album>> GetAllArtistAlbums(int artistId)
         => await _context.Albums.Where(a => a.ArtistId == artistId).ToListAsync();
 
-    public async Task<IEnumerable<Albums>> SearchAlbums(string searchQuery)
+    public async Task<IEnumerable<Album>> SearchAlbums(string searchQuery)
     {
         return await _context.Albums
                       .Where(a => a.Title.Contains(searchQuery))
                       .ToListAsync();
     }
 
-    public async Task<IEnumerable<Albums>> SearchAlbumsByGenre(string searchQuery)
+    public async Task<IEnumerable<Album>> SearchAlbumsByGenre(string searchQuery)
     {
         return await _context.Albums
                        .Where(a => a.Genre.Contains(searchQuery))
                        .ToListAsync();
     }
 
-    public async Task UpdateAlbums(Albums updatedAlbum)
+    public async Task UpdateAlbums(Album updatedAlbum)
     {
         var existing = await _context.Albums.FindAsync(updatedAlbum.Id);
         if (existing != null)
@@ -123,7 +122,7 @@ public class AlbumRepository : IAlbumRepository
             .AnyAsync(s => s.Id == songId && s.AlbumId == albumId);
     }
 
-    public async Task<Albums?> GetSongAlbum(int songId)
+    public async Task<Album?> GetSongAlbum(int songId)
     {
         var song = await _context.Songs
             .Include(s => s.Album)

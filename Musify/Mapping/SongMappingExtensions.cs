@@ -5,7 +5,7 @@ namespace Musify.Mapping
 {
     public static class SongMappingExtensions
     {
-        public static void ToDto(this Songs src, BriefSongDTO dto)
+        public static void ToDto(this Song src, SongDTO dto)
         {
             dto.Id = src.Id;
             dto.Title = src.Title;
@@ -25,10 +25,10 @@ namespace Musify.Mapping
                ?? new List<string>();
         }
 
-        public static void ToDto(this Songs src, SongWithAlternativeTitlesDTO dto)
+        public static void ToDto(this Song src, SongWithAlternativeTitlesDTO dto)
         {
-            dto.Id = src.Id;
             dto.Title = src.Title;
+            dto.CreationDate = src.CreationDate;
             dto.Duration = src.Duration > 0 ? src.Duration : 0;
             dto.ImageUrl = $"/api/Songs/photo/{src.Id}";
             dto.Mp3Url = $"/api/Songs/streaming/{src.Id}";
@@ -37,6 +37,7 @@ namespace Musify.Mapping
                            .Select(at => at.ToDto())
                            .ToList();
 
+            dto.SongId = src.Id;
             dto.ArtistsStageName = src.SongArtists?
                .Select(sa => sa.Artist?.StageName ?? sa.Artist?.BandName ?? "Unknown Artist")
                .ToList()
@@ -49,36 +50,40 @@ namespace Musify.Mapping
             Language = src.Language
         };
 
-        public static Songs ToEntity(this BriefSongCreationDTO dto)
+        public static Song ToEntity(this SongCreationDTO dto)
         {
-            var song = new Songs
+            var song = new Song
             {
                 Title = dto.Title,
-                Duration = dto.Duration?.TotalSeconds > 0 ? (int)dto.Duration.Value.TotalSeconds : 0,
-                CreationDate = dto.CreationDate ?? DateTime.UtcNow
+                Duration = dto.Duration,
+                CreationDate = dto.CreationDate == default(DateTime) ? DateTime.UtcNow : dto.CreationDate,
+                AlbumId = dto.AlbumId,
+                Mp3Url = dto.Mp3Url,
+                ImageUrl = dto.ImageUrl
             };
 
             if (dto.ArtistIds?.Any() == true)
             {
                 song.SongArtists = dto.ArtistIds
-                    .Select(id => new SongArtists { ArtistId = id })
+                    .Select(id => new SongArtist { ArtistId = id })
                     .ToList();
             }
 
             return song;
         }
 
-        public static void ToEntity(this BriefSongUpdateDTO dto, Songs existing)
+        public static void ToEntity(this SongUpdateDTO dto, Song existing)
         {
             existing.Title = dto.Title;
-           
+            existing.ImageUrl = dto.ImageUrl;
+            existing.Mp3Url = dto.Mp3Url;
             existing.SongArtists = dto.ArtistIds?
-                .Select(artistId => new SongArtists
+                .Select(artistId => new SongArtist
                 {
                     ArtistId = artistId,
                     SongId = existing.Id
                 })
-                .ToList() ?? new List<SongArtists>();
+                .ToList() ?? new List<SongArtist>();
         }
 
         public static List<SongAlternativeTitles> ToAlternativeEntities(this AlternativeTitlesSongDTO dto, int songId)
