@@ -4,16 +4,18 @@ namespace Application.Interfaces
 {
     public interface IArtistService
     {
-        Task<IEnumerable<Artists>> GetAllArtists();
-        Task<IEnumerable<Artists>> GetAllBands();
-        Task<Artists?> GetArtistById(int id);
-        Task<Artists?> GetArtist(int id);
-        Task<IEnumerable<Artists>> Search(string name);
-        Task AddArtist(Artists dto);
-        Task UpdateArtist(Artists dto);
-        Task DeleteArtist(Artists artist);
-        Task<IEnumerable<Artists>> GetAll(string? type = null);
-        Task AddBandMember(Artists band, Artists member);
-        Task RemoveBandMember(Artists band, Artists member);
+        Task<IEnumerable<Artist>> GetAllArtists();
+        Task<IEnumerable<Artist>> GetAllBands();
+        Task<Artist?> GetArtistById(int id);
+        Task<Artist?> GetBandById(int id);
+        Task<IEnumerable<Artist>> Search(string name);
+        Task AddArtist(Artist dto);
+        Task UpdateArtist(Artist dto);
+        Task DeleteArtist(Artist artist);
+        Task<IEnumerable<Artist>> GetAll();
+        Task AddBand(Artist band);
+        Task RemoveBand(Artist band);
+
+        Task UpdateBand(Artist band);
     }
 }

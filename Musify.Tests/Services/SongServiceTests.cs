@@ -113,7 +113,7 @@ namespace Musify.Tests.Services
             var remaining = await _service.GetAllSongs();
             Assert.Equal(initial - 1, remaining.Count());
             Assert.DoesNotContain(remaining, s => s.Id == 2);
-            _mockRepo.Verify(r => r.DeleteSong(It.IsAny<Songs>()), Times.Once);
+            _mockRepo.Verify(r => r.DeleteSong(It.IsAny<Song>()), Times.Once);
         }
 
         [Fact]

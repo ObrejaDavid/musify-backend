@@ -4,7 +4,7 @@ namespace Musify.Validations
 {
     public class SongValidation
     {
-        public static Dictionary<string, string> ValidateSongCreate(BriefSongCreationDTO dto)
+        public static Dictionary<string, string> ValidateSongCreate(SongCreationDTO dto)
         {
             var errors = new Dictionary<string, string>();
             if (dto == null)
@@ -17,13 +17,13 @@ namespace Musify.Validations
                 errors.Add("Title", "Title is required.");
 
 
-            if (dto.CreationDate.HasValue && dto.CreationDate.Value > DateTime.UtcNow)
+            if (dto.CreationDate > DateTime.UtcNow)
                 errors.Add("CreationDate", "Creation date cannot be in the future.");
 
             return errors;
         }
 
-        public static Dictionary<string, string> ValidateSongUpdate(BriefSongUpdateDTO dto)
+        public static Dictionary<string, string> ValidateSongUpdate(SongUpdateDTO dto)
         {
             var errors = new Dictionary<string, string>();
             if (dto == null)

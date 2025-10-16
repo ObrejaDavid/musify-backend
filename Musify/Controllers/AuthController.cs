@@ -32,7 +32,7 @@ namespace Musify.Controllers
             _googleAuthOptions = googleAuthOptions.Value;
         }
 
-        private IActionResult? ValidateUserForLogin(Users? user, string password)
+        private IActionResult? ValidateUserForLogin(User? user, string password)
         {
             if (user == null)
                 return Unauthorized(new { message = "Invalid email or password" });
@@ -55,7 +55,7 @@ namespace Musify.Controllers
             return null; 
         }
 
-        private IActionResult? ValidateUserForRegister(Users? user)
+        private IActionResult? ValidateUserForRegister(User? user)
         {
             if (user == null)
                 return null;
@@ -68,7 +68,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Register(UserRegisterDto dto)
+        public async Task<IActionResult> Register(UserRegisterDTO dto)
         {
             var normalizedEmail = dto.Email?.Trim().ToLowerInvariant();
             if (string.IsNullOrEmpty(normalizedEmail))
@@ -94,7 +94,7 @@ namespace Musify.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
-        public async Task<IActionResult> Login(UserLoginDto dto)
+        public async Task<IActionResult> Login(UserLoginDTO dto)
         {
             var normalizedEmail = dto.Email?.Trim().ToLowerInvariant();
             if (string.IsNullOrEmpty(normalizedEmail))
@@ -157,7 +157,7 @@ namespace Musify.Controllers
 
                 if (user == null)
                 {
-                    user = new Users
+                    user = new User
                     {
                         Email = normalizedEmail,
                         FirstName = payload.GivenName ?? "",
@@ -269,7 +269,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDTO dto)
         {
             var token = await _userService.GeneratePasswordResetToken(dto.Email);
             if (token == null)
@@ -284,7 +284,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDTO dto)
         {
             var success = await _userService.ResetPassword(dto.Token, dto.NewPassword);
             return success ? Ok(new { message = "Password reset successful" }) : BadRequest(new { message = "Invalid token or password." });

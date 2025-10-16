@@ -27,12 +27,12 @@ namespace Musify.Controllers
         [HttpGet]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<IEnumerable<BriefSongDTO>>> GetSong()
+        public async Task<ActionResult<IEnumerable<SongDTO>>> GetSong()
         {
             var songs = await _songService.GetAllSongs();
             var result = songs.Select(s =>
             {
-                var dto = new BriefSongDTO();
+                var dto = new SongDTO();
                 s.ToDto(dto);
                 return dto;
             });
@@ -43,14 +43,14 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<BriefSongDTO>> Get(int id)
+        public async Task<ActionResult<SongDTO>> Get(int id)
         {
             var idErrors = SongValidation.ValidateSongId(id);
             if (idErrors.Any())
                 return BadRequest(idErrors);
 
             var song = await _songService.GetSongById(id);
-            var dto = new BriefSongDTO();
+            var dto = new SongDTO();
             song.ToDto(dto);
             return Ok(dto);
         }
@@ -60,7 +60,7 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<BriefSongDTO>> CreateSong([FromBody] BriefSongCreationDTO dto)
+        public async Task<ActionResult<SongDTO>> CreateSong([FromBody] SongCreationDTO dto)
         {
             var dtoErrors = SongValidation.ValidateSongCreate(dto);
             if (dtoErrors.Any())
@@ -69,7 +69,7 @@ namespace Musify.Controllers
             var entity = dto.ToEntity();
             var created = await _songService.CreateSong(entity);
 
-            var result = new BriefSongDTO();
+            var result = new SongDTO();
             created.ToDto(result);
             return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
         }
@@ -80,7 +80,7 @@ namespace Musify.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> UpdateSong(int id, [FromBody] BriefSongUpdateDTO dto)
+        public async Task<IActionResult> UpdateSong(int id, [FromBody] SongUpdateDTO dto)
         {
             var idErrors = SongValidation.ValidateSongId(id);
             var dtoErrors = SongValidation.ValidateSongUpdate(dto);
@@ -176,12 +176,12 @@ namespace Musify.Controllers
         [HttpGet("trending")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<IEnumerable<BriefSongDTO>>> GetTrendingSongs()
+        public async Task<ActionResult<IEnumerable<SongDTO>>> GetTrendingSongs()
         {
             var trending = await _songService.GetTrendingSongs();
             var result = trending.Select(s =>
             {
-                var dto = new BriefSongDTO();
+                var dto = new SongDTO();
                 s.ToDto(dto);
                 return dto;
             });
@@ -189,12 +189,11 @@ namespace Musify.Controllers
         }
 
 
-        // GET /api/song/artist/{artistId}
         [HttpGet("artist/{artistId:int}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<BriefSongDTO>>> GetArtistSongs(int artistId)
+        public async Task<ActionResult<IEnumerable<SongDTO>>> GetArtistSongs(int artistId)
         {
             var songs = await _songService.GetAllArtistSongs(artistId);
             if (!songs.Any())
@@ -202,7 +201,7 @@ namespace Musify.Controllers
 
             var result = songs.Select(s =>
             {
-                var dto = new BriefSongDTO();
+                var dto = new SongDTO();
                 s.ToDto(dto);
                 return dto;
             });
@@ -215,8 +214,10 @@ namespace Musify.Controllers
             var song = await _songService.GetSongById(id);
             if (song == null || string.IsNullOrEmpty(song.Mp3Url))
                 return NotFound();
+            
+            song.PlayCount++;
+            await _songService.UpdateSong(song);
 
-            // Mp3Url already contains just the blob path: "music/SUGAR.mp3"
             var containerSasUrl = _configuration["Blob_SAS_token"];
             var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
             var blobClient = containerClient.GetBlobClient(song.Mp3Url);
@@ -225,8 +226,8 @@ namespace Musify.Controllers
                 return NotFound();
 
             var stream = await blobClient.OpenReadAsync();
-            Response.Headers.Add("Accept-Ranges", "bytes");
-            Response.Headers.Add("Cache-Control", "public, max-age=31536000");
+            Response.Headers.Append("Accept-Ranges", "bytes");
+            Response.Headers.Append("Cache-Control", "public, max-age=31536000");
 
             return File(stream, "audio/mpeg", enableRangeProcessing: true);
         }
@@ -238,7 +239,6 @@ namespace Musify.Controllers
             if (song == null || string.IsNullOrEmpty(song.ImageUrl))
                 return NotFound();
 
-            // ImageUrl already contains just the blob path: "songs_photo/SUGAR.jpg"
             var containerSasUrl = _configuration["Blob_SAS_token"];
             var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
             var blobClient = containerClient.GetBlobClient(song.ImageUrl);
@@ -247,7 +247,7 @@ namespace Musify.Controllers
                 return NotFound();
 
             var stream = await blobClient.OpenReadAsync();
-            Response.Headers.Add("Cache-Control", "public, max-age=86400");
+            Response.Headers.Append("Cache-Control", "public, max-age=86400");
 
             var contentType = song.ImageUrl.ToLower() switch
             {

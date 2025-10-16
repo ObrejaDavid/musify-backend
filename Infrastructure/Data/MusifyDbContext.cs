@@ -7,22 +7,22 @@ namespace Infrastructure.Data
     {
         public MusifyDbContext(DbContextOptions<MusifyDbContext> options) : base(options) { }
 
-        public DbSet<Users> Users { get; set; }
-        public DbSet<Songs> Songs { get; set; }
-        public DbSet<Albums> Albums { get; set; }
-        public DbSet<Playlists> Playlists { get; set; }
-        public DbSet<Artists> Artists { get; set; }
+        public DbSet<User> Users { get; set; }
+        public DbSet<Song> Songs { get; set; }
+        public DbSet<Album> Albums { get; set; }
+        public DbSet<Playlist> Playlists { get; set; }
+        public DbSet<Artist> Artists { get; set; }
 
-        public DbSet<SongArtists> SongArtists { get; set; }
+        public DbSet<SongArtist> SongArtists { get; set; }
         public DbSet<SongAlternativeTitles> SongAlternativeTitles { get; set; }
-        public DbSet<PlaylistSongs> PlaylistSongs { get; set; }
-        public DbSet<PlaylistFollowers> PlaylistFollowers { get; set; }
+        public DbSet<PlaylistSong> PlaylistSongs { get; set; }
+        public DbSet<PlaylistFollower> PlaylistFollowers { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Users>(entity =>
+            modelBuilder.Entity<User>(entity =>
             {
                 entity.ToTable("Users");
 
@@ -62,9 +62,9 @@ namespace Infrastructure.Data
                       .HasMaxLength(1000);
             });
 
-            modelBuilder.Entity<Users>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
 
-            modelBuilder.Entity<Songs>(entity =>
+            modelBuilder.Entity<Song>(entity =>
             {
                 entity.ToTable("Songs");
 
@@ -95,7 +95,7 @@ namespace Infrastructure.Data
                       .OnDelete(DeleteBehavior.SetNull);
             });
 
-            modelBuilder.Entity<Albums>(entity =>
+            modelBuilder.Entity<Album>(entity =>
             {
                 entity.ToTable("Albums");
 
@@ -128,7 +128,7 @@ namespace Infrastructure.Data
 
             });
 
-            modelBuilder.Entity<Playlists>(entity =>
+            modelBuilder.Entity<Playlist>(entity =>
             {
                 entity.ToTable("Playlists");
 
@@ -154,7 +154,7 @@ namespace Infrastructure.Data
                       .IsRequired(false);
             });
 
-            modelBuilder.Entity<Artists>(entity =>
+            modelBuilder.Entity<Artist>(entity =>
             {
                 entity.ToTable("Artists");
 
@@ -192,17 +192,17 @@ namespace Infrastructure.Data
                       .HasMaxLength(1000);
             });
 
-            modelBuilder.Entity<Artists>()
+            modelBuilder.Entity<Artist>()
                         .HasMany(a => a.Members)
                         .WithMany(a => a.Bands)
                         .UsingEntity<Dictionary<string, object>>(
                             "ArtistsArtists",
-                            j => j.HasOne<Artists>().WithMany().HasForeignKey("MembersId"),
-                            j => j.HasOne<Artists>().WithMany().HasForeignKey("BandsId")
+                            j => j.HasOne<Artist>().WithMany().HasForeignKey("MembersId"),
+                            j => j.HasOne<Artist>().WithMany().HasForeignKey("BandsId")
                         );
 
 
-            modelBuilder.Entity<SongArtists>(entity =>
+            modelBuilder.Entity<SongArtist>(entity =>
             {
                 entity.ToTable("SongArtists");
 
@@ -231,7 +231,7 @@ namespace Infrastructure.Data
                       .HasForeignKey(x => x.SongId);
             });
 
-            modelBuilder.Entity<PlaylistSongs>(entity =>
+            modelBuilder.Entity<PlaylistSong>(entity =>
             {
                 entity.ToTable("PlaylistSongs");
 
@@ -248,7 +248,7 @@ namespace Infrastructure.Data
                       .HasForeignKey(x => x.SongId);
             });
 
-            modelBuilder.Entity<PlaylistFollowers>(entity =>
+            modelBuilder.Entity<PlaylistFollower>(entity =>
             {
                 entity.ToTable("PlaylistFollowers");
 
