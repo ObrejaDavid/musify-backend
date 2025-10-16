@@ -14,14 +14,14 @@ namespace Application.UseCases
             _repo = repo;
         }
 
-        public async Task<IEnumerable<Playlists>> GetAllPlaylists()
+        public async Task<IEnumerable<Playlist>> GetAllPlaylists()
         {
             var playlists = await _repo.GetAllPlaylists();
 
-            return playlists ?? Enumerable.Empty<Playlists>();
+            return playlists ?? Enumerable.Empty<Playlist>();
         }
 
-        public async Task<Playlists> GetPlaylistById(int playlistId)
+        public async Task<Playlist> GetPlaylistById(int playlistId)
         {
             var playlist = await _repo.GetPlaylistById(playlistId);
             if (playlist == null)
@@ -31,31 +31,22 @@ namespace Application.UseCases
             return playlist;
         }
 
-        public async Task<Playlists> CreatePlaylist(string name, int userId, string type)
+        public async Task CreatePlaylist(Playlist playlist)
         {
-            var newPlaylist = new Playlists
-            {
-                Name = name,
-                UserId = userId,
-                Type = type.ToLower() == "public" ? "public" : "private",
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-
-            await _repo.CreatePlaylist(newPlaylist);
-            return newPlaylist;
+            await _repo.CreatePlaylist(playlist);
         }
 
-        public async Task UpdatePlaylistName(int playlistId, string newName)
+        public async Task UpdatePlaylist(Playlist playlist)
         {
-            var playlist = await _repo.GetPlaylistById(playlistId);
-            if (playlist == null)
+            var existing = await _repo.GetPlaylistById(playlist.Id);
+            if (existing == null)
                 throw new BusinessException("Playlist not found.");
 
-            playlist.Name = newName;
-            playlist.UpdatedAt = DateTime.UtcNow;
+            existing.Name = playlist.Name;
+            existing.UpdatedAt = DateTime.UtcNow;
+            existing.Type = playlist.Type.ToLower();
 
-            await _repo.UpdatePlaylist(playlist);
+            await _repo.UpdatePlaylist(existing);
         }
 
         public async Task DeletePlaylist(int playlistId)
@@ -67,19 +58,19 @@ namespace Application.UseCases
             await _repo.DeletePlaylist(playlistId);
         }
 
-        public async Task<IEnumerable<Playlists>> GetPrivatePlaylists()
+        public async Task<IEnumerable<Playlist>> GetPrivatePlaylists()
         {
             var privatePlaylists = await _repo.GetPrivatePlaylists();
-            return privatePlaylists ?? Enumerable.Empty<Playlists>();
+            return privatePlaylists ?? Enumerable.Empty<Playlist>();
         }
 
-        public async Task<IEnumerable<Playlists>> GetPublicPlaylists()
+        public async Task<IEnumerable<Playlist>> GetPublicPlaylists()
         {
             var publicPlaylists = await _repo.GetPublicPlaylists();
-            return publicPlaylists ?? Enumerable.Empty<Playlists>();
+            return publicPlaylists ?? Enumerable.Empty<Playlist>();
         }
 
-        public async Task<IEnumerable<PlaylistSongs>> GetSongsInPlaylist(int playlistId)
+        public async Task<IEnumerable<PlaylistSong>> GetSongsInPlaylist(int playlistId)
         {
             return await _repo.GetSongsInPlaylist(playlistId);
         }
@@ -115,7 +106,7 @@ namespace Application.UseCases
             return await _repo.PlaylistExists(playlistId);
         }
 
-        public async Task<IEnumerable<Playlists>> GetFollowedPlaylists(int userId)
+        public async Task<IEnumerable<Playlist>> GetFollowedPlaylists(int userId)
         {
             return await _repo.GetFollowedPlaylists(userId);
         }
@@ -196,7 +187,6 @@ namespace Application.UseCases
                 throw new BusinessException("Album has no songs.");
 
             await _repo.AddAlbumSongsToPlaylist(playlistId, albumId);
-            await _repo.SaveChanges();
         }
 
         public async Task RemoveAlbumFromPlaylist(int playlistId, int albumId)
@@ -204,12 +194,12 @@ namespace Application.UseCases
             await _repo.RemoveAlbumFromPlaylist(playlistId, albumId);
         }
 
-        public async Task<IEnumerable<Albums>> GetAlbumsFromPlaylist(int playlistId)
+        public async Task<IEnumerable<Album>> GetAlbumsFromPlaylist(int playlistId)
         {
             return await _repo.GetAlbumsFromPlaylist(playlistId);
         }
 
-        public async Task<IEnumerable<Playlists>> SearchPlaylistsByName(string name)
+        public async Task<IEnumerable<Playlist>> SearchPlaylistsByName(string name)
         {
             return await _repo.SearchPlaylistsByName(name);
         }

@@ -1,6 +1,6 @@
 ﻿namespace Musify.DTOs.UserDTOs
 {
-    public class UserUpdateDto
+    public class UserUpdateDTO
     {
         public int Id { get; set; }
         public string FirstName { get; set; }

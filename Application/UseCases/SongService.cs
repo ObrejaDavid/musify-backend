@@ -14,12 +14,12 @@ namespace Application.UseCases
             _songRepository = songRepository;
         }
 
-        public async Task<IEnumerable<Songs>> GetAllSongs()
+        public async Task<IEnumerable<Song>> GetAllSongs()
         {
             return await _songRepository.GetAllSongs();
         }
 
-        public async Task<Songs?> GetSongById(int id)
+        public async Task<Song?> GetSongById(int id)
         { 
             var song = await _songRepository.GetSongByIdWithArtists(id);
             if (song == null) 
@@ -27,13 +27,13 @@ namespace Application.UseCases
             return song;
         }
 
-        public async Task<Songs> CreateSong(Songs song)
+        public async Task<Song> CreateSong(Song song)
         {
             await _songRepository.AddSong(song);
             return song;
         }
 
-        public async Task UpdateSong(Songs songModified)
+        public async Task UpdateSong(Song songModified)
         {
             var existing = await _songRepository.GetSongByIdWithArtists(songModified.Id)
                 ?? throw new BusinessException("Song not found");
@@ -52,13 +52,13 @@ namespace Application.UseCases
             await _songRepository.DeleteSong(song);
         }
 
-        public async Task<IEnumerable<Songs>> SearchSongsByName(string name)
+        public async Task<IEnumerable<Song>> SearchSongsByName(string name)
         {
             return await _songRepository.SearchSongsByName(name);
         }
 
 
-        public async Task<IEnumerable<Songs>> GetTrendingSongs()
+        public async Task<IEnumerable<Song>> GetTrendingSongs()
         {
             return await _songRepository.GetTrendingSongs();
         }
@@ -89,7 +89,7 @@ namespace Application.UseCases
             await _songRepository.SaveChanges();
         }
 
-        public async Task<IEnumerable<Songs>> GetAllArtistSongs(int artistId)
+        public async Task<IEnumerable<Song>> GetAllArtistSongs(int artistId)
         {
             return await _songRepository.GetAllArtistSongs(artistId);
         }

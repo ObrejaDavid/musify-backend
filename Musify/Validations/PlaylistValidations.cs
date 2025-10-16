@@ -4,7 +4,7 @@ namespace Musify.Validations
 {
     public static class PlaylistValidations
     {
-        public static List<string> ValidatePlaylistCreate(CreatePlaylistDto dto)
+        public static List<string> ValidatePlaylistCreate(PlaylistCreateDTO dto)
         {
             var errors = new List<string>();
 
@@ -52,6 +52,33 @@ namespace Musify.Validations
 
             if (songId <= 0)
                 errors.Add("SongId must be greater than zero.");
+
+            return errors;
+        }
+
+        public static List<string> ValidatePlaylistUpdate(PlaylistUpdateDTO playlistUpdateDTO)
+        {
+            var errors = new List<string>();
+
+            if (playlistUpdateDTO == null)
+            {
+                errors.Add("DTO cannot be null.");
+                return errors;
+            }
+
+            if (playlistUpdateDTO.Id <= 0)
+                errors.Add("Id must be greater than zero.");
+
+            if (string.IsNullOrWhiteSpace(playlistUpdateDTO.Name))
+                errors.Add("New name is required.");
+            
+            if (playlistUpdateDTO.Name.Length < 3 || playlistUpdateDTO.Name.Length > 100)
+                errors.Add("New name must be between 3 and 100 characters.");
+
+            if (string.IsNullOrEmpty(playlistUpdateDTO.Type))
+                errors.Add("Type is required.");
+            else if (playlistUpdateDTO.Type != "private" && playlistUpdateDTO.Type != "public")
+                errors.Add("Type must be either 'private' or 'public'.");
 
             return errors;
         }

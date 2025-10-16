@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Azure.Storage.Blobs;
+using Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -16,13 +17,14 @@ namespace Musify.Controllers
     {
         private readonly IAlbumService _albumService;
         private readonly AlbumControllerValidator _validator;
-        public AlbumController(IAlbumService albumService, AlbumControllerValidator validator)
+        private readonly IConfiguration _configuration;
+        public AlbumController(IAlbumService albumService, AlbumControllerValidator validator, IConfiguration configuration)
         {
             _albumService = albumService;
             _validator = validator;
+            _configuration = configuration;
         }
 
-        // GET /api/album
         [HttpGet]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<ActionResult<IEnumerable<AlbumResponseDTO>>> GetAllAlbums()
@@ -32,7 +34,6 @@ namespace Musify.Controllers
             return Ok(albumDTOs);
         }
 
-        // POST /api/album
         [Authorize(Roles = "admin")]
         [HttpPost]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
@@ -52,7 +53,6 @@ namespace Musify.Controllers
             }
         }
 
-        // PUT /api/album
         [Authorize(Roles = "admin")]
         [HttpPut]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Put))]
@@ -60,16 +60,23 @@ namespace Musify.Controllers
         {
             var errors = await _validator.ValidateUpdateAlbum(album);
 
-            if (errors.IsNullOrEmpty())
-            {
-                var albumEntity = album.ToEntity();
-                await _albumService.UpdateAlbums(albumEntity);
-                return Ok();
-            }
-            else
+            if (!errors.IsNullOrEmpty())
             {
                 return BadRequest(errors);
             }
+
+            var albumEntity = album.ToEntity();
+            await _albumService.UpdateAlbums(albumEntity);
+            return Ok();
+        }
+
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id}")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Delete))]
+        public async Task<IActionResult> DeleteAlbum(int id)
+        {
+            await _albumService.DeleteAlbums(id);
+            return Ok();
         }
 
         [Authorize(Roles = "admin")]
@@ -78,15 +85,14 @@ namespace Musify.Controllers
         public async Task<IActionResult> AddSongToAlbum([FromBody] AddSongToAlbumDTO request)
         {
             var errors = await _validator.ValidateAddSongToAlbum(request);
-            if (errors.IsNullOrEmpty())
-            {
-                await _albumService.AddSongToAlbum(request.AlbumId, request.SongId);
-                return Ok();
-            }
-            else
+            
+            if(!errors.IsNullOrEmpty())
             {
                 return BadRequest(errors);
             }
+
+            await _albumService.AddSongToAlbum(request.AlbumId, request.SongId);
+            return Ok();
         }
 
         [HttpGet("artist/{artistId}")]
@@ -105,7 +111,7 @@ namespace Musify.Controllers
             var songs = await _albumService.GetAllAlbumSongs(albumId);
             var songDTOs = songs.Select(song =>
             {
-                var dto = new BriefSongDTO();
+                var dto = new SongDTO();
                 song.ToDto(dto);
                 return dto;
             });
@@ -130,7 +136,6 @@ namespace Musify.Controllers
             return albums.Any() ? Ok(albumDTOs) : NotFound();
         }
 
-        // GET /api/album/{id}
         [HttpGet("{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<IActionResult> GetAlbum(int id)
@@ -140,22 +145,6 @@ namespace Musify.Controllers
             return album == null ? NotFound() : Ok(albumDTO);
         }
 
-        [HttpGet("{id}/withSongs")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
-        public async Task<IActionResult> GetAlbumWithSongs(int id)
-        {
-            var album = await _albumService.GetAlbumWithSongs(id);
-            return album == null ? NotFound() : Ok(album);
-        }
-
-        [Authorize(Roles = "admin")]
-        [HttpDelete("{id}")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Delete))]
-        public async Task<IActionResult> DeleteAlbum(int id)
-        {
-            await _albumService.DeleteAlbums(id);
-            return Ok();
-        }
 
         [Authorize(Roles = "admin")]
         [HttpDelete("removeSong/{songId}")]
@@ -172,6 +161,34 @@ namespace Musify.Controllers
         {
             var album = await _albumService.GetSongAlbum(songId);
             return album == null ? NotFound() : Ok(album.ToDTO());
+        }
+
+        [HttpGet("photo/{id}")]
+        public async Task<IActionResult> GetPhoto(int id)
+        {
+            var album = await _albumService.GetAlbumsById(id);
+            if (album == null || string.IsNullOrEmpty(album.ImageUrl))
+                return NotFound();
+
+            var containerSasUrl = _configuration["Blob_SAS_token"];
+            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var blobClient = containerClient.GetBlobClient(album.ImageUrl);
+
+            if (!await blobClient.ExistsAsync())
+                return NotFound();
+
+            var stream = await blobClient.OpenReadAsync();
+            Response.Headers.Append("Cache-Control", "public, max-age=86400");
+
+            var contentType = album.ImageUrl.ToLower() switch
+            {
+                var name when name.EndsWith(".jpg") || name.EndsWith(".jpeg") => "image/jpeg",
+                var name when name.EndsWith(".png") => "image/png",
+                var name when name.EndsWith(".webp") => "image/webp",
+                _ => "image/jpeg"
+            };
+
+            return File(stream, contentType);
         }
     }
 }

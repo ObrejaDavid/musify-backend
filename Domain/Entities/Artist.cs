@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities;
 
-public class Artists
+public class Artist
 {
     public int Id { get; set; }
 
@@ -20,9 +20,9 @@ public class Artists
 
     public string? ImageUrl { get; set; }
 
-    public ICollection<SongArtists> SongArtists { get; set; } = new List<SongArtists>();
-    public ICollection<Albums> Albums { get; set; } = new List<Albums>();
+    public ICollection<SongArtist> SongArtists { get; set; } = new List<SongArtist>();
+    public ICollection<Album> Albums { get; set; } = new List<Album>();
 
-    public ICollection<Artists> Members { get; set; } = new List<Artists>(); // person
-    public ICollection<Artists> Bands { get; set; } = new List<Artists>();     // band
+    public ICollection<Artist> Members { get; set; } = new List<Artist>(); // person
+    public ICollection<Artist> Bands { get; set; } = new List<Artist>();     // band
 }

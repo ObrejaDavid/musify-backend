@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities;
 
-public class Users
+public class User
 {
     public int Id { get; set; }
     public string FirstName { get; set; }
@@ -13,6 +13,6 @@ public class Users
     public bool IsDeleted { get; set; }
     public string Token { get; set; }
 
-    public ICollection<Playlists> Playlists { get; set; } = new List<Playlists>();
-    public ICollection<PlaylistFollowers> PlaylistFollowers { get; set; } = new List<PlaylistFollowers>();
+    public ICollection<Playlist> Playlists { get; set; } = new List<Playlist>();
+    public ICollection<PlaylistFollower> PlaylistFollowers { get; set; } = new List<PlaylistFollower>();
 }

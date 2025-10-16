@@ -14,7 +14,7 @@ namespace Infrastructure.Repositories
             this._context = context;
         }
 
-        public async Task<IEnumerable<Songs>> GetAllSongs()
+        public async Task<IEnumerable<Song>> GetAllSongs()
         {
             return await _context.Songs
                     .Include(s => s.SongArtists)
@@ -22,12 +22,12 @@ namespace Infrastructure.Repositories
                     .ToListAsync();
         }
 
-        public async Task<Songs?> GetSongById(int id)
+        public async Task<Song?> GetSongById(int id)
         {
             return await _context.Songs.FindAsync(id).AsTask();
         }
 
-        public async Task<Songs?> GetSongByIdWithArtists(int id)
+        public async Task<Song?> GetSongByIdWithArtists(int id)
         {
             return await _context.Songs
                 .Include(s => s.SongArtists)
@@ -36,14 +36,14 @@ namespace Infrastructure.Repositories
         }
 
 
-        public async Task<Songs> AddSong(Songs song)
+        public async Task<Song> AddSong(Song song)
         {
             await _context.Songs.AddAsync(song);
             await SaveChanges();
             return song;
         }
 
-        public async Task UpdateSong(Songs song)
+        public async Task UpdateSong(Song song)
         {
             await SaveChanges();
         }
@@ -53,16 +53,16 @@ namespace Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task DeleteSong(Songs song)
+        public async Task DeleteSong(Song song)
         {
             _context.Songs.Remove(song);
             await SaveChanges();
         }
 
-        public async Task<IEnumerable<Songs>> SearchSongsByName(string name)
+        public async Task<IEnumerable<Song>> SearchSongsByName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                return Enumerable.Empty<Songs>();
+                return Enumerable.Empty<Song>();
 
             var pattern = $"%{name}%";
 
@@ -93,7 +93,7 @@ namespace Infrastructure.Repositories
 
 
 
-        public async Task<Songs?> GetByIdWithAlternatives(int id)
+        public async Task<Song?> GetByIdWithAlternatives(int id)
         {
             return await _context.Songs
                 .Include(s => s.AlternativeTitles)
@@ -103,17 +103,17 @@ namespace Infrastructure.Repositories
         }
 
 
-        public async Task<IEnumerable<Songs>> GetTrendingSongs()
+        public async Task<IEnumerable<Song>> GetTrendingSongs()
         {
             return await _context.Songs
-                .OrderByDescending(s => s.PlaylistSongs.Count)
+                .OrderByDescending(s => s.PlayCount)
                 .Take(10)
                 .Include(s => s.SongArtists)
                 .ThenInclude(sa => sa.Artist)
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Songs>> GetAllArtistSongs(int artistId)
+        public async Task<IEnumerable<Song>> GetAllArtistSongs(int artistId)
         {
             return await _context.Songs
                       .Where(s => s.SongArtists.Any(sa => sa.ArtistId == artistId))
@@ -123,15 +123,15 @@ namespace Infrastructure.Repositories
 
         }
 
-        public async Task RemoveSongArtists(IEnumerable<SongArtists> songArtists)
+        public async Task RemoveSongArtists(IEnumerable<SongArtist> songArtists)
         {
             _context.SongArtists.RemoveRange(songArtists);
             await SaveChanges();
         }
 
-        public async Task AddSongArtists(IEnumerable<SongArtists> songArtists)
+        public async Task AddSongArtists(IEnumerable<SongArtist> songArtists)
         {
-            _context.Set<SongArtists>().AddRange(songArtists);
+            _context.Set<SongArtist>().AddRange(songArtists);
             await SaveChanges();
         }
 

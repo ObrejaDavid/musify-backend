@@ -1,12 +1,12 @@
 ﻿namespace Domain.Entities;
 
-public class PlaylistFollowers
+public class PlaylistFollower
 {
     public int Id { get; set; }
 
     public int UserId { get; set; }
-    public Users User { get; set; } = null!;
+    public User User { get; set; } = null!;
 
     public int PlaylistId { get; set; }
-    public Playlists Playlist { get; set; } = null!;
+    public Playlist Playlist { get; set; } = null!;
 }

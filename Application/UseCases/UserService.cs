@@ -15,7 +15,7 @@ namespace Application.UseCases
             _repo = repo;
         }
 
-        public async Task<IEnumerable<Users>> GetAllUsers()
+        public async Task<IEnumerable<User>> GetAllUsers()
         {
             var users = await _repo.GetAllUsers();
             if (users == null || !users.Any())
@@ -23,7 +23,7 @@ namespace Application.UseCases
             return users;
         }
 
-        public async Task<Users> GetUserById(int id)
+        public async Task<User> GetUserById(int id)
         {
             var user = await _repo.GetUserById(id);
             if (user == null)
@@ -31,7 +31,7 @@ namespace Application.UseCases
             return user;
         }
 
-        public async Task CreateUser(Users user)
+        public async Task CreateUser(User user)
         {
             var existingUser = await _repo.GetUserByEmail(user.Email);
             if (existingUser != null)
@@ -51,7 +51,7 @@ namespace Application.UseCases
             }
         }
 
-        public async Task UpdateUser(Users user)
+        public async Task UpdateUser(User user)
         {
             var existingUser = await _repo.GetUserById(user.Id);
             if (existingUser == null)
@@ -80,7 +80,7 @@ namespace Application.UseCases
             await _repo.UpdateUser(user);
         }
 
-        public async Task<Users?> GetUserByEmail(string email)
+        public async Task<User?> GetUserByEmail(string email)
         {
             var user = await _repo.GetUserByEmail(email);
 
@@ -168,7 +168,7 @@ namespace Application.UseCases
             await _repo.UpdateUser(user);
         }
 
-        public async Task<Users?> GetUserByEmailIncludeDeleted(string email)
+        public async Task<User?> GetUserByEmailIncludeDeleted(string email)
         {
             var user = await _repo.GetUserByEmailIncludeDeleted(email);
             return user;

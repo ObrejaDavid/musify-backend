@@ -1,6 +1,6 @@
 ﻿namespace Musify.DTOs.Security
 {
-    public class UserRegisterDto
+    public class UserRegisterDTO
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }

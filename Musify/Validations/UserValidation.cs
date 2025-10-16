@@ -4,7 +4,7 @@ namespace Musify.Validations
 {
     public class UserValidation
     {
-        public Dictionary<string, string> ValidateUserCreate(UserCreateDto dto)
+        public Dictionary<string, string> ValidateUserCreate(UserCreateDTO dto)
         {
             var errors = new Dictionary<string, string>();
 
@@ -26,7 +26,7 @@ namespace Musify.Validations
             return errors;
         }
 
-        public Dictionary<string, string> ValidateUserUpdate(UserUpdateDto dto)
+        public Dictionary<string, string> ValidateUserUpdate(UserUpdateDTO dto)
         {
             var errors = new Dictionary<string, string>();
 
