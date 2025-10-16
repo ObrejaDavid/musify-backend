@@ -9,6 +9,7 @@ using Xunit;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System;
+using Azure.Storage.Blobs;
 
 namespace Musify.Tests.Controllers
 {
@@ -16,13 +17,15 @@ namespace Musify.Tests.Controllers
     {
         private readonly Mock<IArtistService> _artistServiceMock;
         private readonly Mock<IConfiguration> _configurationMock;
+        private readonly Mock<BlobServiceClient> _blobServiceClientMock;
         private readonly ArtistController _controller;
 
         public ArtistControllerTests()
         {
             _artistServiceMock = new Mock<IArtistService>();
             _configurationMock = new Mock<IConfiguration>();
-            _controller = new ArtistController(_artistServiceMock.Object, _configurationMock.Object);
+            _blobServiceClientMock = new Mock<BlobServiceClient>();
+            _controller = new ArtistController(_artistServiceMock.Object, _blobServiceClientMock.Object, _configurationMock.Object);
         }
 
         [Fact]

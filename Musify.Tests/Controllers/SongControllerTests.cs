@@ -1,5 +1,6 @@
 ﻿using Application.Exceptions;
 using Application.Interfaces;
+using Azure.Storage.Blobs;
 using Castle.Core.Configuration;
 using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -15,13 +16,15 @@ namespace Musify.Tests.Controllers
     {
         private readonly Mock<ISongService> _mockService;
         private readonly Mock<Microsoft.Extensions.Configuration.IConfiguration> _mockConfiguration;
+        private readonly Mock<BlobServiceClient> _blobServiceClientMock;
         private readonly SongController _controller;
 
         public SongControllerTests()
         {
             _mockService = ServiceMock.GetSongServiceMock();
             _mockConfiguration = new Mock<Microsoft.Extensions.Configuration.IConfiguration>();
-            _controller = new SongController(_mockService.Object, _mockConfiguration.Object);
+            _blobServiceClientMock = new Mock<BlobServiceClient>();
+            _controller = new SongController(_mockService.Object, _blobServiceClientMock.Object, _mockConfiguration.Object);
         }
 
         [Fact]
