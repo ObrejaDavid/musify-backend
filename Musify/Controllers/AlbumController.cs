@@ -17,14 +17,16 @@ namespace Musify.Controllers
     {
         private readonly IAlbumService _albumService;
         private readonly AlbumControllerValidator _validator;
+        private readonly BlobServiceClient _blobServiceClient;
         private readonly IConfiguration _configuration;
-        public AlbumController(IAlbumService albumService, AlbumControllerValidator validator, IConfiguration configuration)
+        public AlbumController(IAlbumService albumService, AlbumControllerValidator validator, BlobServiceClient blobServiceClient, IConfiguration configuration)
         {
             _albumService = albumService;
             _validator = validator;
+            _blobServiceClient = blobServiceClient
+                ?? throw new ArgumentNullException(nameof(blobServiceClient));
             _configuration = configuration;
         }
-
         [HttpGet]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         public async Task<ActionResult<IEnumerable<AlbumResponseDTO>>> GetAllAlbums()
@@ -85,8 +87,8 @@ namespace Musify.Controllers
         public async Task<IActionResult> AddSongToAlbum([FromBody] AddSongToAlbumDTO request)
         {
             var errors = await _validator.ValidateAddSongToAlbum(request);
-            
-            if(!errors.IsNullOrEmpty())
+
+            if (!errors.IsNullOrEmpty())
             {
                 return BadRequest(errors);
             }
@@ -170,8 +172,13 @@ namespace Musify.Controllers
             if (album == null || string.IsNullOrEmpty(album.ImageUrl))
                 return NotFound();
 
-            var containerSasUrl = _configuration["Blob_SAS_token"];
-            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(album.ImageUrl);
 
             if (!await blobClient.ExistsAsync())
@@ -192,3 +199,4 @@ namespace Musify.Controllers
         }
     }
 }
+
