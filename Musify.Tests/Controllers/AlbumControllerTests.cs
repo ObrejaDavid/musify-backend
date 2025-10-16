@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Azure.Storage.Blobs;
+using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Musify.Controllers;
@@ -21,6 +22,7 @@ namespace Musify.Tests.Controllers
         private readonly AlbumControllerValidator _validator;
         private readonly AlbumController _controller;
         private readonly Mock<Microsoft.Extensions.Configuration.IConfiguration> _mockConfiguration;
+        private readonly Mock<BlobServiceClient> _mockBlobServiceClient;
 
 
         public AlbumControllerTests()
@@ -28,7 +30,8 @@ namespace Musify.Tests.Controllers
             _albumServiceMock = new Mock<IAlbumService>();
             _validator = new AlbumControllerValidator();
             _mockConfiguration = new Mock<Microsoft.Extensions.Configuration.IConfiguration>();
-            _controller = new AlbumController(_albumServiceMock.Object, _validator, _mockConfiguration.Object);
+            _mockBlobServiceClient = new Mock<BlobServiceClient>();
+            _controller = new AlbumController(_albumServiceMock.Object, _validator, _mockBlobServiceClient.Object, _mockConfiguration.Object);
         }
 
         [Fact]
