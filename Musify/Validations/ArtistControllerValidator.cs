@@ -48,7 +48,7 @@ namespace Musify.Validations
         }
 
 
-        public static List<string> ValidateArtistUpdate(ArtistUpdateDto dto)
+        public static List<string> ValidateArtistUpdate(ArtistUpdateDTO dto)
         {
             var errors = new List<string>();
 
