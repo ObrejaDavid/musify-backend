@@ -17,17 +17,16 @@ namespace Musify.Controllers
     public class ArtistController : ControllerBase
     {
         private readonly IArtistService _artistService;
-        private readonly BlobServiceClient _blobServiceClient;
         private readonly IConfiguration _configuration;
+        private readonly BlobServiceClient _blobServiceClient;
 
         public ArtistController(IArtistService artistService, BlobServiceClient blobServiceClient, IConfiguration configuration)
         {
             _artistService = artistService;
-            _blobServiceClient = blobServiceClient
-                ?? throw new ArgumentNullException(nameof(blobServiceClient));
             _configuration = configuration;
-        }        
-        
+            _blobServiceClient = blobServiceClient;
+        }
+
         [HttpGet("{id}")]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -63,7 +62,7 @@ namespace Musify.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> UpdateArtist([FromBody] ArtistUpdateDto artistDto)
+        public async Task<IActionResult> UpdateArtist([FromBody] ArtistUpdateDTO artistDto)
         {
             var validationErrors = ArtistControllerValidator.ValidateArtistUpdate(artistDto);
             if (validationErrors.Any())
@@ -160,13 +159,8 @@ namespace Musify.Controllers
             if (artist == null || string.IsNullOrEmpty(artist.ImageUrl))
                 return NotFound();
 
-            var containerName = _configuration["BlobStorage:ContainerName"];
-            if (string.IsNullOrEmpty(containerName))
-            {
-                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
-            }
-
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var containerSasUrl = _configuration["Blob_SAS_token"];
+            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
             var blobClient = containerClient.GetBlobClient(artist.ImageUrl);
 
             if (!await blobClient.ExistsAsync())

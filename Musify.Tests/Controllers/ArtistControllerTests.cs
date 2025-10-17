@@ -103,7 +103,7 @@ namespace Musify.Tests.Controllers
         [Fact]
         public async Task UpdateArtist_ReturnsOk_WhenValid()
         {
-            var dto = new ArtistUpdateDto
+            var dto = new ArtistUpdateDTO
             {
                 Id = 1,
                 StageName = "JD",
