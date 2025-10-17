@@ -44,7 +44,7 @@ namespace Musify.Mapping
         }
 
 
-        public static Artist ToEntity(this ArtistUpdateDto dto)
+        public static Artist ToEntity(this ArtistUpdateDTO dto)
         {
             var artist = new Artist
             {

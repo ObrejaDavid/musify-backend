@@ -1,6 +1,6 @@
 ﻿namespace Musify.DTOs.ArtistDTOs
 {
-    public class ArtistUpdateDto
+    public class ArtistUpdateDTO
     {
         public int Id { get; set; }
         public string? StageName { get; set; }
