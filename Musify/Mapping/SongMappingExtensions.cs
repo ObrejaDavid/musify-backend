@@ -16,13 +16,25 @@ namespace Musify.Mapping
 
             dto.AlbumId = src.AlbumId ?? 0;
 
-            dto.ArtistIds = src.SongArtists
-                .Select(sa => sa.Artist?.Id ?? 0)
-                .ToList();
-            dto.ArtistsStageName = src.SongArtists?
-               .Select(sa => sa.Artist?.StageName ?? sa.Artist?.BandName ?? "Unknown Artist")
-               .ToList()
-               ?? new List<string>();
+            if (src.SongArtists?.Any() == true)
+            {
+                dto.ArtistIds = src.SongArtists
+                    .Where(sa => sa.Artist != null)
+                    .Select(sa => sa.Artist!.Id)
+                    .ToArray(); 
+
+                dto.ArtistsStageName = src.SongArtists
+                    .Where(sa => sa.Artist != null)
+                    .Select(sa => sa.Artist!.StageName ??
+                                 $"{sa.Artist.FirstName} {sa.Artist.LastName}".Trim())
+                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                    .ToArray(); 
+            }
+            else
+            {
+                dto.ArtistIds = Array.Empty<int>();         
+                dto.ArtistsStageName = Array.Empty<string>();
+            }
         }
 
         public static void ToDto(this Song src, SongWithAlternativeTitlesDTO dto)
@@ -38,10 +50,12 @@ namespace Musify.Mapping
                            .ToList();
 
             dto.SongId = src.Id;
-            dto.ArtistsStageName = src.SongArtists?
-               .Select(sa => sa.Artist?.StageName ?? sa.Artist?.BandName ?? "Unknown Artist")
-               .ToList()
-               ?? new List<string>();
+            dto.ArtistsStageName = src.SongArtists
+                                    .Where(sa => sa.Artist != null)
+                                    .Select(sa => sa.Artist!.StageName ??
+                                                 $"{sa.Artist.FirstName} {sa.Artist.LastName}".Trim())
+                                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                                    .ToList();
         }
 
         public static AlternativeTitleDTO ToDto(this SongAlternativeTitles src) => new()

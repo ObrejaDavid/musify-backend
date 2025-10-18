@@ -182,6 +182,7 @@ namespace Musify.Controllers
         public async Task<ActionResult<IEnumerable<SongDTO>>> GetTrendingSongs()
         {
             var trending = await _songService.GetTrendingSongs();
+
             var result = trending.Select(s =>
             {
                 var dto = new SongDTO();

@@ -301,7 +301,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 21,
-                            ArtistId = 47,
+                            ArtistId = 110,
                             Description = "Polo G's second studio album featuring introspective lyrics and melodic trap production.",
                             Genre = "Hip-Hop",
                             ImageUrl = "albums_photo/hall-of-fame.jpg",
@@ -334,7 +334,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 24,
-                            ArtistId = 39,
+                            ArtistId = 102,
                             Description = "A Boogie wit da Hoodie's second studio album featuring melodic rap and R&B influences.",
                             Genre = "Hip-Hop/R&B",
                             ImageUrl = "albums_photo/hoodie-szn.jpg",
@@ -411,7 +411,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 31,
-                            ArtistId = 87,
+                            ArtistId = 88,
                             Description = "Three Days Grace's third studio album featuring heavy rock anthems and emotional introspection.",
                             Genre = "Rock",
                             ImageUrl = "albums_photo/life-starts-now.jpg",
@@ -488,7 +488,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 38,
-                            ArtistId = 89,
+                            ArtistId = 90,
                             Description = "OneRepublic's third studio album featuring pop-rock anthems with orchestral arrangements and powerful vocals.",
                             Genre = "Pop Rock",
                             ImageUrl = "albums_photo/native.jpg",
@@ -499,7 +499,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 39,
-                            ArtistId = 88,
+                            ArtistId = 99,
                             Description = "The Vamps' album exploring themes of romance and nightlife through pop-rock melodies.",
                             Genre = "Pop Rock",
                             ImageUrl = "albums_photo/night-day-night-edition.jpg",
@@ -686,7 +686,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 56,
-                            ArtistId = 47,
+                            ArtistId = 110,
                             Description = "Polo G's debut studio album establishing him as a leading voice in melodic rap and drill music.",
                             Genre = "Hip-Hop",
                             ImageUrl = "albums_photo/the-goat.jpg",
@@ -803,6 +803,28 @@ namespace Infrastructure.Migrations
                             Label = "Boominati Worldwide",
                             ReleaseDate = new DateTime(2017, 10, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Title = "Without Warning"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            ArtistId = 80,
+                            Description = "Blackstreet's second studio album featuring R&B hits and smooth vocal harmonies.",
+                            Genre = "R&B",
+                            ImageUrl = "albums_photo/another-level.jpg",
+                            Label = "Interscope Records",
+                            ReleaseDate = new DateTime(1996, 5, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Another Level"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            ArtistId = 89,
+                            Description = "Maroon 5's sixth studio album featuring pop-rock tracks with funk and R&B influences.",
+                            Genre = "Pop Rock",
+                            ImageUrl = "albums_photo/red-pill-blues.jpg",
+                            Label = "222 Records",
+                            ReleaseDate = new DateTime(2017, 11, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Red Pill Blues"
                         });
                 });
 
@@ -1823,6 +1845,162 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 99,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2013),
+                            Birthday = new DateTime(1991, 5, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Tom",
+                            ImageUrl = "artists_photo/matoma.jpg",
+                            LastName = "Stræte Lagergren",
+                            Location = "Norway",
+                            StageName = "Matoma",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2017),
+                            Birthday = new DateTime(2000, 10, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Hykeem",
+                            ImageUrl = "artists_photo/baby-keem.jpg",
+                            LastName = "Carter Jr.",
+                            Location = "Las Vegas, Nevada",
+                            StageName = "Baby Keem",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2011),
+                            Birthday = new DateTime(1988, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Lukas",
+                            ImageUrl = "artists_photo/lukas-graham.jpg",
+                            LastName = "Forchhammer",
+                            Location = "Copenhagen, Denmark",
+                            StageName = "Lukas Graham",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2016),
+                            Birthday = new DateTime(1995, 12, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Artist",
+                            ImageUrl = "artists_photo/a-boogie-wit-da-hoodie.jpg",
+                            LastName = "Higgins",
+                            Location = "Bronx, NY",
+                            StageName = "A Boogie wit da Hoodie",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2001),
+                            Birthday = new DateTime(1980, 5, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Wouter",
+                            ImageUrl = "artists_photo/gotye.jpg",
+                            LastName = "De Backer",
+                            Location = "Brussels, Belgium",
+                            StageName = "Gotye",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2004),
+                            Birthday = new DateTime(1990, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Kimbra",
+                            ImageUrl = "artists_photo/kimbra.jpg",
+                            LastName = "Johnson",
+                            Location = "New Zealand",
+                            StageName = "Kimbra",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1990),
+                            Birthday = new DateTime(1965, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Dumitru",
+                            ImageUrl = "artists_photo/dumitru-tibi.jpg",
+                            LastName = "Tibi",
+                            Location = "Romania",
+                            StageName = "Dumitru Tibi",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2018),
+                            Birthday = new DateTime(2000, 12, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Eazy",
+                            ImageUrl = "artists_photo/lil-eazzyy.jpg",
+                            LastName = "Smith",
+                            Location = "Detroit, Michigan",
+                            StageName = "Lil Eazzyy",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2014),
+                            Birthday = new DateTime(1997, 11, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Freddie",
+                            ImageUrl = "artists_photo/freddie-dredd.jpg",
+                            LastName = "Dredd",
+                            Location = "Canada",
+                            StageName = "Freddie Dredd",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2018),
+                            Birthday = new DateTime(1995, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Maximilian",
+                            ImageUrl = "artists_photo/nowhere.png",
+                            LastName = "Nowhere",
+                            Location = "Berlin, Germany",
+                            StageName = "Nowhere",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(1995),
+                            Birthday = new DateTime(1970, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Vali",
+                            ImageUrl = "artists_photo/vali-vijelie.jpg",
+                            LastName = "Vijelie",
+                            Location = "Romania",
+                            StageName = "Vali Vijelie",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2017),
+                            Birthday = new DateTime(1999, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Taurus",
+                            ImageUrl = "artists_photo/polo-g.jpg",
+                            LastName = "Gonzalez",
+                            Location = "Chicago, Illinois",
+                            StageName = "Polo G",
+                            Type = "person"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2019),
+                            Birthday = new DateTime(1998, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Simon",
+                            ImageUrl = "artists_photo/sdmnr.jpg",
+                            LastName = "SDMNR",
+                            Location = "Berlin, Germany",
+                            StageName = "SDMNR",
+                            Type = "person"
+                        },
+                        new
+                        {
                             Id = 81,
                             ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2011),
                             BandName = "Ayo & Teo",
@@ -1973,6 +2151,15 @@ namespace Infrastructure.Migrations
                             BandName = "Migos",
                             ImageUrl = "artists_photo/migos-band.jpg",
                             Location = "Lawrenceville, Georgia",
+                            Type = "band"
+                        },
+                        new
+                        {
+                            Id = 98,
+                            ActiveStart = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified).AddTicks(2012),
+                            BandName = "The Vamps",
+                            ImageUrl = "artists_photo/the-vamps-band.jpg",
+                            Location = "London, England",
                             Type = "band"
                         });
                 });
@@ -3145,7 +3332,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 74,
-                            AlbumId = 62,
+                            AlbumId = 67,
                             CreationDate = new DateTime(1996, 7, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Duration = 305,
                             ImageUrl = "music_photo/no-diggity.jpg",
@@ -4001,13 +4188,13 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            ArtistId = 23,
+                            ArtistId = 101,
                             SongId = 3
                         },
                         new
                         {
                             Id = 5,
-                            ArtistId = 88,
+                            ArtistId = 98,
                             SongId = 4
                         },
                         new
@@ -4061,7 +4248,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 14,
-                            ArtistId = 90,
+                            ArtistId = 91,
                             SongId = 10
                         },
                         new
@@ -4145,7 +4332,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 28,
-                            ArtistId = 89,
+                            ArtistId = 90,
                             SongId = 20
                         },
                         new
@@ -4277,7 +4464,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 50,
-                            ArtistId = 82,
+                            ArtistId = 83,
                             SongId = 38
                         },
                         new
@@ -4319,7 +4506,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 57,
-                            ArtistId = 88,
+                            ArtistId = 89,
                             SongId = 41
                         },
                         new
@@ -4361,7 +4548,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 64,
-                            ArtistId = 83,
+                            ArtistId = 84,
                             SongId = 46
                         },
                         new
@@ -4397,13 +4584,13 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 70,
-                            ArtistId = 87,
+                            ArtistId = 88,
                             SongId = 51
                         },
                         new
                         {
                             Id = 71,
-                            ArtistId = 59,
+                            ArtistId = 108,
                             SongId = 52
                         },
                         new
@@ -4445,7 +4632,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 78,
-                            ArtistId = 39,
+                            ArtistId = 102,
                             SongId = 58
                         },
                         new
@@ -4481,7 +4668,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 84,
-                            ArtistId = 91,
+                            ArtistId = 92,
                             SongId = 64
                         },
                         new
@@ -4523,7 +4710,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 91,
-                            ArtistId = 86,
+                            ArtistId = 87,
                             SongId = 69
                         },
                         new
@@ -4559,7 +4746,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 97,
-                            ArtistId = 81,
+                            ArtistId = 82,
                             SongId = 74
                         },
                         new
@@ -4601,7 +4788,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 104,
-                            ArtistId = 87,
+                            ArtistId = 88,
                             SongId = 80
                         },
                         new
@@ -4619,7 +4806,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 107,
-                            ArtistId = 59,
+                            ArtistId = 111,
                             SongId = 82
                         },
                         new
@@ -4649,7 +4836,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 112,
-                            ArtistId = 39,
+                            ArtistId = 106,
                             SongId = 85
                         },
                         new
@@ -4661,7 +4848,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 114,
-                            ArtistId = 39,
+                            ArtistId = 100,
                             SongId = 87
                         },
                         new
@@ -4709,7 +4896,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 122,
-                            ArtistId = 47,
+                            ArtistId = 110,
                             SongId = 94
                         },
                         new
@@ -4757,7 +4944,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 130,
-                            ArtistId = 25,
+                            ArtistId = 105,
                             SongId = 99
                         },
                         new
@@ -4823,7 +5010,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 141,
-                            ArtistId = 23,
+                            ArtistId = 103,
                             SongId = 109
                         },
                         new
@@ -4865,7 +5052,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 148,
-                            ArtistId = 94,
+                            ArtistId = 95,
                             SongId = 115
                         },
                         new
@@ -4901,7 +5088,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 154,
-                            ArtistId = 74,
+                            ArtistId = 80,
                             SongId = 120
                         },
                         new
@@ -4985,7 +5172,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 168,
-                            ArtistId = 87,
+                            ArtistId = 88,
                             SongId = 131
                         },
                         new
@@ -4997,7 +5184,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 170,
-                            ArtistId = 92,
+                            ArtistId = 93,
                             SongId = 133
                         },
                         new
@@ -5023,6 +5210,30 @@ namespace Infrastructure.Migrations
                             Id = 174,
                             ArtistId = 4,
                             SongId = 135
+                        },
+                        new
+                        {
+                            Id = 175,
+                            ArtistId = 104,
+                            SongId = 109
+                        },
+                        new
+                        {
+                            Id = 176,
+                            ArtistId = 75,
+                            SongId = 82
+                        },
+                        new
+                        {
+                            Id = 177,
+                            ArtistId = 104,
+                            SongId = 109
+                        },
+                        new
+                        {
+                            Id = 178,
+                            ArtistId = 99,
+                            SongId = 4
                         });
                 });
 
