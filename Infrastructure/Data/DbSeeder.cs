@@ -95,6 +95,19 @@ namespace Infrastructure.Data
                 new Artist { Id = 78, StageName = "Young Thug", Type = "person", Location = "Atlanta, Georgia", ActiveStart = new DateTime(2011), ActiveEnd = null, Birthday = new DateTime(1991, 8, 16), FirstName = "Jeffery", LastName = "Williams", ImageUrl = "artists_photo/young-thug.jpg" },
                 new Artist { Id = 79, StageName = "yvngxchris", Type = "person", Location = "USA", ActiveStart = new DateTime(2019), ActiveEnd = null, Birthday = new DateTime(2002, 11, 12), FirstName = "Christopher", LastName = "Young", ImageUrl = "artists_photo/yvngxchris.jpg" },
                 new Artist { Id = 80, StageName = "Fetty Wap", Type = "person", Location = "Paterson, NJ", ActiveStart = new DateTime(2013), ActiveEnd = null, Birthday = new DateTime(1991, 6, 7), FirstName = "Willie", LastName = "Maxwell II", ImageUrl = "artists_photo/fetty-wap.jpg" },
+                new Artist { Id = 99, StageName = "Matoma", Type = "person", Location = "Norway", ActiveStart = new DateTime(2013), ActiveEnd = null, Birthday = new DateTime(1991, 5, 9), FirstName = "Tom", LastName = "Stræte Lagergren", ImageUrl = "artists_photo/matoma.jpg" },
+                new Artist { Id = 100, StageName = "Baby Keem", Type = "person", Location = "Las Vegas, Nevada", ActiveStart = new DateTime(2017), ActiveEnd = null, Birthday = new DateTime(2000, 10, 22), FirstName = "Hykeem", LastName = "Carter Jr.", ImageUrl = "artists_photo/baby-keem.jpg" },
+                new Artist { Id = 101, StageName = "Lukas Graham", Type = "person", Location = "Copenhagen, Denmark", ActiveStart = new DateTime(2011), ActiveEnd = null, Birthday = new DateTime(1988, 9, 18), FirstName = "Lukas", LastName = "Forchhammer", ImageUrl = "artists_photo/lukas-graham.jpg" },
+                new Artist { Id = 102, StageName = "A Boogie wit da Hoodie", Type = "person", Location = "Bronx, NY", ActiveStart = new DateTime(2016), ActiveEnd = null, Birthday = new DateTime(1995, 12, 6), FirstName = "Artist", LastName = "Higgins", ImageUrl = "artists_photo/a-boogie-wit-da-hoodie.jpg" },
+                new Artist { Id = 103, StageName = "Gotye", Type = "person", Location = "Brussels, Belgium", ActiveStart = new DateTime(2001), ActiveEnd = null, Birthday = new DateTime(1980, 5, 21), FirstName = "Wouter", LastName = "De Backer", ImageUrl = "artists_photo/gotye.jpg" },
+                new Artist { Id = 104, StageName = "Kimbra", Type = "person", Location = "New Zealand", ActiveStart = new DateTime(2004), ActiveEnd = null, Birthday = new DateTime(1990, 3, 27), FirstName = "Kimbra", LastName = "Johnson", ImageUrl = "artists_photo/kimbra.jpg" },
+                new Artist { Id = 105, StageName = "Dumitru Tibi", Type = "person", Location = "Romania", ActiveStart = new DateTime(1990), ActiveEnd = null, Birthday = new DateTime(1965, 4, 10), FirstName = "Dumitru", LastName = "Tibi", ImageUrl = "artists_photo/dumitru-tibi.jpg" },
+                new Artist { Id = 106, StageName = "Lil Eazzyy", Type = "person", Location = "Detroit, Michigan", ActiveStart = new DateTime(2018), ActiveEnd = null, Birthday = new DateTime(2000, 12, 19), FirstName = "Eazy", LastName = "Smith", ImageUrl = "artists_photo/lil-eazzyy.jpg" },
+                new Artist { Id = 107, StageName = "Freddie Dredd", Type = "person", Location = "Canada", ActiveStart = new DateTime(2014), ActiveEnd = null, Birthday = new DateTime(1997, 11, 19), FirstName = "Freddie", LastName = "Dredd", ImageUrl = "artists_photo/freddie-dredd.jpg" },
+                new Artist { Id = 108, StageName = "Nowhere", Type = "person", Location = "Berlin, Germany", ActiveStart = new DateTime(2018), ActiveEnd = null, Birthday = new DateTime(1995, 6, 30), FirstName = "Maximilian", LastName = "Nowhere", ImageUrl = "artists_photo/nowhere.png" },
+                new Artist { Id = 109, StageName = "Vali Vijelie", Type = "person", Location = "Romania", ActiveStart = new DateTime(1995), ActiveEnd = null, Birthday = new DateTime(1970, 2, 14), FirstName = "Vali", LastName = "Vijelie", ImageUrl = "artists_photo/vali-vijelie.jpg" },
+                new Artist { Id = 110, StageName = "Polo G", Type = "person", Location = "Chicago, Illinois", ActiveStart = new DateTime(2017), ActiveEnd = null, Birthday = new DateTime(1999, 1, 6), FirstName = "Taurus", LastName = "Gonzalez", ImageUrl = "artists_photo/polo-g.jpg" },
+                new Artist { Id = 111, StageName = "SDMNR", Type = "person", Location = "Berlin, Germany", ActiveStart = new DateTime(2019), ActiveEnd = null, Birthday = new DateTime(1998, 10, 15), FirstName = "Simon", LastName = "SDMNR", ImageUrl = "artists_photo/sdmnr.jpg" },
 
                 // Band Artist
                 new Artist { Id = 81, BandName = "Ayo & Teo", Type = "band", Location = "Ann Arbor, Michigan", ActiveStart = new DateTime(2011), ActiveEnd = null, ImageUrl = "artists_photo/ayo-and-teo-band.jpg" },
@@ -113,7 +126,8 @@ namespace Infrastructure.Data
                 new Artist { Id = 94, BandName = "The Chainsmokers", Type = "band", Location = "New York, NY", ActiveStart = new DateTime(2012), ActiveEnd = null, ImageUrl = "artists_photo/the-chainsmokers-band.jpg" },
                 new Artist { Id = 95, BandName = "The Neighbourhood", Type = "band", Location = "Newbury Park, CA", ActiveStart = new DateTime(2011), ActiveEnd = null, ImageUrl = "artists_photo/the-neighbourhood-band.jpg" },
                 new Artist { Id = 96, BandName = "The Platters", Type = "band", Location = "Los Angeles, CA", ActiveStart = new DateTime(1952), ActiveEnd = null, ImageUrl = "artists_photo/the-platters-band.jpg" },
-                new Artist { Id = 97, BandName = "Migos", Type = "band", Location = "Lawrenceville, Georgia", ActiveStart = new DateTime(2008), ActiveEnd = null, ImageUrl = "artists_photo/migos-band.jpg" }
+                new Artist { Id = 97, BandName = "Migos", Type = "band", Location = "Lawrenceville, Georgia", ActiveStart = new DateTime(2008), ActiveEnd = null, ImageUrl = "artists_photo/migos-band.jpg" },
+                new Artist { Id = 98, BandName = "The Vamps", Type = "band", Location = "London, England", ActiveStart = new DateTime(2012), ActiveEnd = null, ImageUrl = "artists_photo/the-vamps-band.jpg" }
             );
 
             // Seed Album
@@ -138,25 +152,25 @@ namespace Infrastructure.Data
                 new Album { Id = 18, Title = "Freddie's Inferno", Description = "Freddie Dredd's dark hip-hop project with horror-inspired themes and aggressive delivery.", ReleaseDate = new DateTime(2020, 10, 31), ImageUrl = "albums_photo/freddie-s-nferno.jpg", ArtistId = 59, Genre = "Hip-Hop", Label = "Independent" },
                 new Album { Id = 19, Title = "Gangsta's Paradise", Description = "Coolio's second studio album featuring the iconic title track and West Coast hip-hop production.", ReleaseDate = new DateTime(1995, 11, 21), ImageUrl = "albums_photo/gangsta-s-paradise.jpg", ArtistId = 15, Genre = "Hip-Hop", Label = "Tommy Boy Records" },
                 new Album { Id = 20, Title = "good kid, m.A.A.d city", Description = "Kendrick Lamar's major-label debut showcasing Compton street life through conceptual storytelling.", ReleaseDate = new DateTime(2012, 10, 22), ImageUrl = "albums_photo/good-kid-m-a-a-d-city.jpg", ArtistId = 34, Genre = "Hip-Hop", Label = "Aftermath Entertainment" },
-                new Album { Id = 21, Title = "Hall of Fame", Description = "Polo G's second studio album featuring introspective lyrics and melodic trap production.", ReleaseDate = new DateTime(2021, 6, 11), ImageUrl = "albums_photo/hall-of-fame.jpg", ArtistId = 47, Genre = "Hip-Hop", Label = "Columbia Records" },
+                new Album { Id = 21, Title = "Hall of Fame", Description = "Polo G's second studio album featuring introspective lyrics and melodic trap production.", ReleaseDate = new DateTime(2021, 6, 11), ImageUrl = "albums_photo/hall-of-fame.jpg", ArtistId = 110, Genre = "Hip-Hop", Label = "Columbia Records" },
                 new Album { Id = 22, Title = "Hard To Imagine The Neighbourhood Ever Changing", Description = "The Neighbourhood's fourth studio album exploring themes of change and self-reflection through alternative rock.", ReleaseDate = new DateTime(2018, 8, 3), ImageUrl = "albums_photo/hard-to-imagine-the-neighbourhood-ever-changing.jpg", ArtistId = 94, Genre = "Alternative Rock", Label = "Columbia Records" },
                 new Album { Id = 23, Title = "Hituri Mondiale", Description = "Florin Salam's compilation of international manele hits and popular Romanian folk adaptations.", ReleaseDate = new DateTime(2019, 12, 1), ImageUrl = "albums_photo/hituri-mondiale.jpg", ArtistId = 25, Genre = "Manele", Label = "Etno TV" },
-                new Album { Id = 24, Title = "Hoodie SZN", Description = "A Boogie wit da Hoodie's second studio album featuring melodic rap and R&B influences.", ReleaseDate = new DateTime(2018, 12, 21), ImageUrl = "albums_photo/hoodie-szn.jpg", ArtistId = 39, Genre = "Hip-Hop/R&B", Label = "Atlantic Records" },
+                new Album { Id = 24, Title = "Hoodie SZN", Description = "A Boogie wit da Hoodie's second studio album featuring melodic rap and R&B influences.", ReleaseDate = new DateTime(2018, 12, 21), ImageUrl = "albums_photo/hoodie-szn.jpg", ArtistId = 102, Genre = "Hip-Hop/R&B", Label = "Atlantic Records" },
                 new Album { Id = 25, Title = "I Love You.", Description = "The Neighbourhood's debut studio album blending alternative rock with hip-hop and electronic elements.", ReleaseDate = new DateTime(2013, 4, 23), ImageUrl = "albums_photo/i-love-you.jpg", ArtistId = 94, Genre = "Alternative Rock", Label = "Columbia Records" },
                 new Album { Id = 26, Title = "i am > i was", Description = "21 Savage's second studio album exploring personal growth and street experiences through introspective rap.", ReleaseDate = new DateTime(2018, 12, 21), ImageUrl = "albums_photo/iam-gt-iwas.jpg", ArtistId = 4, Genre = "Hip-Hop", Label = "Slaughter Gang" },
                 new Album { Id = 27, Title = "IM YEAT", Description = "Yeat's collaborative project with BNYX featuring experimental trap production and unique vocal delivery.", ReleaseDate = new DateTime(2023, 2, 24), ImageUrl = "albums_photo/im-yeat.jpg", ArtistId = 75, Genre = "Hip-Hop", Label = "Field Trip Recordings" },
                 new Album { Id = 28, Title = "INSANO", Description = "Kid Cudi's experimental album blending hip-hop with psychedelic and alternative rock influences.", ReleaseDate = new DateTime(2024, 1, 12), ImageUrl = "albums_photo/insano.jpg", ArtistId = 35, Genre = "Hip-Hop/Alternative", Label = "Republic Records" },
                 new Album { Id = 29, Title = "JACKBOYS 2", Description = "Travis Scott and Cactus Jack collective's second compilation featuring label artists and collaborations.", ReleaseDate = new DateTime(2023, 12, 27), ImageUrl = "albums_photo/jackboys-2.jpg", ArtistId = 70, Genre = "Hip-Hop", Label = "Cactus Jack Records" },
                 new Album { Id = 30, Title = "Killing the Classics", Description = "Cheloo and Lazar's collaborative album reimagining classic Romanian songs with hip-hop production.", ReleaseDate = new DateTime(2018, 11, 9), ImageUrl = "albums_photo/killing-the-classics.jpg", ArtistId = 13, Genre = "Hip-Hop", Label = "Okapi Sound" },
-                new Album { Id = 31, Title = "Life Starts Now", Description = "Three Days Grace's third studio album featuring heavy rock anthems and emotional introspection.", ReleaseDate = new DateTime(2009, 9, 22), ImageUrl = "albums_photo/life-starts-now.jpg", ArtistId = 87, Genre = "Rock", Label = "Jive Records" },
+                new Album { Id = 31, Title = "Life Starts Now", Description = "Three Days Grace's third studio album featuring heavy rock anthems and emotional introspection.", ReleaseDate = new DateTime(2009, 9, 22), ImageUrl = "albums_photo/life-starts-now.jpg", ArtistId = 88, Genre = "Rock", Label = "Jive Records" },
                 new Album { Id = 32, Title = "Lil Boat 3.5", Description = "Lil Yachty's extended mixtape featuring melodic rap and collaborations with prominent hip-hop artists.", ReleaseDate = new DateTime(2020, 11, 27), ImageUrl = "albums_photo/lil-boat-3-5.jpg", ArtistId = 42, Genre = "Hip-Hop", Label = "Quality Control Music" },
                 new Album { Id = 33, Title = "Lukas Graham", Description = "Lukas Graham's self-titled debut international album featuring pop melodies with soulful vocals.", ReleaseDate = new DateTime(2015, 6, 16), ImageUrl = "albums_photo/lukas-graham.jpg", ArtistId = 23, Genre = "Pop", Label = "Warner Bros. Records" },
                 new Album { Id = 34, Title = "LYFESTYLE", Description = "Yeat's album showcasing his distinctive rage rap style with heavy 808s and distorted production.", ReleaseDate = new DateTime(2022, 10, 14), ImageUrl = "albums_photo/lyfestyle.jpg", ArtistId = 75, Genre = "Hip-Hop", Label = "Field Trip Recordings" },
                 new Album { Id = 35, Title = "Meteora (Bonus Edition)", Description = "Linkin Park's second studio album blending nu-metal with electronic elements and rap vocals.", ReleaseDate = new DateTime(2003, 3, 25), ImageUrl = "albums_photo/meteora-bonus-edition.jpg", ArtistId = 87, Genre = "Nu-Metal", Label = "Warner Bros. Records" },
                 new Album { Id = 36, Title = "Minutes to Midnight", Description = "Linkin Park's third studio album exploring more diverse musical styles beyond their nu-metal roots.", ReleaseDate = new DateTime(2007, 5, 14), ImageUrl = "albums_photo/minutes-to-midnight.jpg", ArtistId = 87, Genre = "Alternative Rock", Label = "Warner Bros. Records" },
                 new Album { Id = 37, Title = "Mutter", Description = "Rammstein's third studio album featuring industrial metal with German lyrics and theatrical elements.", ReleaseDate = new DateTime(2001, 4, 2), ImageUrl = "albums_photo/mutter.jpg", ArtistId = 91, Genre = "Industrial Metal", Label = "Motor Music" },
-                new Album { Id = 38, Title = "Native", Description = "OneRepublic's third studio album featuring pop-rock anthems with orchestral arrangements and powerful vocals.", ReleaseDate = new DateTime(2013, 3, 22), ImageUrl = "albums_photo/native.jpg", ArtistId = 89, Genre = "Pop Rock", Label = "Mosley Music Group" },
-                new Album { Id = 39, Title = "Night & Day (Night Edition)", Description = "The Vamps' album exploring themes of romance and nightlife through pop-rock melodies.", ReleaseDate = new DateTime(2017, 7, 14), ImageUrl = "albums_photo/night-day-night-edition.jpg", ArtistId = 88, Genre = "Pop Rock", Label = "EMI Records" },
+                new Album { Id = 38, Title = "Native", Description = "OneRepublic's third studio album featuring pop-rock anthems with orchestral arrangements and powerful vocals.", ReleaseDate = new DateTime(2013, 3, 22), ImageUrl = "albums_photo/native.jpg", ArtistId = 90, Genre = "Pop Rock", Label = "Mosley Music Group" },
+                new Album { Id = 39, Title = "Night & Day (Night Edition)", Description = "The Vamps' album exploring themes of romance and nightlife through pop-rock melodies.", ReleaseDate = new DateTime(2017, 7, 14), ImageUrl = "albums_photo/night-day-night-edition.jpg", ArtistId = 99, Genre = "Pop Rock", Label = "EMI Records" },
                 new Album { Id = 40, Title = "NO STYLIST", Description = "Destroy Lonely's mixtape featuring atmospheric production and melodic trap vocals.", ReleaseDate = new DateTime(2022, 8, 5), ImageUrl = "albums_photo/no-stylist.jpg", ArtistId = 19, Genre = "Hip-Hop", Label = "Opium" },
                 new Album { Id = 41, Title = "Pink Tape", Description = "Lil Uzi Vert's third studio album featuring experimental production and genre-blending elements.", ReleaseDate = new DateTime(2023, 6, 30), ImageUrl = "albums_photo/pink-tape.jpg", ArtistId = 41, Genre = "Hip-Hop", Label = "Generation Now" },
                 new Album { Id = 42, Title = "Planet Pit", Description = "Pitbull's sixth studio album featuring Latin-influenced pop and dance tracks with international collaborations.", ReleaseDate = new DateTime(2011, 6, 17), ImageUrl = "albums_photo/planet-pit.jpg", ArtistId = 53, Genre = "Pop/Dance", Label = "RCA Records" },
@@ -173,7 +187,7 @@ namespace Infrastructure.Data
                 new Album { Id = 53, Title = "Sunt asa de suparat", Description = "Florin Salam's emotional manele album exploring themes of heartbreak and traditional Romanian music.", ReleaseDate = new DateTime(2018, 4, 15), ImageUrl = "albums_photo/sunt-asa-de-suparat.jpg", ArtistId = 25, Genre = "Manele", Label = "Etno TV" },
                 new Album { Id = 54, Title = "The Art of Translation", Description = "Grits' album blending Christian hip-hop with Southern rap influences and positive messaging.", ReleaseDate = new DateTime(2002, 8, 6), ImageUrl = "albums_photo/the-art-of-translation.jpg", ArtistId = 84, Genre = "Christian Hip-Hop", Label = "Gotee Records" },
                 new Album { Id = 55, Title = "The Eminem Show", Description = "Eminem's fourth studio album featuring personal themes, social commentary, and masterful wordplay.", ReleaseDate = new DateTime(2002, 5, 26), ImageUrl = "albums_photo/the-eminem-show.jpg", ArtistId = 24, Genre = "Hip-Hop", Label = "Aftermath Entertainment" },
-                new Album { Id = 56, Title = "THE GOAT", Description = "Polo G's debut studio album establishing him as a leading voice in melodic rap and drill music.", ReleaseDate = new DateTime(2020, 5, 15), ImageUrl = "albums_photo/the-goat.jpg", ArtistId = 47, Genre = "Hip-Hop", Label = "Columbia Records" },
+                new Album { Id = 56, Title = "THE GOAT", Description = "Polo G's debut studio album establishing him as a leading voice in melodic rap and drill music.", ReleaseDate = new DateTime(2020, 5, 15), ImageUrl = "albums_photo/the-goat.jpg", ArtistId = 110, Genre = "Hip-Hop", Label = "Columbia Records" },
                 new Album { Id = 57, Title = "The Great Pretender", Description = "The Platters' classic doo-wop album featuring timeless vocal harmonies and romantic ballads.", ReleaseDate = new DateTime(1955, 11, 3), ImageUrl = "albums_photo/the-great-pretender.jpg", ArtistId = 95, Genre = "Doo-Wop", Label = "Mercury Records" },
                 new Album { Id = 58, Title = "The Idol Episode 4", Description = "Soundtrack album from HBO's The Idol featuring contemporary pop and R&B collaborations.", ReleaseDate = new DateTime(2023, 6, 30), ImageUrl = "albums_photo/the-idol-episode-4.jpg", ArtistId = 69, Genre = "Pop/R&B", Label = "XO/Republic Records" },
                 new Album { Id = 59, Title = "The Kanan Tape", Description = "50 Cent's mixtape featuring G-Unit collaborations with hard-hitting East Coast hip-hop production.", ReleaseDate = new DateTime(2015, 12, 31), ImageUrl = "albums_photo/the-kanan-tape.jpg", ArtistId = 83, Genre = "Hip-Hop", Label = "G-Unit Records" },
@@ -183,7 +197,9 @@ namespace Infrastructure.Data
                 new Album { Id = 63, Title = "UTOPIA", Description = "Travis Scott's fourth studio album featuring expansive production and high-profile collaborations.", ReleaseDate = new DateTime(2023, 7, 28), ImageUrl = "albums_photo/utopia.jpg", ArtistId = 70, Genre = "Hip-Hop", Label = "Cactus Jack Records" },
                 new Album { Id = 64, Title = "Vali Vijelie - Best of, Vol. 2", Description = "Vali Vijelie's greatest hits compilation showcasing the best of Romanian manele music.", ReleaseDate = new DateTime(2020, 3, 10), ImageUrl = "albums_photo/vali-vijelie-best-of-vol-2.jpg", ArtistId = 25, Genre = "Manele", Label = "Roton Music" },
                 new Album { Id = 65, Title = "Whole Lotta Red", Description = "Playboi Carti's second studio album featuring experimental production and vampire aesthetic themes.", ReleaseDate = new DateTime(2020, 12, 25), ImageUrl = "albums_photo/whole-lotta-red.jpg", ArtistId = 54, Genre = "Hip-Hop", Label = "AWGE" },
-                new Album { Id = 66, Title = "Without Warning", Description = "21 Savage, Offset and Metro Boomin's surprise collaborative album with dark trap production.", ReleaseDate = new DateTime(2017, 10, 31), ImageUrl = "albums_photo/without-arning.jpg", ArtistId = 4, Genre = "Hip-Hop", Label = "Boominati Worldwide" }
+                new Album { Id = 66, Title = "Without Warning", Description = "21 Savage, Offset and Metro Boomin's surprise collaborative album with dark trap production.", ReleaseDate = new DateTime(2017, 10, 31), ImageUrl = "albums_photo/without-arning.jpg", ArtistId = 4, Genre = "Hip-Hop", Label = "Boominati Worldwide" },
+                new Album { Id = 67, Title = "Another Level", Description = "Blackstreet's second studio album featuring R&B hits and smooth vocal harmonies.", ReleaseDate = new DateTime(1996, 5, 21), ImageUrl = "albums_photo/another-level.jpg", ArtistId = 80, Genre = "R&B", Label = "Interscope Records" },
+                new Album { Id = 68, Title = "Red Pill Blues", Description = "Maroon 5's sixth studio album featuring pop-rock tracks with funk and R&B influences.", ReleaseDate = new DateTime(2017, 11, 3), ImageUrl = "albums_photo/red-pill-blues.jpg", ArtistId = 89, Genre = "Pop Rock", Label = "222 Records" }
             );
 
             // Seed Song
@@ -261,7 +277,7 @@ namespace Infrastructure.Data
                 new Song { Id = 71, Title = "MY EYES", Duration = 252, CreationDate = new DateTime(2023, 7, 28), Mp3Url = "music/my-eyes.mp3", ImageUrl = "music_photo/my-eyes.jpg", AlbumId = 63, TrackNumber = 5, PlayCount = 0 },
                 new Song { Id = 72, Title = "My Story", Duration = 170, CreationDate = new DateTime(2020, 8, 14), Mp3Url = "music/my-story.mp3", ImageUrl = "music_photo/my-story.jpg", AlbumId = 17, TrackNumber = 4, PlayCount = 0 },
                 new Song { Id = 73, Title = "Neva Cared", Duration = 186, CreationDate = new DateTime(2020, 4, 24), Mp3Url = "music/neva-cared.mp3", ImageUrl = "music_photo/neva-cared.jpg", AlbumId = null, TrackNumber = null, PlayCount = 0 },
-                new Song { Id = 74, Title = "No Diggity", Duration = 305, CreationDate = new DateTime(1996, 7, 29), Mp3Url = "music/no-diggity.mp3", ImageUrl = "music_photo/no-diggity.jpg", AlbumId = 62, TrackNumber = 1, PlayCount = 0 },
+                new Song { Id = 74, Title = "No Diggity", Duration = 305, CreationDate = new DateTime(1996, 7, 29), Mp3Url = "music/no-diggity.mp3", ImageUrl = "music_photo/no-diggity.jpg", AlbumId = 67, TrackNumber = 1, PlayCount = 0 },
                 new Song { Id = 75, Title = "No Effort", Duration = 193, CreationDate = new DateTime(2019, 3, 29), Mp3Url = "music/no-effort.mp3", ImageUrl = "music_photo/no-effort.jpg", AlbumId = null, TrackNumber = null, PlayCount = 0 },
                 new Song { Id = 76, Title = "NO SNITCHING", Duration = 161, CreationDate = new DateTime(2023, 4, 28), Mp3Url = "music/no-snitching.mp3", ImageUrl = "music_photo/no-snitching.jpg", AlbumId = null, TrackNumber = null, PlayCount = 0 },
                 new Song { Id = 77, Title = "NOSTYLIST", Duration = 180, CreationDate = new DateTime(2022, 8, 5), Mp3Url = "music/nostylist.mp3", ImageUrl = "music_photo/no-stylist.jpg", AlbumId = 40, TrackNumber = 1, PlayCount = 0 },
@@ -330,8 +346,8 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 1, SongId = 1, ArtistId = 1 }, // SUGAR - Young Nudy
                 new SongArtist { Id = 2, SongId = 2, ArtistId = 75 }, // 5BRAZY - Yeat
                 new SongArtist { Id = 3, SongId = 2, ArtistId = 57 }, // 5BRAZY - Quavo
-                new SongArtist { Id = 4, SongId = 3, ArtistId = 23 }, // 7 Years - Ed Sheeran (using Lukas Graham artist for consistency)
-                new SongArtist { Id = 5, SongId = 4, ArtistId = 88 }, // All Night - Maroon 5 (The Vamps)
+                new SongArtist { Id = 4, SongId = 3, ArtistId = 101 }, // 7 Years - Lukas Graham
+                new SongArtist { Id = 5, SongId = 4, ArtistId = 98 }, // All Night - The Vamps
                 new SongArtist { Id = 6, SongId = 5, ArtistId = 52 }, // Another Day in Paradise - Phil Collins
                 new SongArtist { Id = 7, SongId = 6, ArtistId = 44 }, // Around Me - Metro Boomin
                 new SongArtist { Id = 8, SongId = 7, ArtistId = 35 }, // AT THE PARTY - Kid Cudi
@@ -340,7 +356,7 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 11, SongId = 8, ArtistId = 41 }, // Aye - Lil Uzi Vert
                 new SongArtist { Id = 12, SongId = 8, ArtistId = 70 }, // Aye - Travis Scott
                 new SongArtist { Id = 13, SongId = 9, ArtistId = 73 }, // Bestiala - Tzanca Uraganu
-                new SongArtist { Id = 14, SongId = 10, ArtistId = 90 }, // Black Beatles - Rae Sremmurd
+                new SongArtist { Id = 14, SongId = 10, ArtistId = 91 }, // Black Beatles - Rae Sremmurd
                 new SongArtist { Id = 15, SongId = 11, ArtistId = 75 }, // Breathe - Yeat
                 new SongArtist { Id = 16, SongId = 12, ArtistId = 78 }, // Bubbly - Young Thug
                 new SongArtist { Id = 17, SongId = 12, ArtistId = 21 }, // Bubbly - Drake
@@ -354,7 +370,7 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 25, SongId = 17, ArtistId = 27 }, // Change - George Hora
                 new SongArtist { Id = 26, SongId = 18, ArtistId = 39 }, // Close Friends - Lil Baby
                 new SongArtist { Id = 27, SongId = 19, ArtistId = 76 }, // Coochie Land - YN Jay
-                new SongArtist { Id = 28, SongId = 20, ArtistId = 89 }, // Counting Stars - OneRepublic
+                new SongArtist { Id = 28, SongId = 20, ArtistId = 90 }, // Counting Stars - OneRepublic
                 new SongArtist { Id = 29, SongId = 21, ArtistId = 8 }, // Disfruto - Amice
                 new SongArtist { Id = 30, SongId = 22, ArtistId = 11 }, // Disrespectful - Blueface
                 new SongArtist { Id = 31, SongId = 23, ArtistId = 25 }, // Doar Dragostea - Florin Salam
@@ -376,71 +392,71 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 47, SongId = 35, ArtistId = 37 }, // Gangsta's Paradise - L.V.
                 new SongArtist { Id = 48, SongId = 36, ArtistId = 14 }, // Gassed Up - Comethazine
                 new SongArtist { Id = 49, SongId = 37, ArtistId = 75 }, // GEEK TIMË - Yeat
-                new SongArtist { Id = 50, SongId = 38, ArtistId = 82 }, // Get Lucky - Daft Punk
+                new SongArtist { Id = 50, SongId = 38, ArtistId = 83 }, // Get Lucky - Daft Punk
                 new SongArtist { Id = 51, SongId = 38, ArtistId = 51 }, // Get Lucky - Pharrell Williams
                 new SongArtist { Id = 52, SongId = 38, ArtistId = 46 }, // Get Lucky - Nile Rodgers
                 new SongArtist { Id = 53, SongId = 39, ArtistId = 4 }, // Ghostface Killers - 21 Savage
                 new SongArtist { Id = 54, SongId = 39, ArtistId = 48 }, // Ghostface Killers - Offset
                 new SongArtist { Id = 55, SongId = 39, ArtistId = 44 }, // Ghostface Killers - Metro Boomin
                 new SongArtist { Id = 56, SongId = 40, ArtistId = 16 }, // Gipsy Style - Costel Biju
-                new SongArtist { Id = 57, SongId = 41, ArtistId = 88 }, // Girls Like You - Maroon 5
+                new SongArtist { Id = 57, SongId = 41, ArtistId = 89 }, // Girls Like You - Maroon 5
                 new SongArtist { Id = 58, SongId = 42, ArtistId = 4 }, // Glock In My Lap - 21 Savage
                 new SongArtist { Id = 59, SongId = 42, ArtistId = 44 }, // Glock In My Lap - Metro Boomin
                 new SongArtist { Id = 60, SongId = 43, ArtistId = 47 }, // Go Stupid - NLE Choppa
                 new SongArtist { Id = 61, SongId = 43, ArtistId = 63 }, // Go Stupid - Stunna 4 Vegas
                 new SongArtist { Id = 62, SongId = 44, ArtistId = 75 }, // GO2WORK - Yeat
                 new SongArtist { Id = 63, SongId = 45, ArtistId = 34 }, // HUMBLE. - Kendrick Lamar
-                new SongArtist { Id = 64, SongId = 46, ArtistId = 83 }, // I'm The Man - G-Unit
+                new SongArtist { Id = 64, SongId = 46, ArtistId = 84 }, // I'm The Man - G-Unit
                 new SongArtist { Id = 65, SongId = 47, ArtistId = 21 }, // I'm Upset - Drake
                 new SongArtist { Id = 66, SongId = 48, ArtistId = 75 }, // IM YEAT - Yeat
                 new SongArtist { Id = 67, SongId = 48, ArtistId = 12 }, // IM YEAT - BNYX
                 new SongArtist { Id = 68, SongId = 49, ArtistId = 4 }, // Immortal - 21 Savage
                 new SongArtist { Id = 69, SongId = 50, ArtistId = 19 }, // In The Air - Destroy Lonely
-                new SongArtist { Id = 70, SongId = 51, ArtistId = 87 }, // In the End - Linkin Park
-                new SongArtist { Id = 71, SongId = 52, ArtistId = 59 }, // Intro - Rio Da Yung Og (placeholder artist)
+                new SongArtist { Id = 70, SongId = 51, ArtistId = 88 }, // In the End - Linkin Park
+                new SongArtist { Id = 71, SongId = 52, ArtistId = 108 }, // Intro - Nowhere
                 new SongArtist { Id = 72, SongId = 53, ArtistId = 3 }, // KOODA - 6ix9ine
                 new SongArtist { Id = 73, SongId = 54, ArtistId = 13 }, // La noi in cartier 2 - Cheloo
                 new SongArtist { Id = 74, SongId = 54, ArtistId = 38 }, // La noi in cartier 2 - Lazar
                 new SongArtist { Id = 75, SongId = 55, ArtistId = 30 }, // Late Night Hour - Ice Cube
-                new SongArtist { Id = 76, SongId = 56, ArtistId = 59 }, // Limbo - Rio Da Yung Og (using as Freddie Dredd placeholder)
+                new SongArtist { Id = 76, SongId = 56, ArtistId = 59 }, // Limbo - Freddie Dredd 
                 new SongArtist { Id = 77, SongId = 57, ArtistId = 21 }, // Look Alive - Drake
-                new SongArtist { Id = 78, SongId = 58, ArtistId = 39 }, // Look Back at It - Lil Baby (A Boogie wit da Hoodie placeholder)
+                new SongArtist { Id = 78, SongId = 58, ArtistId = 102 }, // Look Back at It - A Boogie Wit Da Hoodie
                 new SongArtist { Id = 79, SongId = 59, ArtistId = 34 }, // m.A.A.d city - Kendrick Lamar
                 new SongArtist { Id = 80, SongId = 60, ArtistId = 22 }, // M-am indragostit numai de ea - Ducu Bertzi
                 new SongArtist { Id = 81, SongId = 61, ArtistId = 54 }, // Magnolia - Playboi Carti
-                new SongArtist { Id = 82, SongId = 62, ArtistId = 25 }, // Mai Stai - Florin Salam (Vali Vijelie placeholder)
+                new SongArtist { Id = 82, SongId = 62, ArtistId = 109 }, // Mai Stai - Vali Vijelie
                 new SongArtist { Id = 83, SongId = 63, ArtistId = 45 }, // Me Vs Me - Moneybagg Yo
-                new SongArtist { Id = 84, SongId = 64, ArtistId = 91 }, // Mein Herz brennt - Rammstein
+                new SongArtist { Id = 84, SongId = 64, ArtistId = 92 }, // Mein Herz brennt - Rammstein
                 new SongArtist { Id = 85, SongId = 65, ArtistId = 31 }, // MIDDLE CHILD - J. Cole
                 new SongArtist { Id = 86, SongId = 66, ArtistId = 72 }, // MIZGF.C Mashup - Tyler, The Creator (placeholder)
                 new SongArtist { Id = 87, SongId = 67, ArtistId = 75 }, // Monëy so big - Yeat
                 new SongArtist { Id = 88, SongId = 68, ArtistId = 34 }, // Money Trees - Kendrick Lamar
                 new SongArtist { Id = 89, SongId = 69, ArtistId = 5 }, // Move - Adam Port
                 new SongArtist { Id = 90, SongId = 69, ArtistId = 62 }, // Move - Stryv
-                new SongArtist { Id = 91, SongId = 69, ArtistId = 86 }, // Move - Keinemusik
+                new SongArtist { Id = 91, SongId = 69, ArtistId = 87 }, // Move - Keinemusik
                 new SongArtist { Id = 92, SongId = 69, ArtistId = 50 }, // Move - Orso
                 new SongArtist { Id = 93, SongId = 70, ArtistId = 77 }, // Murder on My Mind - YNW Melly
                 new SongArtist { Id = 94, SongId = 71, ArtistId = 70 }, // MY EYES - Travis Scott
                 new SongArtist { Id = 95, SongId = 72, ArtistId = 59 }, // My Story - Rio Da Yung Og
                 new SongArtist { Id = 96, SongId = 73, ArtistId = 47 }, // Neva Cared - NLE Choppa
-                new SongArtist { Id = 97, SongId = 74, ArtistId = 81 }, // No Diggity - Blackstreet
+                new SongArtist { Id = 97, SongId = 74, ArtistId = 82 }, // No Diggity - Blackstreet
                 new SongArtist { Id = 98, SongId = 74, ArtistId = 20 }, // No Diggity - Dr. Dre
                 new SongArtist { Id = 99, SongId = 75, ArtistId = 66 }, // No Effort - Tee Grizzley
                 new SongArtist { Id = 100, SongId = 76, ArtistId = 40 }, // NO SNITCHING - Lil Mabu
                 new SongArtist { Id = 101, SongId = 77, ArtistId = 19 }, // NOSTYLIST - Destroy Lonely
                 new SongArtist { Id = 102, SongId = 78, ArtistId = 34 }, // Not Like Us - Kendrick Lamar
-                new SongArtist { Id = 103, SongId = 79, ArtistId = 25 }, // Nu Suntem La Fel - Florin Salam (Vali Vijelie)
-                new SongArtist { Id = 104, SongId = 80, ArtistId = 87 }, // Numb - Linkin Park
+                new SongArtist { Id = 103, SongId = 79, ArtistId = 25 }, // Nu Suntem La Fel - Vali Vijelie
+                new SongArtist { Id = 104, SongId = 80, ArtistId = 88 }, // Numb - Linkin Park
                 new SongArtist { Id = 105, SongId = 81, ArtistId = 65 }, // Off The Leash - tana
                 new SongArtist { Id = 106, SongId = 81, ArtistId = 79 }, // Off The Leash - yvngxchris
-                new SongArtist { Id = 107, SongId = 82, ArtistId = 59 }, // On Live - Rio Da Yung Og (SDMNR placeholder)
+                new SongArtist { Id = 107, SongId = 82, ArtistId = 111 }, // On Live - SDMNR
                 new SongArtist { Id = 108, SongId = 83, ArtistId = 68 }, // One More Chance - The Notorious B.I.G.
                 new SongArtist { Id = 109, SongId = 84, ArtistId = 69 }, // One Of The Girls - The Weeknd
                 new SongArtist { Id = 110, SongId = 84, ArtistId = 32 }, // One Of The Girls - JENNIE
                 new SongArtist { Id = 111, SongId = 84, ArtistId = 43 }, // One Of The Girls - Lily Rose Depp
-                new SongArtist { Id = 112, SongId = 85, ArtistId = 39 }, // Onna Come Up - Lil Baby (Lil Eazzyy placeholder)
+                new SongArtist { Id = 112, SongId = 85, ArtistId = 106 }, // Onna Come Up - Lil Eazzyy
                 new SongArtist { Id = 113, SongId = 86, ArtistId = 84 }, // Ooh Ahh - Grits
-                new SongArtist { Id = 114, SongId = 87, ArtistId = 39 }, // ORANGE SODA - Lil Baby (Baby Keem placeholder)
+                new SongArtist { Id = 114, SongId = 87, ArtistId = 100 }, // ORANGE SODA - Baby Keem
                 new SongArtist { Id = 115, SongId = 88, ArtistId = 6 }, // OVO - AdelinMM
                 new SongArtist { Id = 116, SongId = 89, ArtistId = 9 }, // Plain Jane - A$AP Ferg
                 new SongArtist { Id = 117, SongId = 90, ArtistId = 72 }, // Potato Salad - Tyler, The Creator
@@ -448,7 +464,7 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 119, SongId = 91, ArtistId = 75 }, // Power Trip - Yeat
                 new SongArtist { Id = 120, SongId = 92, ArtistId = 13 }, // Prezentul Perfect - Cheloo
                 new SongArtist { Id = 121, SongId = 93, ArtistId = 53 }, // Rain Over Me - Pitbull
-                new SongArtist { Id = 122, SongId = 94, ArtistId = 47 }, // RAPSTAR - NLE Choppa (Polo G)
+                new SongArtist { Id = 122, SongId = 94, ArtistId = 110 }, // RAPSTAR - Polo G
                 new SongArtist { Id = 123, SongId = 95, ArtistId = 48 }, // Ric Flair Drip - Offset
                 new SongArtist { Id = 124, SongId = 95, ArtistId = 44 }, // Ric Flair Drip - Metro Boomin
                 new SongArtist { Id = 125, SongId = 96, ArtistId = 55 }, // rockstar - Post Malone
@@ -456,7 +472,7 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 127, SongId = 97, ArtistId = 91 }, // Rosenrot - Rammstein
                 new SongArtist { Id = 128, SongId = 98, ArtistId = 4 }, // Runnin - 21 Savage
                 new SongArtist { Id = 129, SongId = 98, ArtistId = 44 }, // Runnin - Metro Boomin
-                new SongArtist { Id = 130, SongId = 99, ArtistId = 25 }, // Sa-Mi Canti Cobzar - Florin Salam (Dumitru Tibi placeholder)
+                new SongArtist { Id = 130, SongId = 99, ArtistId = 105 }, // Sa-Mi Canti Cobzar - Dumitru Tibi
                 new SongArtist { Id = 131, SongId = 100, ArtistId = 58 }, // Save Me - Resentvul
                 new SongArtist { Id = 132, SongId = 101, ArtistId = 70 }, // sdp interlude - Travis Scott
                 new SongArtist { Id = 133, SongId = 102, ArtistId = 74 }, // See You Again - Wiz Khalifa
@@ -467,40 +483,44 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 138, SongId = 106, ArtistId = 54 }, // Sky - Playboi Carti
                 new SongArtist { Id = 139, SongId = 107, ArtistId = 57 }, // Slippery - Quavo (Migos)
                 new SongArtist { Id = 140, SongId = 108, ArtistId = 94 }, // Softcore - The Neighbourhood
-                new SongArtist { Id = 141, SongId = 109, ArtistId = 23 }, // Somebody That I Used To Know - Ed Sheeran (Gotye placeholder)
+                new SongArtist { Id = 141, SongId = 109, ArtistId = 103 }, // Somebody That I Used To Know - Gotye and Kimbra
                 new SongArtist { Id = 142, SongId = 110, ArtistId = 91 }, // Sonne - Rammstein
                 new SongArtist { Id = 143, SongId = 111, ArtistId = 13 }, // Spun ce nu se spune - Cheloo
                 new SongArtist { Id = 144, SongId = 111, ArtistId = 38 }, // Spun ce nu se spune - Lazar
                 new SongArtist { Id = 145, SongId = 112, ArtistId = 24 }, // Stan - Eminem
                 new SongArtist { Id = 146, SongId = 113, ArtistId = 70 }, // STARGAZING - Travis Scott
                 new SongArtist { Id = 147, SongId = 114, ArtistId = 54 }, // Stop Breathing - Playboi Carti
-                new SongArtist { Id = 148, SongId = 115, ArtistId = 94 }, // Sweater Weather - The Neighbourhood
+                new SongArtist { Id = 148, SongId = 115, ArtistId = 95 }, // Sweater Weather - The Neighbourhood
                 new SongArtist { Id = 149, SongId = 116, ArtistId = 19 }, // SWGSKOOL - Destroy Lonely
                 new SongArtist { Id = 150, SongId = 117, ArtistId = 16 }, // Talento Bari - Costel Biju
                 new SongArtist { Id = 151, SongId = 118, ArtistId = 36 }, // Took Her To The O - King Von
                 new SongArtist { Id = 152, SongId = 119, ArtistId = 70 }, // TOPIA TWINS - Travis Scott
                 new SongArtist { Id = 153, SongId = 119, ArtistId = 4 }, // TOPIA TWINS - 21 Savage
-                new SongArtist { Id = 154, SongId = 120, ArtistId = 74 }, // Trap Queen - Wiz Khalifa (Fetty Wap)
+                new SongArtist { Id = 154, SongId = 120, ArtistId = 80 }, // Trap Queen - Fetty Wap
                 new SongArtist { Id = 155, SongId = 121, ArtistId = 7 }, // Trumpet Lights - AMI
                 new SongArtist { Id = 156, SongId = 122, ArtistId = 75 }, // Turban - Yeat
                 new SongArtist { Id = 157, SongId = 123, ArtistId = 95 }, // Twilight Time - The Platters
                 new SongArtist { Id = 158, SongId = 124, ArtistId = 60 }, // U.O.E.N.O. - Rocko
                 new SongArtist { Id = 159, SongId = 124, ArtistId = 26 }, // U.O.E.N.O. - Future
-                new SongArtist { Id = 160, SongId = 125, ArtistId = 25 }, // Un Milion De Trandafiri - Florin Salam (Vali Vijelie)
+                new SongArtist { Id = 160, SongId = 125, ArtistId = 25 }, // Un Milion De Trandafiri - Vali Vijelie
                 new SongArtist { Id = 161, SongId = 126, ArtistId = 54 }, // Vamp Anthem - Playboi Carti
-                new SongArtist { Id = 162, SongId = 127, ArtistId = 25 }, // Vino in Bratele Mele - Florin Salam (Vali Vijelie)
+                new SongArtist { Id = 162, SongId = 127, ArtistId = 25 }, // Vino in Bratele Mele - Vali Vijelie
                 new SongArtist { Id = 163, SongId = 128, ArtistId = 25 }, // Vreau Sa-Mi Impart Viata Cu Tine - Florin Salam
                 new SongArtist { Id = 164, SongId = 129, ArtistId = 65 }, // VROOM - tana (pikone placeholder)
                 new SongArtist { Id = 165, SongId = 130, ArtistId = 28 }, // Wack Jumper - Glockboyz Teejaee
                 new SongArtist { Id = 166, SongId = 130, ArtistId = 49 }, // Wack Jumper - OnFully
                 new SongArtist { Id = 167, SongId = 130, ArtistId = 67 }, // Wack Jumper - The Godfather
-                new SongArtist { Id = 168, SongId = 131, ArtistId = 87 }, // What I've Done - Linkin Park
+                new SongArtist { Id = 168, SongId = 131, ArtistId = 88 }, // What I've Done - Linkin Park
                 new SongArtist { Id = 169, SongId = 132, ArtistId = 24 }, // When I'm Gone - Eminem
-                new SongArtist { Id = 170, SongId = 133, ArtistId = 92 }, // Won't Forget You - Shouse
+                new SongArtist { Id = 170, SongId = 133, ArtistId = 93 }, // Won't Forget You - Shouse
                 new SongArtist { Id = 171, SongId = 134, ArtistId = 4 }, // X - 21 Savage
                 new SongArtist { Id = 172, SongId = 134, ArtistId = 26 }, // X - Future
                 new SongArtist { Id = 173, SongId = 135, ArtistId = 41 }, // Yessirskiii - Lil Uzi Vert
-                new SongArtist { Id = 174, SongId = 135, ArtistId = 4 } // Yessirskiii - 21 Savage
+                new SongArtist { Id = 174, SongId = 135, ArtistId = 4 }, // Yessirskiii - 21 Savage
+                new SongArtist { Id = 175, SongId = 109, ArtistId = 104 },  // Yessirskiii - Travis Scott
+                new SongArtist { Id = 176, SongId = 82, ArtistId = 75 }, // On Live - SDMNR - Yeat
+                new SongArtist { Id = 177, SongId = 109, ArtistId = 104}, // Somebody That I Used To Know - Kimbra 
+                new SongArtist { Id = 178, SongId = 4, ArtistId = 99} // All Night - The Vamps and Matoma
             );
 
             // Seed SongAlternativeTitles

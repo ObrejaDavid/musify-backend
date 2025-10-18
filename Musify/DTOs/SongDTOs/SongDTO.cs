@@ -5,12 +5,12 @@
         public int Id { get; set; }
         public string Title { get; set; } = null!;
 
-        public List<String>? ArtistsStageName { get; set; }
+        public string[]? ArtistsStageName { get; set; }
 
         public int? Duration { get; set; }
         public DateTime? CreationDate { get; set; }
 
-        public List<int>? ArtistIds { get; set; }
+        public int[]? ArtistIds { get; set; }
 
         public int AlbumId { get; set; }
 
