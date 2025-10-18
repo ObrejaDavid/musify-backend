@@ -106,10 +106,12 @@ namespace Infrastructure.Repositories
         public async Task<IEnumerable<Song>> GetTrendingSongs()
         {
             return await _context.Songs
-                .OrderByDescending(s => s.PlayCount)
-                .Take(10)
                 .Include(s => s.SongArtists)
-                .ThenInclude(sa => sa.Artist)
+                    .ThenInclude(sa => sa.Artist)
+                .OrderByDescending(s => s.PlayCount)
+                .ThenByDescending(s => s.Id)  
+                .Take(10)
+                .AsNoTracking()  
                 .ToListAsync();
         }
 
