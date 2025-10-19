@@ -257,7 +257,6 @@ namespace Musify.Controllers
 
             await _songService.IncrementPlayCount(id);
 
-            // Record user play if user is authenticated
             if (User.Identity?.IsAuthenticated == true)
             {
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
