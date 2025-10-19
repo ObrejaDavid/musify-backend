@@ -15,4 +15,6 @@ public class User
 
     public ICollection<Playlist> Playlists { get; set; } = new List<Playlist>();
     public ICollection<PlaylistFollower> PlaylistFollowers { get; set; } = new List<PlaylistFollower>();
+
+    public ICollection<UserPlayHistory> PlayHistory { get; set; } = new List<UserPlayHistory>();
 }

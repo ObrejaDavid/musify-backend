@@ -120,5 +120,25 @@ namespace Application.UseCases
         {
             return await _songRepository.GetAllArtistSongs(artistId);
         }
+
+        public async Task RecordUserPlay(int userId, int songId)
+        {
+            await _songRepository.RecordUserPlay(userId, songId);
+        }
+
+        public async Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit = 20)
+        {
+            return await _songRepository.GetUserWatchAgain(userId, limit);
+        }
+
+        public async Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit = 10)
+        {
+            return await _songRepository.GetRecentlyPlayedByUser(userId, limit);
+        }
+
+        public async Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId)
+        {
+            return await _songRepository.GetUserPlayStats(userId, songId);
+        }
     }
 }

@@ -17,6 +17,7 @@ namespace Infrastructure.Data
         public DbSet<SongAlternativeTitles> SongAlternativeTitles { get; set; }
         public DbSet<PlaylistSong> PlaylistSongs { get; set; }
         public DbSet<PlaylistFollower> PlaylistFollowers { get; set; }
+        public DbSet<UserPlayHistory> UserPlayHistories { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -265,8 +266,29 @@ namespace Infrastructure.Data
                       .HasForeignKey(pf => pf.PlaylistId);
             });
 
-            DbSeeder.Seed(modelBuilder);
+            modelBuilder.Entity<UserPlayHistory>(entity =>
+            {
+                entity.ToTable("UserPlayHistories");
 
+                entity.HasKey(uph => uph.Id);
+
+                entity.Property(uph => uph.PlayedAt)
+                      .HasDefaultValueSql("GETDATE()");
+
+                entity.HasOne(uph => uph.User)
+                      .WithMany(u => u.PlayHistory)
+                      .HasForeignKey(uph => uph.UserId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(uph => uph.Song)
+                      .WithMany(s => s.UserPlayHistories)
+                      .HasForeignKey(uph => uph.SongId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAt });
+            });
+
+            //DbSeeder.Seed(modelBuilder);
         }
     }
 }
