@@ -24,7 +24,11 @@ namespace Infrastructure.Repositories
 
         public async Task<Song?> GetSongById(int id)
         {
-            return await _context.Songs.FindAsync(id).AsTask();
+            return await _context.Songs
+                    .Include(s => s.SongArtists)
+                        .ThenInclude(sa => sa.Artist)
+                    .Include(s => s.Album)
+                    .FirstOrDefaultAsync(s => s.Id == id);
         }
 
         public async Task<Song?> GetSongByIdWithArtists(int id)
@@ -108,10 +112,11 @@ namespace Infrastructure.Repositories
             return await _context.Songs
                 .Include(s => s.SongArtists)
                     .ThenInclude(sa => sa.Artist)
+                .Include(s => s.Album)
+                    .ThenInclude(a => a.Artist)  // if needed
                 .OrderByDescending(s => s.PlayCount)
-                .ThenByDescending(s => s.Id)  
-                .Take(10)
-                .AsNoTracking()  
+                .Take(10)  // or however many trending songs you want
+                .AsNoTracking()  // Important for consistency
                 .ToListAsync();
         }
 
