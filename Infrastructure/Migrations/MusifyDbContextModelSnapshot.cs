@@ -4656,7 +4656,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 82,
-                            ArtistId = 25,
+                            ArtistId = 109,
                             SongId = 62
                         },
                         new

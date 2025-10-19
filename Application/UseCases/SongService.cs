@@ -39,10 +39,37 @@ namespace Application.UseCases
                 ?? throw new BusinessException("Song not found");
 
             existing.Title = songModified.Title;
+            existing.Duration = songModified.Duration;
+            existing.PlayCount = songModified.PlayCount;
+            existing.Mp3Url = songModified.Mp3Url;
+            existing.ImageUrl = songModified.ImageUrl;
+            existing.AlbumId = songModified.AlbumId;
+            existing.TrackNumber = songModified.TrackNumber;
 
-            var toRemove = existing.SongArtists.Where(sa => sa.Id > 0).ToList();
+            if (songModified.SongArtists != null && songModified.SongArtists.Any())
+            {
+                var toRemove = existing.SongArtists.ToList();
+                await _songRepository.RemoveSongArtists(toRemove);
 
-            await _songRepository.RemoveSongArtists(toRemove);
+                var newSongArtists = songModified.SongArtists.Select(sa => new SongArtist
+                {
+                    SongId = existing.Id,
+                    ArtistId = sa.ArtistId
+                }).ToList();
+
+                await _songRepository.AddSongArtists(newSongArtists);
+            }
+
+            await _songRepository.SaveChanges();
+        }
+
+        public async Task IncrementPlayCount(int songId)
+        {
+            var song = await _songRepository.GetSongById(songId)
+                ?? throw new BusinessException("Song not found");
+
+            song.PlayCount++;
+            await _songRepository.SaveChanges();
         }
 
         public async Task DeleteSong(int id)

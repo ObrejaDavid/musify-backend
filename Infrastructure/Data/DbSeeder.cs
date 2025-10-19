@@ -517,7 +517,7 @@ namespace Infrastructure.Data
                 new SongArtist { Id = 172, SongId = 134, ArtistId = 26 }, // X - Future
                 new SongArtist { Id = 173, SongId = 135, ArtistId = 41 }, // Yessirskiii - Lil Uzi Vert
                 new SongArtist { Id = 174, SongId = 135, ArtistId = 4 }, // Yessirskiii - 21 Savage
-                new SongArtist { Id = 175, SongId = 109, ArtistId = 104 },  // Yessirskiii - Travis Scott
+                new SongArtist { Id = 175, SongId = 135, ArtistId = 104 },  // Yessirskiii - Travis Scott
                 new SongArtist { Id = 176, SongId = 82, ArtistId = 75 }, // On Live - SDMNR - Yeat
                 new SongArtist { Id = 177, SongId = 109, ArtistId = 104}, // Somebody That I Used To Know - Kimbra 
                 new SongArtist { Id = 178, SongId = 4, ArtistId = 99} // All Night - The Vamps and Matoma

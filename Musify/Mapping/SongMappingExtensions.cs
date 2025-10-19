@@ -13,7 +13,6 @@ namespace Musify.Mapping
             dto.CreationDate = src.CreationDate;
             dto.ImageUrl = $"/api/Song/photo/{src.Id}";
             dto.Mp3Url = $"/api/Song/streaming/{src.Id}";
-
             dto.AlbumId = src.AlbumId ?? 0;
 
             if (src.SongArtists?.Any() == true)
@@ -21,18 +20,17 @@ namespace Musify.Mapping
                 dto.ArtistIds = src.SongArtists
                     .Where(sa => sa.Artist != null)
                     .Select(sa => sa.Artist!.Id)
-                    .ToArray(); 
+                    .ToArray();
 
                 dto.ArtistsStageName = src.SongArtists
                     .Where(sa => sa.Artist != null)
-                    .Select(sa => sa.Artist!.StageName ??
-                                 $"{sa.Artist.FirstName} {sa.Artist.LastName}".Trim())
+                    .Select(sa => GetArtistDisplayName(sa.Artist!))
                     .Where(name => !string.IsNullOrWhiteSpace(name))
-                    .ToArray(); 
+                    .ToArray();
             }
             else
             {
-                dto.ArtistIds = Array.Empty<int>();         
+                dto.ArtistIds = Array.Empty<int>();
                 dto.ArtistsStageName = Array.Empty<string>();
             }
         }
@@ -52,11 +50,20 @@ namespace Musify.Mapping
             dto.SongId = src.Id;
             dto.ArtistsStageName = src.SongArtists
                                     .Where(sa => sa.Artist != null)
-                                    .Select(sa => sa.Artist!.StageName ??
-                                                 $"{sa.Artist.FirstName} {sa.Artist.LastName}".Trim())
+                                    .Select(sa => GetArtistDisplayName(sa.Artist!))
                                     .Where(name => !string.IsNullOrWhiteSpace(name))
                                     .ToList();
         }
+
+        private static string GetArtistDisplayName(Artist artist)
+        {
+            if (artist.Type == "band")
+            {
+                return artist.BandName ?? artist.StageName ?? string.Empty;
+            }
+            return artist.StageName ?? $"{artist.FirstName} {artist.LastName}".Trim();
+        }
+
 
         public static AlternativeTitleDTO ToDto(this SongAlternativeTitles src) => new()
         {
@@ -91,13 +98,17 @@ namespace Musify.Mapping
             existing.Title = dto.Title;
             existing.ImageUrl = dto.ImageUrl;
             existing.Mp3Url = dto.Mp3Url;
-            existing.SongArtists = dto.ArtistIds?
-                .Select(artistId => new SongArtist
-                {
-                    ArtistId = artistId,
-                    SongId = existing.Id
-                })
-                .ToList() ?? new List<SongArtist>();
+
+            if (dto.ArtistIds != null)
+            {
+                existing.SongArtists = dto.ArtistIds
+                    .Select(artistId => new SongArtist
+                    {
+                        ArtistId = artistId,
+                        SongId = existing.Id
+                    })
+                    .ToList();
+            }
         }
 
         public static List<SongAlternativeTitles> ToAlternativeEntities(this AlternativeTitlesSongDTO dto, int songId)

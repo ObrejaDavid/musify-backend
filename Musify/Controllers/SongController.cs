@@ -6,6 +6,7 @@ using Musify.Mapping;
 using Musify.Validations;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
+using Domain.Entities;
 
 namespace Musify.Controllers
 {
@@ -218,9 +219,8 @@ namespace Musify.Controllers
             var song = await _songService.GetSongById(id);
             if (song == null || string.IsNullOrEmpty(song.Mp3Url))
                 return NotFound();
-            
-            song.PlayCount++;
-            await _songService.UpdateSong(song);
+
+            await _songService.IncrementPlayCount(id);
 
             // Get container name from configuration
             var containerName = _configuration["BlobStorage:ContainerName"];
