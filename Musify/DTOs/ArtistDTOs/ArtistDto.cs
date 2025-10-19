@@ -4,6 +4,7 @@
     {
         public int Id { get; set; }
         public string? StageName { get; set; }
+        public string? BandName { get; set; }
         public string? Location { get; set; }
         public DateTime? Birthday { get; set; }
         public DateTime? ActiveStart { get; set; }

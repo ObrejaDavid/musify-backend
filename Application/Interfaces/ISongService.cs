@@ -10,7 +10,7 @@ namespace Application.Interfaces
 
         Task<Song> CreateSong(Song song);
         Task UpdateSong(Song song);
-
+        Task IncrementPlayCount(int songId);
         Task DeleteSong(int id);
 
         Task<IEnumerable<Song>> SearchSongsByName(string name);

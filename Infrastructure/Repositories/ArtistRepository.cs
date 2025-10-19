@@ -46,7 +46,7 @@ namespace Infrastructure.Repositories
                 .Include(a => a.Albums)
                 .Include(a => a.SongArtists)
                      .ThenInclude(sa => sa.Song)
-                .FirstOrDefaultAsync(a => a.Id == id && a.Type == ArtistEnum.person.ToString());
+                .FirstOrDefaultAsync(a => a.Id == id);
         }
 
         public async Task<Artist?> GetBandById(int id)
