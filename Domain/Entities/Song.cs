@@ -17,5 +17,6 @@
         public ICollection<SongArtist> SongArtists { get; set; } = new List<SongArtist>();
         public ICollection<SongAlternativeTitles> AlternativeTitles { get; set; } = new List<SongAlternativeTitles>();
         public ICollection<PlaylistSong> PlaylistSongs { get; set; } = new List<PlaylistSong>();
+        public ICollection<UserPlayHistory> UserPlayHistories { get; set; } = new List<UserPlayHistory>();
     }
 }

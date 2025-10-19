@@ -18,5 +18,9 @@ namespace Application.Contracts
         Task SaveChanges();
         Task<IEnumerable<Song>> GetAllArtistSongs(int artistId);
         Task RemoveSongArtists(IEnumerable<SongArtist> songArtists);
+        Task RecordUserPlay(int userId, int songId);
+        Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit);
+        Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit);
+        Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId);
     }
 }

@@ -17,5 +17,7 @@ namespace Application.Interfaces
         Task DeactivateUser(int userId);
         Task ActivateUser(int userId);
         Task<User?> GetUserByEmailIncludeDeleted(string email);
+
+
     }
 }
