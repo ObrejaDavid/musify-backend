@@ -7,6 +7,7 @@ using Musify.Validations;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Domain.Entities;
+using System.Security.Claims;
 
 namespace Musify.Controllers
 {
@@ -213,34 +214,6 @@ namespace Musify.Controllers
             return Ok(result);
         }
 
-        [HttpGet("streaming/{id}")]
-        public async Task<IActionResult> StreamSong(int id)
-        {
-            var song = await _songService.GetSongById(id);
-            if (song == null || string.IsNullOrEmpty(song.Mp3Url))
-                return NotFound();
-
-            await _songService.IncrementPlayCount(id);
-
-            // Get container name from configuration
-            var containerName = _configuration["BlobStorage:ContainerName"];
-            if (string.IsNullOrEmpty(containerName))
-            {
-                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
-            }
-
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
-            var blobClient = containerClient.GetBlobClient(song.Mp3Url);
-
-            if (!await blobClient.ExistsAsync())
-                return NotFound();
-
-            var stream = await blobClient.OpenReadAsync();
-            Response.Headers.Append("Accept-Ranges", "bytes");
-            Response.Headers.Append("Cache-Control", "public, max-age=31536000");
-
-            return File(stream, "audio/mpeg", enableRangeProcessing: true);
-        }
 
         [HttpGet("photo/{id}")]
         public async Task<IActionResult> GetPhoto(int id)
@@ -273,6 +246,117 @@ namespace Musify.Controllers
             };
 
             return File(stream, contentType);
+        }
+
+        [HttpGet("streaming/{id}")]
+        public async Task<IActionResult> StreamSong(int id)
+        {
+            var song = await _songService.GetSongById(id);
+            if (song == null || string.IsNullOrEmpty(song.Mp3Url))
+                return NotFound();
+
+            await _songService.IncrementPlayCount(id);
+
+            // Record user play if user is authenticated
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if (int.TryParse(userIdClaim, out int userId))
+                {
+                    await _songService.RecordUserPlay(userId, id);
+                }
+            }
+
+            // Get container name from configuration
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            var blobClient = containerClient.GetBlobClient(song.Mp3Url);
+
+            if (!await blobClient.ExistsAsync())
+                return NotFound();
+
+            var stream = await blobClient.OpenReadAsync();
+            Response.Headers.Append("Accept-Ranges", "bytes");
+            Response.Headers.Append("Cache-Control", "public, max-age=31536000");
+
+            return File(stream, "audio/mpeg", enableRangeProcessing: true);
+        }
+
+        [Authorize]
+        [HttpGet("watch-again")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IEnumerable<WatchAgainSongDTO>>> GetWatchAgain([FromQuery] int limit = 20)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdClaim, out int userId))
+                return Unauthorized();
+
+            if (limit <= 0 || limit > 100)
+                limit = 20;
+
+            var songs = await _songService.GetUserWatchAgain(userId, limit);
+
+            var result = new List<WatchAgainSongDTO>();
+            foreach (var song in songs)
+            {
+                var playStats = await _songService.GetUserPlayStats(userId, song.Id);
+                result.Add(song.ToWatchAgainDto(playStats.lastPlayed, playStats.playCount));
+            }
+
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpGet("recently-played")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IEnumerable<WatchAgainSongDTO>>> GetRecentlyPlayed([FromQuery] int limit = 10)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdClaim, out int userId))
+                return Unauthorized();
+
+            if (limit <= 0 || limit > 50)
+                limit = 10;
+
+            var songs = await _songService.GetRecentlyPlayedByUser(userId, limit);
+
+            var result = new List<WatchAgainSongDTO>();
+            foreach (var song in songs)
+            {
+                var playStats = await _songService.GetUserPlayStats(userId, song.Id);
+                result.Add(song.ToWatchAgainDto(playStats.lastPlayed, playStats.playCount));
+            }
+
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpPost("record-play/{id}")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> RecordPlay(int id)
+        {
+            var idErrors = SongValidation.ValidateSongId(id);
+            if (idErrors.Any())
+                return BadRequest(idErrors);
+
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userIdClaim, out int userId))
+                return Unauthorized();
+
+            await _songService.RecordUserPlay(userId, id);
+            return NoContent();
         }
     }
 }
