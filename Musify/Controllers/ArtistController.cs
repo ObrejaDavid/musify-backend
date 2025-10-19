@@ -159,8 +159,13 @@ namespace Musify.Controllers
             if (artist == null || string.IsNullOrEmpty(artist.ImageUrl))
                 return NotFound();
 
-            var containerSasUrl = _configuration["Blob_SAS_token"];
-            var containerClient = new BlobContainerClient(new Uri(containerSasUrl));
+            var containerName = _configuration["BlobStorage:ContainerName"];
+            if (string.IsNullOrEmpty(containerName))
+            {
+                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+            }
+
+            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
             var blobClient = containerClient.GetBlobClient(artist.ImageUrl);
 
             if (!await blobClient.ExistsAsync())
