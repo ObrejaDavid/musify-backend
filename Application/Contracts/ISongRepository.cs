@@ -9,6 +9,7 @@ namespace Application.Contracts
         Task<Song?> GetSongByIdWithArtists(int id);
         Task<Song> AddSong(Song song);
         Task UpdateSong(Song song);
+        Task AddSongArtists(IEnumerable<SongArtist> songArtists);
         Task DeleteSong(Song song);
         Task<IEnumerable<Song>> SearchSongsByName(string name);
         Task<IEnumerable<Song>> GetTrendingSongs();

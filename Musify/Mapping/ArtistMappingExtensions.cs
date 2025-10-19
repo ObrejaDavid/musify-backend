@@ -32,6 +32,7 @@ namespace Musify.Mapping
             {
                 Id = artist.Id,
                 StageName = artist.StageName,
+                BandName = artist.BandName,
                 FirstName = artist.FirstName,
                 LastName = artist.LastName,
                 Birthday = artist.Birthday,
