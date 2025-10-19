@@ -17,5 +17,10 @@ namespace Application.Interfaces
         Task<IEnumerable<Song>> GetTrendingSongs();
         Task AddAlternativeTitles(int id, List<SongAlternativeTitles> alternatives);
         Task<IEnumerable<Song>> GetAllArtistSongs(int artistId);
+
+        Task RecordUserPlay(int userId, int songId);
+        Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit = 20);
+        Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit = 10);
+        Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId);
     }
 }
