@@ -141,9 +141,9 @@ namespace Application.UseCases
             return await _songRepository.GetUserWatchAgain(userId, limit);
         }
 
-        public async Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit = 10)
+        public async Task<IEnumerable<UserPlayHistory>> GetRecentlyPlayedByUserHistory(int userId, int limit = 10)
         {
-            return await _songRepository.GetRecentlyPlayedByUser(userId, limit);
+            return await _songRepository.GetRecentlyPlayedByUserHistory(userId, limit);
         }
 
         public async Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId)

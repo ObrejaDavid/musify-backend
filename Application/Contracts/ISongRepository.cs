@@ -20,7 +20,7 @@ namespace Application.Contracts
         Task RemoveSongArtists(IEnumerable<SongArtist> songArtists);
         Task AddUserPlayHistory(UserPlayHistory playHistory);
         Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit);
-        Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit);
+        Task<IEnumerable<UserPlayHistory>> GetRecentlyPlayedByUserHistory(int userId, int limit);
         Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId);
     }
 }
