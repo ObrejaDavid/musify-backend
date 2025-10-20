@@ -249,24 +249,37 @@ namespace Musify.Controllers
         }
 
         [HttpGet("streaming/{id}")]
-        public async Task<IActionResult> StreamSong(int id)
+        public async Task<IActionResult> StreamSong(int id, [FromQuery] string? playedAtUtc, [FromQuery] string? timezone)
         {
             var song = await _songService.GetSongById(id);
             if (song == null || string.IsNullOrEmpty(song.Mp3Url))
                 return NotFound();
 
-            await _songService.IncrementPlayCount(id);
+            
+            await _songService.IncrementPlayCount(id); 
+
+            DateTime playedAtUtcValue = DateTime.UtcNow;
+            if (!string.IsNullOrEmpty(playedAtUtc))
+            {
+                if (DateTimeOffset.TryParse(playedAtUtc, out var parsed))
+                {
+                    playedAtUtcValue = parsed.UtcDateTime;
+                }
+                else
+                {
+                    return BadRequest("Invalid playedAtUtc format.");
+                }
+            }
 
             if (User.Identity?.IsAuthenticated == true)
             {
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (int.TryParse(userIdClaim, out int userId))
                 {
-                    await _songService.RecordUserPlay(userId, id);
+                    await _songService.RecordUserPlay(userId, id, playedAtUtcValue, timezone); 
                 }
             }
 
-            // Get container name from configuration
             var containerName = _configuration["BlobStorage:ContainerName"];
             if (string.IsNullOrEmpty(containerName))
             {
@@ -285,6 +298,7 @@ namespace Musify.Controllers
 
             return File(stream, "audio/mpeg", enableRangeProcessing: true);
         }
+
 
         [Authorize]
         [HttpGet("watch-again")]
@@ -326,36 +340,20 @@ namespace Musify.Controllers
             if (limit <= 0 || limit > 50)
                 limit = 10;
 
-            var songs = await _songService.GetRecentlyPlayedByUser(userId, limit);
+            var playHistories = await _songService.GetRecentlyPlayedByUserHistory(userId, limit);
 
-            var result = new List<WatchAgainSongDTO>();
-            foreach (var song in songs)
+            var result = playHistories.Select(uph => new WatchAgainSongDTO
             {
-                var playStats = await _songService.GetUserPlayStats(userId, song.Id);
-                result.Add(song.ToWatchAgainDto(playStats.lastPlayed, playStats.playCount));
-            }
+                Id = uph.Song.Id,
+                Title = uph.Song.Title,
+                Duration = uph.Song.Duration,
+                ImageUrl = uph.Song.ImageUrl,
+                PlayCount = uph.Song.PlayCount,
+                LastPlayedAt = uph.PlayedAtUtc,
+                Timezone = uph.Timezone
+            }).ToList();
 
             return Ok(result);
-        }
-
-        [Authorize]
-        [HttpPost("record-play/{id}")]
-        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> RecordPlay(int id)
-        {
-            var idErrors = SongValidation.ValidateSongId(id);
-            if (idErrors.Any())
-                return BadRequest(idErrors);
-
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (!int.TryParse(userIdClaim, out int userId))
-                return Unauthorized();
-
-            await _songService.RecordUserPlay(userId, id);
-            return NoContent();
         }
     }
 }

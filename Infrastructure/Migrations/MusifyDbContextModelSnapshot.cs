@@ -376,13 +376,15 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("PlayedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+                    b.Property<DateTime>("PlayedAtUtc")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("SongId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Timezone")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -391,7 +393,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("SongId");
 
-                    b.HasIndex("UserId", "SongId", "PlayedAt");
+                    b.HasIndex("UserId", "SongId", "PlayedAtUtc");
 
                     b.ToTable("UserPlayHistories", (string)null);
                 });

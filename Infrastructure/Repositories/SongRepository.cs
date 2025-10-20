@@ -142,25 +142,23 @@ namespace Infrastructure.Repositories
             await SaveChanges();
         }
 
-        public async Task RecordUserPlay(int userId, int songId)
+        public async Task AddUserPlayHistory(UserPlayHistory playHistory)
         {
-            var existingEntry = await _context.UserPlayHistories
-                .Where(uph => uph.UserId == userId && uph.SongId == songId)
-                .OrderByDescending(uph => uph.PlayedAt)
-                .FirstOrDefaultAsync();
+            var existing = await _context.UserPlayHistories
+                .FirstOrDefaultAsync(uph => uph.UserId == playHistory.UserId && uph.SongId == playHistory.SongId);
 
-            if (existingEntry == null || existingEntry.PlayedAt < DateTime.UtcNow.AddSeconds(-30))
+            if (existing == null)
             {
-                var playHistory = new UserPlayHistory
-                {
-                    UserId = userId,
-                    SongId = songId,
-                    PlayedAt = DateTime.UtcNow
-                };
-
-                await _context.UserPlayHistories.AddAsync(playHistory);
-                await _context.SaveChangesAsync();
+                _context.UserPlayHistories.Add(playHistory);
             }
+            else
+            {
+                existing.PlayedAtUtc = playHistory.PlayedAtUtc;
+                existing.Timezone = playHistory.Timezone;
+                _context.UserPlayHistories.Update(existing);
+            }
+
+            await SaveChanges();
         }
 
         public async Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit)
@@ -169,7 +167,7 @@ namespace Infrastructure.Repositories
                 .Where(uph => uph.UserId == userId)
                 .GroupBy(uph => uph.SongId)
                 .Where(g => g.Count() >= 2) 
-                .OrderByDescending(g => g.Max(uph => uph.PlayedAt)) 
+                .OrderByDescending(g => g.Max(uph => uph.PlayedAtUtc)) 
                 .Take(limit)
                 .Select(g => g.Key)
                 .ToListAsync();
@@ -188,7 +186,7 @@ namespace Infrastructure.Repositories
         {
             var recentSongIds = await _context.UserPlayHistories
                 .Where(uph => uph.UserId == userId)
-                .OrderByDescending(uph => uph.PlayedAt)
+                .OrderByDescending(uph => uph.PlayedAtUtc)
                 .Select(uph => uph.SongId)
                 .Distinct()
                 .Take(limit)
@@ -210,7 +208,7 @@ namespace Infrastructure.Repositories
                 .Where(uph => uph.UserId == userId && uph.SongId == songId)
                 .GroupBy(uph => uph.SongId)
                 .Select(g => new {
-                    LastPlayed = g.Max(uph => uph.PlayedAt),
+                    LastPlayed = g.Max(uph => uph.PlayedAtUtc),
                     PlayCount = g.Count()
                 })
                 .FirstOrDefaultAsync();
