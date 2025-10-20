@@ -184,17 +184,22 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<UserPlayHistory>> GetRecentlyPlayedByUserHistory(int userId, int limit)
         {
-            return await _context.UserPlayHistories
+            var histories = await _context.UserPlayHistories
                 .Where(uph => uph.UserId == userId)
-                .OrderByDescending(uph => uph.PlayedAtUtc)
-                .GroupBy(uph => uph.SongId)
-                .Select(g => g.OrderByDescending(uph => uph.PlayedAtUtc).First())
-                .Take(limit)
                 .Include(uph => uph.Song)
                     .ThenInclude(s => s.SongArtists)
                 .Include(uph => uph.Song)
                     .ThenInclude(s => s.Album)
+                .OrderByDescending(uph => uph.PlayedAtUtc)
                 .ToListAsync();
+
+            // Group by SongId and select the most recent play for each song
+            var recent = histories
+                .GroupBy(uph => uph.SongId)
+                .Select(g => g.OrderByDescending(uph => uph.PlayedAtUtc).First())
+                .Take(limit);
+
+            return recent;
         }
 
         public async Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId)
