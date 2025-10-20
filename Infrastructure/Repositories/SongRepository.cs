@@ -182,24 +182,19 @@ namespace Infrastructure.Repositories
             return watchAgainSongs.Select(id => songs.First(s => s.Id == id));
         }
 
-        public async Task<IEnumerable<Song>> GetRecentlyPlayedByUser(int userId, int limit)
+        public async Task<IEnumerable<UserPlayHistory>> GetRecentlyPlayedByUserHistory(int userId, int limit)
         {
-            var recentSongIds = await _context.UserPlayHistories
+            return await _context.UserPlayHistories
                 .Where(uph => uph.UserId == userId)
                 .OrderByDescending(uph => uph.PlayedAtUtc)
-                .Select(uph => uph.SongId)
-                .Distinct()
+                .GroupBy(uph => uph.SongId)
+                .Select(g => g.OrderByDescending(uph => uph.PlayedAtUtc).First())
                 .Take(limit)
+                .Include(uph => uph.Song)
+                    .ThenInclude(s => s.SongArtists)
+                .Include(uph => uph.Song)
+                    .ThenInclude(s => s.Album)
                 .ToListAsync();
-
-            var songs = await _context.Songs
-                .Where(s => recentSongIds.Contains(s.Id))
-                .Include(s => s.SongArtists)
-                    .ThenInclude(sa => sa.Artist)
-                .Include(s => s.Album)
-                .ToListAsync();
-
-            return recentSongIds.Select(id => songs.First(s => s.Id == id));
         }
 
         public async Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId)
