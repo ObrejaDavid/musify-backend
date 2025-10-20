@@ -121,10 +121,20 @@ namespace Application.UseCases
             return await _songRepository.GetAllArtistSongs(artistId);
         }
 
-        public async Task RecordUserPlay(int userId, int songId)
+        public async Task RecordUserPlay(int userId, int songId, DateTime playedAtUtc, string? timezone)
         {
-            await _songRepository.RecordUserPlay(userId, songId);
+            var playHistory = new UserPlayHistory
+            {
+                UserId = userId,
+                SongId = songId,
+                PlayedAtUtc = playedAtUtc,
+                Timezone = timezone
+            };
+
+            await _songRepository.AddUserPlayHistory(playHistory);
+            await _songRepository.SaveChanges();
         }
+
 
         public async Task<IEnumerable<Song>> GetUserWatchAgain(int userId, int limit = 20)
         {
