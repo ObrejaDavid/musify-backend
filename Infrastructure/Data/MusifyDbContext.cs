@@ -272,8 +272,11 @@ namespace Infrastructure.Data
 
                 entity.HasKey(uph => uph.Id);
 
-                entity.Property(uph => uph.PlayedAt)
-                      .HasDefaultValueSql("GETDATE()");
+                entity.Property(uph => uph.PlayedAtUtc)
+                      .IsRequired();
+
+                entity.Property(uph => uph.Timezone)
+                      .HasMaxLength(100);
 
                 entity.HasOne(uph => uph.User)
                       .WithMany(u => u.PlayHistory)
@@ -285,7 +288,7 @@ namespace Infrastructure.Data
                       .HasForeignKey(uph => uph.SongId)
                       .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAt });
+                entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAtUtc });
             });
 
             //DbSeeder.Seed(modelBuilder);
