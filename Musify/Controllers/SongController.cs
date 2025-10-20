@@ -27,8 +27,8 @@ namespace Musify.Controllers
             _blobServiceClient = blobServiceClient
                 ?? throw new ArgumentNullException(nameof(blobServiceClient));
             _configuration = configuration;
-        }        
-        
+        }
+
         [HttpGet]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -255,8 +255,8 @@ namespace Musify.Controllers
             if (song == null || string.IsNullOrEmpty(song.Mp3Url))
                 return NotFound();
 
-            
-            await _songService.IncrementPlayCount(id); 
+
+            await _songService.IncrementPlayCount(id);
 
             DateTime playedAtUtcValue = DateTime.UtcNow;
             if (!string.IsNullOrEmpty(playedAtUtc))
@@ -276,7 +276,7 @@ namespace Musify.Controllers
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (int.TryParse(userIdClaim, out int userId))
                 {
-                    await _songService.RecordUserPlay(userId, id, playedAtUtcValue, timezone); 
+                    await _songService.RecordUserPlay(userId, id, playedAtUtcValue, timezone);
                 }
             }
 
