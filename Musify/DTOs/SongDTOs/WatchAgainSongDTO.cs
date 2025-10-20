@@ -8,6 +8,7 @@
         public string? ImageUrl { get; set; }
         public int PlayCount { get; set; }
         public DateTime LastPlayedAt { get; set; }
+        public string? timezone { get; set; }
         public string? ArtistName { get; set; }
         public string? AlbumTitle { get; set; }
         public int TimesPlayedByUser { get; set; }

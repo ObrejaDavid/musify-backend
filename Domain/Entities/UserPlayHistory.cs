@@ -7,6 +7,7 @@
         public User User { get; set; } = null!;
         public int SongId { get; set; }
         public Song Song { get; set; } = null!;
-        public DateTime PlayedAt { get; set; }
+        public DateTime PlayedAtUtc { get; set; } 
+        public string? Timezone { get; set; }
     }
 }
