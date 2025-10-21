@@ -113,10 +113,10 @@ namespace Infrastructure.Repositories
                 .Include(s => s.SongArtists)
                     .ThenInclude(sa => sa.Artist)
                 .Include(s => s.Album)
-                    .ThenInclude(a => a.Artist)  // if needed
+                    .ThenInclude(a => a.Artist)  
                 .OrderByDescending(s => s.PlayCount)
-                .Take(10)  // or however many trending songs you want
-                .AsNoTracking()  // Important for consistency
+                .Take(10)  
+                .AsNoTracking()  
                 .ToListAsync();
         }
 
@@ -155,9 +155,9 @@ namespace Infrastructure.Repositories
             {
                 existing.PlayedAtUtc = playHistory.PlayedAtUtc;
                 existing.Timezone = playHistory.Timezone;
+                existing.PlayCount += 1;
                 _context.UserPlayHistories.Update(existing);
             }
-
             await SaveChanges();
         }
 
@@ -188,18 +188,13 @@ namespace Infrastructure.Repositories
                 .Where(uph => uph.UserId == userId)
                 .Include(uph => uph.Song)
                     .ThenInclude(s => s.SongArtists)
+                    .ThenInclude(sa => sa.Artist)
                 .Include(uph => uph.Song)
                     .ThenInclude(s => s.Album)
                 .OrderByDescending(uph => uph.PlayedAtUtc)
                 .ToListAsync();
 
-            // Group by SongId and select the most recent play for each song
-            var recent = histories
-                .GroupBy(uph => uph.SongId)
-                .Select(g => g.OrderByDescending(uph => uph.PlayedAtUtc).First())
-                .Take(limit);
-
-            return recent;
+            return histories;
         }
 
         public async Task<(DateTime lastPlayed, int playCount)> GetUserPlayStats(int userId, int songId)

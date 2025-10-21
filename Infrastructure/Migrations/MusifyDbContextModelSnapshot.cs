@@ -376,6 +376,9 @@ namespace Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("PlayCount")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("PlayedAtUtc")
                         .HasColumnType("datetime2");
 

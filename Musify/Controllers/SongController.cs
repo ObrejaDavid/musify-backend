@@ -214,7 +214,6 @@ namespace Musify.Controllers
             return Ok(result);
         }
 
-
         [HttpGet("photo/{id}")]
         public async Task<IActionResult> GetPhoto(int id)
         {
@@ -248,6 +247,7 @@ namespace Musify.Controllers
             return File(stream, contentType);
         }
 
+        [Authorize]
         [HttpGet("streaming/{id}")]
         public async Task<IActionResult> StreamSong(int id, [FromQuery] string? playedAtUtc, [FromQuery] string? timezone)
         {
@@ -320,7 +320,7 @@ namespace Musify.Controllers
             foreach (var song in songs)
             {
                 var playStats = await _songService.GetUserPlayStats(userId, song.Id);
-                result.Add(song.ToWatchAgainDto(playStats.lastPlayed, playStats.playCount));
+                result.Add(song.ToWatchAgainDto(playStats.lastPlayed, playStats.playCount, null));
             }
 
             return Ok(result);
@@ -342,15 +342,11 @@ namespace Musify.Controllers
 
             var playHistories = await _songService.GetRecentlyPlayedByUserHistory(userId, limit);
 
-            var result = playHistories.Select(uph => new WatchAgainSongDTO
+            var result = playHistories.Select(uph => 
             {
-                Id = uph.Song.Id,
-                Title = uph.Song.Title,
-                Duration = uph.Song.Duration,
-                ImageUrl = uph.Song.ImageUrl,
-                PlayCount = uph.Song.PlayCount,
-                LastPlayedAt = uph.PlayedAtUtc,
-                Timezone = uph.Timezone
+                var dto = new WatchAgainSongDTO();
+                dto = uph.Song.ToWatchAgainDto(uph.PlayedAtUtc, uph.PlayCount, uph.Timezone);
+                return dto;
             }).ToList();
 
             return Ok(result);

@@ -55,6 +55,18 @@ namespace Musify.Mapping
                                     .ToList();
         }
 
+        public static void ToDto(this Song src, SongAlbumDTO dto)
+        {
+            dto.song = new SongDTO();
+            ToDto(src, dto.song);
+            dto.PlayCount = src.PlayCount;
+            dto.AlbumId = src.AlbumId;
+            dto.TrackNumber = src.TrackNumber;
+        }
+
+        
+
+
         private static string GetArtistDisplayName(Artist artist)
         {
             if (artist.Type == "band")
