@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Musify.Controllers;
 using Musify.DTOs.AlbumDTOs;
-using Musify.DTOs.AlbumSongsDTOs;
 using Musify.DTOs.SongDTOs;
 using Musify.Validations;
 using System;
@@ -122,7 +121,7 @@ namespace Musify.Tests.Controllers
             var result = await _controller.GetAlbumSongs(albumId);
 
             var okResult = Assert.IsType<OkObjectResult>(result);
-            var list = Assert.IsAssignableFrom<IEnumerable<SongDTO>>(okResult.Value);
+            var list = Assert.IsAssignableFrom<IEnumerable<SongAlbumDTO>>(okResult.Value);
             Assert.Single(list);
         }
 

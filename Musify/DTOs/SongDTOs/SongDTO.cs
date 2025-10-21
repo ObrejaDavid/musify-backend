@@ -12,7 +12,7 @@
 
         public int[]? ArtistIds { get; set; }
 
-        public int AlbumId { get; set; }
+        public int? AlbumId { get; set; }
 
         public string? Mp3Url { get; set; }
         public string? ImageUrl { get; set; }
