@@ -111,13 +111,13 @@ namespace Musify.Controllers
         public async Task<IActionResult> GetAlbumSongs(int albumId)
         {
             var songs = await _albumService.GetAllAlbumSongs(albumId);
-            var songDTOs = songs.Select(song =>
+            var songAlbumDTOs = songs.Select(song =>
             {
-                var dto = new SongDTO();
-                song.ToDto(dto);
-                return dto;
+                var songAlbumDTO = new SongAlbumDTO();
+                song.ToDto(songAlbumDTO);
+                return songAlbumDTO;
             });
-            return songs.Any() ? Ok(songDTOs) : NotFound();
+            return songs.Any() ? Ok(songAlbumDTOs) : NotFound();
         }
 
         [HttpGet("search")]

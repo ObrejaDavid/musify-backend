@@ -288,6 +288,8 @@ namespace Infrastructure.Data
                       .HasForeignKey(uph => uph.SongId)
                       .OnDelete(DeleteBehavior.Cascade);
 
+                entity.Property(x => x.PlayCount);
+
                 entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAtUtc });
             });
 

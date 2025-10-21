@@ -9,5 +9,6 @@
         public Song Song { get; set; } = null!;
         public DateTime PlayedAtUtc { get; set; } 
         public string? Timezone { get; set; }
+        public int PlayCount { get; set; } = 1;
     }
 }

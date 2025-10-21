@@ -1,6 +1,5 @@
 ﻿using Domain.Entities;
 using Musify.DTOs.AlbumDTOs;
-using Musify.DTOs.AlbumSongsDTOs;
 
 namespace Musify.Mapping
 {
