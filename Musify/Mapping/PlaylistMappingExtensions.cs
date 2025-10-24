@@ -3,6 +3,7 @@
     using Domain.Entities;
     using Musify.DTOs.PlaylistDTOs;
     using Musify.DTOs.SongDTOs;
+    using Musify.Mapping;
 
     public static class PlaylistMappingExtensions
     {
@@ -18,6 +19,17 @@
                 UpdatedAt = playlist.UpdatedAt,
                 SongIds = playlist.PlaylistSongs?.Select(ps => ps.SongId).ToList() ?? new List<int>()
             };
+        }
+
+        public static SongDataForPlaylistDTO ToDto(this PlaylistSong playlistSong)
+        {
+            var dto = new SongDataForPlaylistDTO();
+            dto.songDTO = new SongDTO();
+            playlistSong.Song.ToDto(dto.songDTO);
+            dto.albumId = playlistSong.Song.AlbumId ?? 0;
+            dto.albumName = playlistSong.Song.Album?.Title ?? string.Empty;
+            dto.trackNumber = playlistSong.Position ?? 0;
+            return dto;
         }
         public static Playlist ToEntity(this PlaylistDTO dto)
         {

@@ -111,8 +111,6 @@ namespace Infrastructure.Repositories
                         .Include(a => a.SongArtists)
                             .ThenInclude(sa => sa.Song)
                         .Where(a =>
-                            a.FirstName.ToLower().Contains(name) ||
-                            a.LastName.ToLower().Contains(name) ||
                             a.StageName.ToLower().Contains(name) ||
                             a.BandName.ToLower().Contains(name)
                         )

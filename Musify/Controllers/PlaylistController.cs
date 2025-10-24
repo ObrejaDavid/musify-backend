@@ -4,6 +4,7 @@ using Application.UseCases;
 using Azure.Storage.Blobs;
 using Microsoft.AspNetCore.Mvc;
 using Musify.DTOs.PlaylistDTOs;
+using Musify.DTOs.SongDTOs;
 using Musify.Mappings;
 using Musify.Validations;
 
@@ -50,7 +51,20 @@ namespace Musify.Controllers
             return Ok(playlist.ToDto());
         }
 
-        
+
+        [HttpGet("{id}/songs")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<IEnumerable<SongDataForPlaylistDTO>>> GetSongsInPlaylist(int id)
+        {
+            var songs = await _playlistService.GetSongsInPlaylist(id);
+            if (songs == null || !songs.Any())
+                return NotFound();
+            return Ok(songs.Select(ps => ps.ToDto()));
+        }
+
+
 
         [HttpPost]
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]

@@ -146,10 +146,11 @@ namespace Musify.Controllers
         [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Get))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<Artist>>> Search([FromQuery] string name)
+        public async Task<ActionResult<IEnumerable<ArtistDto>>> Search([FromQuery] string name)
         {
             var artists = await _artistService.Search(name);
-            return Ok(artists);
+            var artistDtos = artists.Select(a => a.ToDto());
+            return Ok(artistDtos);
         }
 
         [HttpGet("photo/{id}")]
