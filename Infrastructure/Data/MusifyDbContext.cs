@@ -292,8 +292,6 @@ namespace Infrastructure.Data
 
                 entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAtUtc });
             });
-
-            //DbSeeder.Seed(modelBuilder);
         }
     }
 }
