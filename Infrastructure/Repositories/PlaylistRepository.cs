@@ -16,7 +16,11 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<Playlist>> GetAllPlaylists()
         {
-            return await _context.Playlists.ToListAsync();
+            return await _context.Playlists
+                            .Include(p => p.PlaylistSongs)
+                                .ThenInclude(ps => ps.Song)
+                                .AsNoTracking()
+                                .ToListAsync();
         }
 
         public async Task<Playlist?> GetPlaylistById(int playlistId)
@@ -58,6 +62,10 @@ namespace Infrastructure.Repositories
             return await _context.PlaylistSongs
                 .Where(ps => ps.PlaylistId == playlistId)
                 .Include(ps => ps.Song)
+                    .ThenInclude(s => s.SongArtists)
+                        .ThenInclude(sa => sa.Artist)
+                .Include(ps => ps.Song)
+                    .ThenInclude(s => s.Album)
                 .ToListAsync();
         }
 
