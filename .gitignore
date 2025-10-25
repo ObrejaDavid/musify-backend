@@ -103,3 +103,6 @@ yarn.lock
 appsettings-development.json
 appsettings-production.json
 appsettings*.json
+
+#Test project
+Musify.Tests
