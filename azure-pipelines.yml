@@ -26,7 +26,7 @@ steps:
 - task: AzureKeyVault@2
   displayName: 'Get secrets from Key Vault'
   inputs:
-    azureSubscription: 'f5aa8140-a750-4053-8a10-f254ae0b988d' 
+    azureSubscription: 'Azure for Students' 
     KeyVaultName: 'musify-keys' 
     SecretsFilter: 'ConnectionStrings--DefaultConnection'
     RunAsPreJob: false
