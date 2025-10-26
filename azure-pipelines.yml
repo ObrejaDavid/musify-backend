@@ -14,7 +14,7 @@ variables:
   - name: artifactDir
     value: '$(Build.ArtifactStagingDirectory)'
   - name: sqlServer
-    value: ***REMOVED***
+    value: projects-sql-server.database.windows.net
   - name: AZP_AGENT_CLEANUP_PSMODULES_IN_POWERSHELL
     value: 'true'
 
