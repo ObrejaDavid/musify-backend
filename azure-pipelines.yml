@@ -20,17 +20,6 @@ variables:
 
 steps:
 
-# ───────────────────────────────────────────────────────────────
-# Fetch secrets from Azure Key Vault
-# ───────────────────────────────────────────────────────────────
-- task: AzureKeyVault@2
-  displayName: 'Get secrets from Key Vault'
-  inputs:
-    azureSubscription: 'Azure for Students' 
-    KeyVaultName: 'musify-keys' 
-    SecretsFilter: 'ConnectionStrings--DefaultConnection'
-    RunAsPreJob: false
-
 - task: UseDotNet@2
   inputs:
     packageType: 'sdk'
@@ -65,7 +54,7 @@ steps:
     publishLocation: Container
 
 # ───────────────────────────────────────────────────────────────
-# Run tests
+# Run tests - Using ConnectionString variable from pipeline
 # ───────────────────────────────────────────────────────────────
 - task: PowerShell@2
   displayName: 'Run xUnit tests'
@@ -77,6 +66,8 @@ steps:
         --no-build `
         --logger "trx;LogFileName=$(Build.ArtifactStagingDirectory)/test_results.trx" `
         --results-directory $(Build.ArtifactStagingDirectory)
+  env:
+    ConnectionStrings__DefaultConnection: $(ConnectionString)
  
 - task: PublishTestResults@2
   inputs:
