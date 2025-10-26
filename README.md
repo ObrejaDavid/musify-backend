@@ -1,20 +1,13 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Musify Backend
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Overview
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+Musify is a backend application built with ASP.NET Core (.NET 8), designed to manage music-related data such as albums, songs, artists, playlists, and users. The solution follows a clean architecture, separating concerns into Domain, Application, Infrastructure, and Presentation layers.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Architecture
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+- **Domain**: Contains core entities (Album, Song, Artist, Playlist, User, etc.) and business models.
+- **Application**: Defines interfaces and use cases for business logic (e.g., `IAlbumService`, `ISongService`, `IArtistService`, `IPlaylistService`, `IUserService`).
+- **Infrastructure**: Implements repositories for data access using Entity Framework Core with SQL Server (`MusifyDbContext`). Handles migrations and seeding.
+- **Presentation (Musify)**: ASP.NET Core Web API exposing controllers for Albums, Songs, Artists, Playlists, Users, and Authentication.
+
