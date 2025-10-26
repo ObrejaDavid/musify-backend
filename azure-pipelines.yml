@@ -1,21 +1,12 @@
-# build-api.yml
-# ───────────────────────────────────────────────────────────────
-# Build-only pipeline
-# Project: Musify
-# Trigger: automatic on develop branch
-# Deploy will be handled via Classic Releases 
-# ───────────────────────────────────────────────────────────────
-
 trigger:
   branches:
     include:
       - main
 
-# Changed to use self-hosted agent pool
 pool:
-  name: 'Default'  # Use the pool name where you registered your agent
+  name: 'Default'
   demands:
-    - agent.os -equals Windows_NT  # Optional: specify Windows agents only
+    - agent.os -equals Windows_NT
 
 variables:
   - name: buildConfiguration
@@ -24,13 +15,21 @@ variables:
     value: '$(Build.ArtifactStagingDirectory)'
   - name: sqlServer
     value: projects-sql-server.database.windows.net
-  - name: sqlConnection
-    value: 'Server=tcp:projects-sql-server.database.windows.net,1433;Initial Catalog=Musify;Persist Security Info=False;User ID=davidobreja;Password=Mataexesuge12345#;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=100;'
-  # Add PowerShell cleanup variable if needed
   - name: AZP_AGENT_CLEANUP_PSMODULES_IN_POWERSHELL
     value: 'true'
 
 steps:
+
+# ───────────────────────────────────────────────────────────────
+# Fetch secrets from Azure Key Vault
+# ───────────────────────────────────────────────────────────────
+- task: AzureKeyVault@2
+  displayName: 'Get secrets from Key Vault'
+  inputs:
+    azureSubscription: 'Azure for Students' 
+    KeyVaultName: 'musify-keys' 
+    SecretsFilter: 'ConnectionStrings--DefaultConnection'
+    RunAsPreJob: false
 
 - task: UseDotNet@2
   inputs:
@@ -38,15 +37,11 @@ steps:
     version: '8.0.x'
     installationPath: $(Agent.ToolsDirectory)/dotnet
 
-# ───────────────────────────────────────────────────────────────
-# Restore sln
-# ───────────────────────────────────────────────────────────────
 - task: NuGetToolInstaller@1
 
 # ───────────────────────────────────────────────────────────────
 #  Build Solution 
 # ───────────────────────────────────────────────────────────────
-
 - task: DotNetCoreCLI@2
   displayName: 'Build .NET project'
   inputs:
@@ -62,9 +57,6 @@ steps:
     arguments: '--configuration $(buildConfiguration) --output $(artifactDir)/deploy'
     zipAfterPublish: true
 
-# ───────────────────────────────────────────────────────────────
-#   Publish the deploy folder as artefact
-# ───────────────────────────────────────────────────────────────
 - task: PublishBuildArtifacts@1
   displayName: 'Publish folder artefact'
   inputs:
@@ -73,9 +65,8 @@ steps:
     publishLocation: Container
 
 # ───────────────────────────────────────────────────────────────
-# Run tests - Use PowerShell syntax for Windows
+# Run tests
 # ───────────────────────────────────────────────────────────────
-
 - task: PowerShell@2
   displayName: 'Run xUnit tests'
   inputs:
