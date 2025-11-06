@@ -218,29 +218,49 @@ namespace Musify.Controllers
         public async Task<IActionResult> GetPhoto(int id)
         {
             var song = await _songService.GetSongById(id);
-            if (song == null || string.IsNullOrEmpty(song.ImageUrl))
+            if (song == null)
                 return NotFound();
 
-            var containerName = _configuration["BlobStorage:ContainerName"];
-            if (string.IsNullOrEmpty(containerName))
+            var basePath = @"E:\pt_mine\music_photo";
+
+            // Normalize the song title to match file naming convention:
+            // - Convert to lowercase
+            // - Replace spaces and non-hyphen special characters with hyphens
+            var normalizedTitle = System.Text.RegularExpressions.Regex.Replace(
+                song.Title.ToLower(),
+                @"[^a-z0-9\-]",
+                "-"
+            );
+
+            // Remove consecutive hyphens and trim hyphens from ends
+            normalizedTitle = System.Text.RegularExpressions.Regex.Replace(normalizedTitle, @"-+", "-")
+                .Trim('-');
+
+            var supportedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            string? photoPath = null;
+
+            // Try to find matching photo file
+            foreach (var ext in supportedExtensions)
             {
-                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+                var exactPath = Path.Combine(basePath, $"{normalizedTitle}{ext}");
+                if (System.IO.File.Exists(exactPath))
+                {
+                    photoPath = exactPath;
+                    break;
+                }
             }
 
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
-            var blobClient = containerClient.GetBlobClient(song.ImageUrl);
-
-            if (!await blobClient.ExistsAsync())
+            if (photoPath == null || !System.IO.File.Exists(photoPath))
                 return NotFound();
 
-            var stream = await blobClient.OpenReadAsync();
+            var stream = new FileStream(photoPath, FileMode.Open, FileAccess.Read, FileShare.Read);
             Response.Headers.Append("Cache-Control", "public, max-age=86400");
 
-            var contentType = song.ImageUrl.ToLower() switch
+            var contentType = Path.GetExtension(photoPath).ToLower() switch
             {
-                var name when name.EndsWith(".jpg") || name.EndsWith(".jpeg") => "image/jpeg",
-                var name when name.EndsWith(".png") => "image/png",
-                var name when name.EndsWith(".webp") => "image/webp",
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
                 _ => "image/jpeg"
             };
 

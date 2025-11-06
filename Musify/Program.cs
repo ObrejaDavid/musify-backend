@@ -154,6 +154,9 @@ builder.Services.AddScoped<IAlbumService, AlbumService>();
 builder.Services.AddScoped<ISongRepository, SongRepository>();
 builder.Services.AddScoped<ISongService, SongService>();
 
+builder.Services.AddScoped<IAccessibilityRepository, AccessibilityRepository>();
+builder.Services.AddScoped<IAccessibilityService, AccessibilityService>();
+
 builder.Services.AddScoped<AlbumControllerValidator>();
 
 builder.Services.AddSingleton(x =>

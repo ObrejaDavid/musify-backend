@@ -368,6 +368,78 @@ namespace Infrastructure.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.UserAccessibilitySettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AudioDescriptionsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ColorScheme")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("default");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FontSize")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100);
+
+                    b.Property<bool>("HighContrastMode")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KeyboardNavigationOnly")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ReduceMotion")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ScreenReaderOptimized")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SpeechRate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100);
+
+                    b.Property<string>("SpeechVoice")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasDefaultValue("default");
+
+                    b.Property<int>("SpeechVolume")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100);
+
+                    b.Property<bool>("TextToSpeechEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserAccessibilitySettings", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.UserPlayHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -512,6 +584,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("Song");
                 });
 
+            modelBuilder.Entity("Domain.Entities.UserAccessibilitySettings", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithOne("AccessibilitySettings")
+                        .HasForeignKey("Domain.Entities.UserAccessibilitySettings", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Domain.Entities.UserPlayHistory", b =>
                 {
                     b.HasOne("Domain.Entities.Song", "Song")
@@ -563,6 +646,9 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.User", b =>
                 {
+                    b.Navigation("AccessibilitySettings")
+                        .IsRequired();
+
                     b.Navigation("PlayHistory");
 
                     b.Navigation("PlaylistFollowers");

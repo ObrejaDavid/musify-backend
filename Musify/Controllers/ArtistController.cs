@@ -157,29 +157,56 @@ namespace Musify.Controllers
         public async Task<IActionResult> GetPhoto(int id)
         {
             var artist = await _artistService.GetArtistById(id);
-            if (artist == null || string.IsNullOrEmpty(artist.ImageUrl))
+            if (artist == null)
                 return NotFound();
 
-            var containerName = _configuration["BlobStorage:ContainerName"];
-            if (string.IsNullOrEmpty(containerName))
+            var basePath = @"E:\pt_mine\artists_photo";
+
+            var artistName = !string.IsNullOrEmpty(artist.StageName)
+                ? artist.StageName
+                : artist.BandName;
+
+            if (string.IsNullOrEmpty(artistName))
+                return NotFound();
+
+            // Normalize the artist name to match file naming convention:
+            // - Convert to lowercase
+            // - Replace spaces and non-hyphen special characters with hyphens
+            var normalizedName = System.Text.RegularExpressions.Regex.Replace(
+                artistName.ToLower(),
+                @"[^a-z0-9\-]",
+                "-"
+            );
+
+            // Remove consecutive hyphens and trim hyphens from ends
+            normalizedName = System.Text.RegularExpressions.Regex.Replace(normalizedName, @"-+", "-")
+                .Trim('-');
+
+            var supportedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            string? photoPath = null;
+
+            // Try to find matching photo file
+            foreach (var ext in supportedExtensions)
             {
-                throw new InvalidOperationException("BlobStorage:ContainerName not configured");
+                var exactPath = Path.Combine(basePath, $"{normalizedName}{ext}");
+                if (System.IO.File.Exists(exactPath))
+                {
+                    photoPath = exactPath;
+                    break;
+                }
             }
 
-            var containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
-            var blobClient = containerClient.GetBlobClient(artist.ImageUrl);
-
-            if (!await blobClient.ExistsAsync())
+            if (photoPath == null || !System.IO.File.Exists(photoPath))
                 return NotFound();
 
-            var stream = await blobClient.OpenReadAsync();
+            var stream = new FileStream(photoPath, FileMode.Open, FileAccess.Read, FileShare.Read);
             Response.Headers.Append("Cache-Control", "public, max-age=86400");
 
-            var contentType = artist.ImageUrl.ToLower() switch
+            var contentType = Path.GetExtension(photoPath).ToLower() switch
             {
-                var name when name.EndsWith(".jpg") || name.EndsWith(".jpeg") => "image/jpeg",
-                var name when name.EndsWith(".png") => "image/png",
-                var name when name.EndsWith(".webp") => "image/webp",
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
                 _ => "image/jpeg"
             };
 

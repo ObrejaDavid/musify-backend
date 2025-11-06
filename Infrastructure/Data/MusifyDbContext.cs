@@ -18,6 +18,7 @@ namespace Infrastructure.Data
         public DbSet<PlaylistSong> PlaylistSongs { get; set; }
         public DbSet<PlaylistFollower> PlaylistFollowers { get; set; }
         public DbSet<UserPlayHistory> UserPlayHistories { get; set; }
+        public DbSet<UserAccessibilitySettings> UserAccessibilitySettings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -291,6 +292,44 @@ namespace Infrastructure.Data
                 entity.Property(x => x.PlayCount);
 
                 entity.HasIndex(uph => new { uph.UserId, uph.SongId, uph.PlayedAtUtc });
+            });
+
+            modelBuilder.Entity<UserAccessibilitySettings>(entity =>
+            {
+                entity.ToTable("UserAccessibilitySettings");
+
+                entity.HasKey(uas => uas.Id);
+
+                entity.Property(uas => uas.SpeechRate)
+                      .HasDefaultValue(100);
+
+                entity.Property(uas => uas.SpeechVolume)
+                      .HasDefaultValue(100);
+
+                entity.Property(uas => uas.SpeechVoice)
+                      .HasMaxLength(100)
+                      .HasDefaultValue("default");
+
+                entity.Property(uas => uas.ColorScheme)
+                      .HasMaxLength(50)
+                      .HasDefaultValue("default");
+
+                entity.Property(uas => uas.FontSize)
+                      .HasDefaultValue(100);
+
+                entity.Property(uas => uas.CreatedAt)
+                      .IsRequired();
+
+                entity.Property(uas => uas.UpdatedAt)
+                      .IsRequired();
+
+                entity.HasOne(uas => uas.User)
+                      .WithOne(u => u.AccessibilitySettings)
+                      .HasForeignKey<UserAccessibilitySettings>(uas => uas.UserId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(uas => uas.UserId)
+                      .IsUnique();
             });
         }
     }
